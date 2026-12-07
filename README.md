@@ -1,2 +1,180 @@
-# P4-gaelic-machine-translation
-Direct vs. pivot machine translation for low-resource Celtic languages using NLLB-200 and domain-aware fine-tuning
+Project 4 — Scottish Gaelic to Irish Machine Translation
+
+Course: COE025 — Natural Language Processing
+University: İstinye University
+Presentation: December 14, 2026
+
+1. Project Overview
+
+This project investigates machine translation between Scottish Gaelic and Irish, two closely related, low-resource Celtic languages.
+
+We compare direct translation, English-pivot translation and domain-aware fine-tuning using NLLB-200.
+
+The objective is to investigate whether fine-tuning improves translation quality and whether supplementary technical-domain data improves cross-domain generalization.
+
+2. Research Questions
+
+* Does direct translation outperform English-pivot translation?
+* Can fine-tuning improve translation quality?
+* Does supplementary technical-domain data improve generalization?
+* Which linguistic errors are most common between these languages?
+* What are the computational trade-offs between translation approaches?
+
+3. Languages
+
+Language	NLLB Language Code	Role
+Scottish Gaelic	gla_Latn	Source
+Irish	gle_Latn	Target
+English	eng_Latn	Pivot
+
+4. Datasets
+
+All datasets were obtained through OPUS.
+
+Corpus	Original Pairs	Retained Candidates	Purpose
+OpenSubtitles	21,401	17,127	Primary training corpus
+GNOME	5,404	986	Supplementary technical corpus
+Wikimedia	1,075	609	Cross-domain evaluation
+XLEnt	12,256	Excluded	Optional future research
+
+Preliminary Dataset Splits
+
+Split	Pairs
+Training	14,482
+Validation	1,817
+In-domain test	1,814
+Cross-domain test	609
+Total	18,722
+
+These counts are preliminary and subject to final quality and licensing verification.
+
+Dataset Preparation
+
+* Structural quality assessment
+* Text normalization
+* Duplicate removal
+* Length-ratio filtering
+* Numerical consistency checking
+* Placeholder consistency checking
+* LaBSE semantic similarity analysis
+* Corpus-specific semantic filtering
+* Software identifier removal
+* Exact sentence leakage prevention
+* Token-length verification
+* Group-aware dataset splitting
+
+5. Experimental Design
+
+ID	Model	Approach	Priority
+B1	NLLB-200 Distilled 600M	Direct translation	Mandatory
+B2	NLLB-200 Distilled 600M	English-pivot translation	Mandatory
+B3	NLLB-200 1.3B	Direct translation	Optional
+P1	Fine-tuned NLLB-200 600M	OpenSubtitles	Mandatory
+P2	Fine-tuned NLLB-200 600M	OpenSubtitles + GNOME	Recommended
+
+All systems must use identical finalized evaluation sets.
+
+6. Evaluation Methodology
+
+* BLEU
+* chrF++
+* Supplementary semantic similarity
+* Named-entity preservation
+* Numerical preservation
+* Negation preservation
+* Human linguistic evaluation
+* 95% confidence intervals
+* Paired statistical significance testing
+* Inference latency
+* GPU memory consumption
+
+7. Team Responsibilities
+
+Member	Responsibility	Branch
+Person 1	Dataset engineering and quality assurance	feature/dataset
+Person 2	Baseline models	feature/baselines
+Person 3	Model fine-tuning	feature/fine-tuning
+Person 4	Evaluation and statistical analysis	feature/evaluation
+Person 5	Literature review and linguistic analysis	feature/linguistic-analysis
+
+8. Notebook Organization
+
+Notebook	Purpose
+01_Dataset_and_Model_Feasibility.ipynb	Preliminary research and feasibility
+02_Dataset_Preparation.ipynb	Final reproducible dataset preparation
+03_Baseline_Models.ipynb	Baseline experiments
+04_Model_Fine_Tuning.ipynb	Proposed model training
+05_Evaluation_and_Statistics.ipynb	Quantitative evaluation
+06_Linguistic_Error_Analysis.ipynb	Qualitative evaluation
+
+9. Reproducibility Requirements
+
+All experiments must:
+
+* Use fixed random seeds.
+* Record software versions.
+* Record model and dataset revisions.
+* Record hardware configurations.
+* Use shared dataset splits.
+* Export predictions in a consistent format.
+* Document hyperparameters.
+* Avoid personal Google Drive dependencies.
+* Provide instructions for execution from a fresh checkout.
+
+10. Collaboration Rules
+
+* Work on your assigned feature branch.
+* Do not overwrite another member’s files.
+* Submit changes through pull requests.
+* Document significant methodological decisions.
+* Do not use test results for hyperparameter selection.
+* Do not commit credentials, access tokens, raw datasets or large model checkpoints.
+* Verify licensing before training on or redistributing datasets.
+
+11. Project Timeline
+
+Date	Milestone
+December 7	Feasibility assessment and repository setup
+December 8	Final dataset preparation
+December 9	Baseline experiments and training smoke test
+December 10	Model fine-tuning
+December 11	Evaluation and statistical analysis
+December 12	Linguistic analysis and final results
+December 13	Presentation preparation
+December 14	Final presentation
+
+12. Current Progress
+
+* Language pair selection
+* Dataset sourcing
+* Model compatibility verification
+* Direct translation feasibility
+* Pivot translation feasibility
+* Structural quality assessment
+* Semantic similarity investigation
+* Preliminary data filtering
+* Exact leakage detection
+* Preliminary dataset splitting
+* Licensing verification
+* Near-duplicate leakage verification
+* Bilingual reference validation
+* Final dataset preparation
+* Baseline experiments
+* Fine-tuning
+* Statistical evaluation
+* Linguistic error analysis
+* Final presentation
+
+13. Known Limitations
+
+* Parallel corpora contain noisy or imperfect translations.
+* Semantic similarity does not guarantee linguistic correctness.
+* Exact leakage checks do not guarantee the absence of near-duplicates.
+* Potential contamination from pretrained model data cannot be ruled out.
+* Training and redistribution permissions require verification.
+* Human bilingual validation remains necessary.
+* Fine-tuning feasibility and performance have not yet been established.
+
+14. Development Environment
+
+Google Colab, Python, PyTorch, Hugging Face Transformers, SentenceTransformers, SacreBLEU and NVIDIA Tesla T4 GPU.
