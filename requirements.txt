@@ -1,0 +1,24 @@
+# Machine translation
+transformers
+sentencepiece
+accelerate
+datasets
+
+# Dataset preparation
+pandas
+numpy
+scikit-learn
+sentence-transformers
+
+# Evaluation and statistical analysis
+sacrebleu
+scipy
+
+# Visualization
+matplotlib
+seaborn
+
+# Utilities
+tqdm
+huggingface-hub
+requests
