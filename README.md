@@ -234,13 +234,50 @@ checksum verification.
 - [Reproducibility Report](docs/reproducibility_report.json)
 - [Preparation Notebook](notebooks/02_Dataset_Preparation.ipynb)
 
-### Reproducibility Status
+### Dataset Reproducibility Status
 
-- Standalone pipeline execution: PASSED
-- Dataset count verification: 4/4 PASSED
-- SHA-256 checksum verification: 4/4 PASSED
-- Exact same-environment reproduction: PASSED
-- Fresh-runtime verification: Pending
+Dataset release: `1.0.0-rc1`
+
+The standalone dataset preparation pipeline has been successfully
+validated across two execution environments.
+
+| Verification | GPU (Tesla T4) | Fresh CPU Runtime |
+|---|---:|---:|
+| Execution time | 4.12 min | 46.31 min |
+| Final translation pairs | 18,721 | 18,721 |
+| Matching dataset checksums | 4/4 | 4/4 |
+| Dataset integrity checks | PASSED | PASSED |
+| Leakage prevention checks | PASSED | PASSED |
+
+The fresh-runtime test additionally verified:
+
+- Successful cloning of the repository.
+- All 17 pinned dependencies.
+- SHA-256 integrity of all three raw corpus archives.
+- Automatic dataset preparation without manual dataset uploads.
+- Exact reproduction of all four processed dataset files.
+- Compatibility with CPU-only execution.
+
+**Tested commit:** `1a68200b5668c451361bcfcd9d003361fb9e8bf3`
+
+#### Reproducibility Evidence
+
+- [Dataset reproduction instructions](docs/dataset_reproduction.md)
+- [Original GPU reproducibility report](docs/reproducibility_report.json)
+- [Fresh-runtime CPU reproducibility report](docs/fresh_runtime_reproducibility.json)
+- [Dataset configuration](configs/dataset_config.json)
+- [Dataset card](docs/dataset_card.md)
+- [Processed dataset manifest](docs/processed_dataset_manifest.json)
+
+#### Limitations
+
+- CPU and GPU execution times are not a controlled hardware benchmark.
+- Exact reproducibility applies to the four final processed datasets,
+  not necessarily every intermediate audit artifact.
+- Corpus licensing verification and independent bilingual reference
+  validation remain outstanding.
+- Raw corpora, processed datasets and text-containing audit files
+  are not redistributed through this repository.
 
 ### Team Coordination
 
