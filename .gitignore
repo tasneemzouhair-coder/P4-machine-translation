@@ -266,3 +266,13 @@ credentials.json
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Dataset preparation audit files
+data/audits/*
+!data/audits/.gitkeep
+
+# Dataset release archives
+dataset_engineering_release_*.zip
+
+# Reproducibility execution logs
+reproduction_test.log
