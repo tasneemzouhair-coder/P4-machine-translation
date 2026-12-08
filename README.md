@@ -173,6 +173,128 @@ December 14	Final presentation
 * Potential contamination from pretrained model data cannot be ruled out.
 * Training and redistribution permissions require verification.
 * Human bilingual validation remains necessary.
+
+
+  ## Dataset Preparation
+
+### Dataset Overview
+
+The project uses Scottish Gaelic–Irish parallel corpora
+from three OPUS sources:
+
+- OpenSubtitles v2024
+- GNOME v1
+- Wikimedia v20260327
+
+Dataset version: `1.0.0-rc1`
+
+| Dataset | Translation pairs |
+|---|---:|
+| Raw corpora | 27,880 |
+| Training | 14,510 |
+| Validation | 1,801 |
+| In-domain test | 1,801 |
+| Cross-domain test | 609 |
+| Total processed | 18,721 |
+
+### Reproduce the Dataset
+
+A CUDA-compatible PyTorch environment is recommended.
+
+Install the pinned dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Download and verify the original corpora:
+
+```bash
+python scripts/download_data.py
+```
+
+Run the dataset preparation pipeline:
+
+```bash
+python scripts/prepare_data.py
+```
+
+The pipeline automatically performs structural filtering,
+semantic filtering, deduplication, leakage prevention,
+group-aware splitting, tokenization analysis and dataset
+checksum verification.
+
+### Dataset Engineering Documentation
+
+- [Dataset Card](docs/dataset_card.md)
+- [Reproduction Guide](docs/dataset_reproduction.md)
+- [Dataset Statistics](docs/dataset_statistics.json)
+- [Dataset Configuration](configs/dataset_config.json)
+- [Environment Information](docs/environment.json)
+- [Reproducibility Report](docs/reproducibility_report.json)
+- [Preparation Notebook](notebooks/02_Dataset_Preparation.ipynb)
+
+### Dataset Reproducibility Status
+
+Dataset release: `1.0.0-rc1`
+
+The standalone dataset preparation pipeline has been successfully
+validated across two execution environments.
+
+| Verification | GPU (Tesla T4) | Fresh CPU Runtime |
+|---|---:|---:|
+| Execution time | 4.12 min | 46.31 min |
+| Final translation pairs | 18,721 | 18,721 |
+| Matching dataset checksums | 4/4 | 4/4 |
+| Dataset integrity checks | PASSED | PASSED |
+| Leakage prevention checks | PASSED | PASSED |
+
+The fresh-runtime test additionally verified:
+
+- Successful cloning of the repository.
+- All 17 pinned dependencies.
+- SHA-256 integrity of all three raw corpus archives.
+- Automatic dataset preparation without manual dataset uploads.
+- Exact reproduction of all four processed dataset files.
+- Compatibility with CPU-only execution.
+
+**Tested commit:** `1a68200b5668c451361bcfcd9d003361fb9e8bf3`
+
+#### Reproducibility Evidence
+
+- [Dataset reproduction instructions](docs/dataset_reproduction.md)
+- [Original GPU reproducibility report](docs/reproducibility_report.json)
+- [Fresh-runtime CPU reproducibility report](docs/fresh_runtime_reproducibility.json)
+- [Dataset configuration](configs/dataset_config.json)
+- [Dataset card](docs/dataset_card.md)
+- [Processed dataset manifest](docs/processed_dataset_manifest.json)
+
+#### Limitations
+
+- CPU and GPU execution times are not a controlled hardware benchmark.
+- Exact reproducibility applies to the four final processed datasets,
+  not necessarily every intermediate audit artifact.
+- Corpus licensing verification and independent bilingual reference
+  validation remain outstanding.
+- Raw corpora, processed datasets and text-containing audit files
+  are not redistributed through this repository.
+
+### Team Coordination
+
+All model training and evaluation experiments must use
+the same dataset version and sample identifiers.
+
+Do not independently modify dataset splits, filtering
+thresholds or random seeds.
+
+### Licensing and Validation
+
+The dataset remains provisional pending corpus licensing
+verification and independent bilingual reference validation.
+
+Raw corpora, processed datasets and text-containing audit
+files must not be committed to the repository until the
+applicable distribution permissions are confirmed.
 * Fine-tuning feasibility and performance have not yet been established.
 
 14. Development Environment
