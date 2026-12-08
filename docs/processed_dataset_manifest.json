@@ -1,0 +1,70 @@
+{
+    "dataset_name": "Scottish Gaelic-Irish Parallel Corpus",
+    "dataset_version": "1.0.0-rc1",
+    "status": "provisional",
+    "source_language": "Scottish Gaelic",
+    "target_language": "Irish",
+    "source_language_code": "gd",
+    "target_language_code": "ga",
+    "random_seed": 42,
+    "grouping_threshold": 0.85,
+    "total_pairs": 18721,
+    "schema": [
+        "sample_id",
+        "source",
+        "target",
+        "corpus",
+        "pair_id"
+    ],
+    "encoding": "UTF-8",
+    "format": "CSV",
+    "tokenizer": {
+        "model_id": "facebook/nllb-200-distilled-600M",
+        "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d"
+    },
+    "splits": {
+        "train": {
+            "filename": "train.csv",
+            "translation_pairs": 14510,
+            "file_size_bytes": 1827804,
+            "sha256": "f86acbb6ba453f7fa9887f20e0d9ccf9fa738824fde1385a6aebc25326c072c0",
+            "corpus_distribution": {
+                "OpenSubtitles": 13721,
+                "GNOME": 789
+            },
+            "integrity_validation": "PASSED"
+        },
+        "validation": {
+            "filename": "validation.csv",
+            "translation_pairs": 1801,
+            "file_size_bytes": 227304,
+            "sha256": "02e9dddb2863506c9ae07aa9e2f3190c890cd7ba3456e5fd74ab691cd1b5acd9",
+            "corpus_distribution": {
+                "OpenSubtitles": 1698,
+                "GNOME": 103
+            },
+            "integrity_validation": "PASSED"
+        },
+        "test_in_domain": {
+            "filename": "test_in_domain.csv",
+            "translation_pairs": 1801,
+            "file_size_bytes": 232057,
+            "sha256": "cb1c185ab9bbacffdffcdab1e15448a442a0f9a0176ff4b2cc21c5041244782a",
+            "corpus_distribution": {
+                "OpenSubtitles": 1707,
+                "GNOME": 94
+            },
+            "integrity_validation": "PASSED"
+        },
+        "test_cross_domain": {
+            "filename": "test_cross_domain.csv",
+            "translation_pairs": 609,
+            "file_size_bytes": 178774,
+            "sha256": "8aece7b328b073285fc1f1981d3478d95eb1e967a6ecadfbc26326a92f0ff546",
+            "corpus_distribution": {
+                "Wikimedia": 609
+            },
+            "integrity_validation": "PASSED"
+        }
+    }
+}
