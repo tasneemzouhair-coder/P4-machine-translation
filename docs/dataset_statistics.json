@@ -1,0 +1,427 @@
+{
+    "dataset_name": "Scottish Gaelic-Irish Parallel Corpus",
+    "dataset_version": "1.0.0-rc1",
+    "status": "provisional",
+    "source_language": "Scottish Gaelic",
+    "target_language": "Irish",
+    "random_seed": 42,
+    "overview": {
+        "raw_pairs": 27880,
+        "final_pairs": 18721,
+        "removed_pairs": 9159,
+        "retention_percent": 67.15,
+        "removal_percent": 32.85
+    },
+    "corpus_statistics": [
+        {
+            "corpus": "OpenSubtitles",
+            "version": "2024",
+            "raw_pairs": 21401,
+            "after_structural_filtering": 17351,
+            "after_semantic_filtering": 17127,
+            "final_pairs": 17126,
+            "total_removed": 4275,
+            "retention_percent": 80.02
+        },
+        {
+            "corpus": "GNOME",
+            "version": "1",
+            "raw_pairs": 5404,
+            "after_structural_filtering": 2294,
+            "after_semantic_filtering": 1204,
+            "final_pairs": 986,
+            "total_removed": 4418,
+            "retention_percent": 18.25
+        },
+        {
+            "corpus": "Wikimedia",
+            "version": "20260327",
+            "raw_pairs": 1075,
+            "after_structural_filtering": 815,
+            "after_semantic_filtering": 609,
+            "final_pairs": 609,
+            "total_removed": 466,
+            "retention_percent": 56.65
+        }
+    ],
+    "preparation_funnel": [
+        {
+            "stage": "Raw dataset",
+            "remaining_pairs": 27880,
+            "removed_at_stage": 0,
+            "cumulative_retention_percent": 100.0
+        },
+        {
+            "stage": "Structural filtering",
+            "remaining_pairs": 20460,
+            "removed_at_stage": 7420,
+            "cumulative_retention_percent": 73.39
+        },
+        {
+            "stage": "Semantic filtering",
+            "remaining_pairs": 18940,
+            "removed_at_stage": 1520,
+            "cumulative_retention_percent": 67.93
+        },
+        {
+            "stage": "Domain-specific cleaning",
+            "remaining_pairs": 18722,
+            "removed_at_stage": 218,
+            "cumulative_retention_percent": 67.15
+        },
+        {
+            "stage": "Cross-corpus deduplication",
+            "remaining_pairs": 18722,
+            "removed_at_stage": 0,
+            "cumulative_retention_percent": 67.15
+        },
+        {
+            "stage": "Exact leakage prevention",
+            "remaining_pairs": 18722,
+            "removed_at_stage": 0,
+            "cumulative_retention_percent": 67.15
+        },
+        {
+            "stage": "Near-duplicate leakage prevention",
+            "remaining_pairs": 18721,
+            "removed_at_stage": 1,
+            "cumulative_retention_percent": 67.15
+        }
+    ],
+    "structural_filtering": [
+        {
+            "corpus": "OpenSubtitles",
+            "original_pairs": 21401,
+            "duplicate": 3173,
+            "empty": 0,
+            "identical": 1310,
+            "too_short": 0,
+            "too_long": 0,
+            "length_mismatch": 255,
+            "number_mismatch": 2,
+            "placeholder_mismatch": 0,
+            "removed_pairs": 4050,
+            "retained_pairs": 17351,
+            "retention_percent": 81.08
+        },
+        {
+            "corpus": "GNOME",
+            "original_pairs": 5404,
+            "duplicate": 2678,
+            "empty": 0,
+            "identical": 191,
+            "too_short": 0,
+            "too_long": 0,
+            "length_mismatch": 340,
+            "number_mismatch": 30,
+            "placeholder_mismatch": 65,
+            "removed_pairs": 3110,
+            "retained_pairs": 2294,
+            "retention_percent": 42.45
+        },
+        {
+            "corpus": "Wikimedia",
+            "original_pairs": 1075,
+            "duplicate": 40,
+            "empty": 1,
+            "identical": 3,
+            "too_short": 102,
+            "too_long": 11,
+            "length_mismatch": 133,
+            "number_mismatch": 96,
+            "placeholder_mismatch": 0,
+            "removed_pairs": 260,
+            "retained_pairs": 815,
+            "retention_percent": 75.81
+        }
+    ],
+    "semantic_filtering": [
+        {
+            "corpus": "OpenSubtitles",
+            "threshold": 0.5,
+            "original_pairs": 21401,
+            "structural_candidates": 17351,
+            "semantic_removed": 224,
+            "semantic_retained": 17127,
+            "semantic_retention_percent": 98.71,
+            "cumulative_retention_percent": 80.03
+        },
+        {
+            "corpus": "GNOME",
+            "threshold": 0.7,
+            "original_pairs": 5404,
+            "structural_candidates": 2294,
+            "semantic_removed": 1090,
+            "semantic_retained": 1204,
+            "semantic_retention_percent": 52.48,
+            "cumulative_retention_percent": 22.28
+        },
+        {
+            "corpus": "Wikimedia",
+            "threshold": 0.9,
+            "original_pairs": 1075,
+            "structural_candidates": 815,
+            "semantic_removed": 206,
+            "semantic_retained": 609,
+            "semantic_retention_percent": 74.72,
+            "cumulative_retention_percent": 56.65
+        }
+    ],
+    "filter_configuration": {
+        "structural": {
+            "OpenSubtitles": {
+                "min_words": 1,
+                "max_words": 100,
+                "max_length_ratio": 2.0,
+                "check_placeholders": true
+            },
+            "GNOME": {
+                "min_words": 1,
+                "max_words": 100,
+                "max_length_ratio": 3.0,
+                "check_placeholders": true
+            },
+            "Wikimedia": {
+                "min_words": 5,
+                "max_words": 100,
+                "max_length_ratio": 1.5,
+                "check_placeholders": false
+            }
+        },
+        "semantic_thresholds": {
+            "OpenSubtitles": 0.5,
+            "GNOME": 0.7,
+            "Wikimedia": 0.9
+        },
+        "semantic_model": "sentence-transformers/LaBSE",
+        "semantic_model_revision": "836121a0533e5664b21c7aacc5d22951f2b8b25b",
+        "cross_domain_leakage_threshold": 0.7,
+        "in_domain_grouping_threshold": 0.85,
+        "character_ngram_range": [
+            3,
+            5
+        ]
+    },
+    "group_statistics": {
+        "total_in_domain_pairs": 18112,
+        "independent_groups": 17147,
+        "singleton_groups": 16503,
+        "multi_pair_groups": 644,
+        "pairs_in_multi_pair_groups": 1609,
+        "largest_group": 26,
+        "mean_group_size": 1.0562780661340176,
+        "grouping_threshold": 0.85,
+        "source_relationships": 557,
+        "target_relationships": 471
+    },
+    "dataset_splits": [
+        {
+            "split": "train",
+            "total_pairs": 14510,
+            "OpenSubtitles": 13721,
+            "GNOME": 789,
+            "Wikimedia": 0
+        },
+        {
+            "split": "validation",
+            "total_pairs": 1801,
+            "OpenSubtitles": 1698,
+            "GNOME": 103,
+            "Wikimedia": 0
+        },
+        {
+            "split": "test_in_domain",
+            "total_pairs": 1801,
+            "OpenSubtitles": 1707,
+            "GNOME": 94,
+            "Wikimedia": 0
+        },
+        {
+            "split": "test_cross_domain",
+            "total_pairs": 609,
+            "OpenSubtitles": 0,
+            "GNOME": 0,
+            "Wikimedia": 609
+        }
+    ],
+    "sequence_length_statistics": [
+        {
+            "split": "train",
+            "language_side": "source",
+            "samples": 14510,
+            "mean": 13.676223294279808,
+            "median": 12.0,
+            "std": 7.3505646971636205,
+            "minimum": 3,
+            "maximum": 92,
+            "p95": 28.0,
+            "p99": 41.0,
+            "above_64": 12,
+            "above_128": 0,
+            "above_256": 0
+        },
+        {
+            "split": "train",
+            "language_side": "target",
+            "samples": 14510,
+            "mean": 12.70751206064783,
+            "median": 11.0,
+            "std": 6.626527063756307,
+            "minimum": 3,
+            "maximum": 78,
+            "p95": 25.0,
+            "p99": 37.0,
+            "above_64": 5,
+            "above_128": 0,
+            "above_256": 0
+        },
+        {
+            "split": "validation",
+            "language_side": "source",
+            "samples": 1801,
+            "mean": 13.70682953914492,
+            "median": 12.0,
+            "std": 7.326254386211454,
+            "minimum": 4,
+            "maximum": 76,
+            "p95": 28.0,
+            "p99": 40.0,
+            "above_64": 3,
+            "above_128": 0,
+            "above_256": 0
+        },
+        {
+            "split": "validation",
+            "language_side": "target",
+            "samples": 1801,
+            "mean": 12.728484175458078,
+            "median": 11.0,
+            "std": 6.519382586726344,
+            "minimum": 3,
+            "maximum": 68,
+            "p95": 25.0,
+            "p99": 36.0,
+            "above_64": 1,
+            "above_128": 0,
+            "above_256": 0
+        },
+        {
+            "split": "test_in_domain",
+            "language_side": "source",
+            "samples": 1801,
+            "mean": 14.093836757357025,
+            "median": 12.0,
+            "std": 7.644211375210166,
+            "minimum": 4,
+            "maximum": 92,
+            "p95": 29.0,
+            "p99": 43.0,
+            "above_64": 1,
+            "above_128": 0,
+            "above_256": 0
+        },
+        {
+            "split": "test_in_domain",
+            "language_side": "target",
+            "samples": 1801,
+            "mean": 12.960022209883398,
+            "median": 11.0,
+            "std": 6.776147774818209,
+            "minimum": 3,
+            "maximum": 78,
+            "p95": 26.0,
+            "p99": 37.0,
+            "above_64": 1,
+            "above_128": 0,
+            "above_256": 0
+        },
+        {
+            "split": "test_cross_domain",
+            "language_side": "source",
+            "samples": 609,
+            "mean": 40.341543513957305,
+            "median": 34.0,
+            "std": 22.95099753268309,
+            "minimum": 8,
+            "maximum": 168,
+            "p95": 86.60000000000002,
+            "p99": 117.43999999999971,
+            "above_64": 83,
+            "above_128": 3,
+            "above_256": 0
+        },
+        {
+            "split": "test_cross_domain",
+            "language_side": "target",
+            "samples": 609,
+            "mean": 37.52545155993432,
+            "median": 32.0,
+            "std": 21.467227757678327,
+            "minimum": 8,
+            "maximum": 154,
+            "p95": 82.0,
+            "p99": 104.91999999999996,
+            "above_64": 65,
+            "above_128": 2,
+            "above_256": 0
+        }
+    ],
+    "model_configuration": {
+        "model_id": "facebook/nllb-200-distilled-600M",
+        "model_revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+        "training_max_source_length": 128,
+        "training_max_target_length": 128,
+        "evaluation_max_input_length": 256,
+        "evaluation_max_new_tokens": 256,
+        "padding": "dynamic",
+        "proposed_num_beams": 4
+    },
+    "validation": {
+        "pairwise_overlap": [
+            {
+                "split_a": "train",
+                "split_b": "validation",
+                "group_overlap": 0,
+                "source_overlap": 0,
+                "target_overlap": 0,
+                "pair_id_overlap": 0
+            },
+            {
+                "split_a": "train",
+                "split_b": "test_in_domain",
+                "group_overlap": 0,
+                "source_overlap": 0,
+                "target_overlap": 0,
+                "pair_id_overlap": 0
+            },
+            {
+                "split_a": "validation",
+                "split_b": "test_in_domain",
+                "group_overlap": 0,
+                "source_overlap": 0,
+                "target_overlap": 0,
+                "pair_id_overlap": 0
+            }
+        ],
+        "near_duplicate_validation": {
+            "source": {
+                "relationships_checked": 557,
+                "cross_split_violations": 0
+            },
+            "target": {
+                "relationships_checked": 471,
+                "cross_split_violations": 0
+            }
+        },
+        "cross_domain_separation": "PASSED",
+        "dataset_integrity": "PASSED",
+        "tokenizer_compatibility": "PASSED",
+        "sample_id_uniqueness": "PASSED",
+        "export_integrity": "PASSED"
+    },
+    "outstanding_requirements": [
+        "Corpus licensing verification",
+        "Independent bilingual reference validation",
+        "Fresh runtime reproducibility verification"
+    ]
+}
