@@ -207,14 +207,45 @@ distribution permissions are confirmed.
 The dataset remains provisional pending licensing
 verification and independent bilingual validation.
 
-## 14. Reproducibility Limitations
+## 14. Reproducibility Status and Limitations
 
-- Fresh-runtime reproduction has not yet been verified.
-- Cross-hardware reproducibility has not been established.
-- Floating-point differences may affect semantic filtering.
+### Verified Reproducibility
+
+- Same-environment GPU reproduction: PASSED.
+- Independent fresh-runtime CPU reproduction: PASSED.
+- Cross-device final dataset reproduction: PASSED.
+- Pinned dependency verification: 17/17 PASSED.
+- Raw corpus archive integrity: 3/3 PASSED.
+- Final dataset SHA-256 verification: 4/4 PASSED.
+- Total reproduced translation pairs: 18,721.
+
+| Execution environment | Runtime | Result |
+|---|---:|---|
+| Tesla T4 GPU | 247.27 seconds | PASSED |
+| Fresh CPU runtime | 2778.78 seconds | PASSED |
+
+Tested repository commit:
+`1a68200b5668c451361bcfcd9d003361fb9e8bf3`
+
+### Reproducibility Evidence
+
+- [Original GPU Reproducibility Report](reproducibility_report.json)
+- [Fresh-Runtime CPU Reproducibility Report](fresh_runtime_reproducibility.json)
+
+### Remaining Limitations
+
+- Cross-device reproducibility was established for the tested
+  environments, not for all possible hardware configurations.
+- Floating-point differences may affect semantic filtering
+  in other execution environments.
+- Exact reproducibility applies to the four final processed
+  datasets, not every intermediate audit artifact.
+- CPU and GPU execution times do not constitute a controlled
+  hardware benchmark.
 - Automated filtering cannot guarantee translation correctness.
 - Leakage checks cannot establish absence from model pretraining.
 - Independent bilingual reference validation remains outstanding.
+- Corpus licensing verification remains outstanding.
 
 ## 15. Troubleshooting
 
