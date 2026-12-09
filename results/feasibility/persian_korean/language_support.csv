@@ -1,0 +1,4 @@
+language,language_code,token_id,supported
+Persian,pes_Arab,256053,True
+Korean,kor_Hang,256098,True
+English,eng_Latn,256047,True

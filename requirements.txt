@@ -1,5 +1,6 @@
-# Project 4 - Gaelic Machine Translation
-# Versions captured from successful dataset reproduction
+# Project 4 - Persian-Korean Machine Translation
+# Initial migration environment.
+# Dependency versions are subject to fresh-runtime verification.
 # Install a compatible PyTorch build separately.
 
 transformers==5.24.1
@@ -7,7 +8,7 @@ sentencepiece==0.2.3
 accelerate==1.16.0
 datasets==5.0.1
 sentence-transformers==5.7.0
-sacrebleu==2.6.0
+sacrebleu==2.5.1
 pandas==2.2.3
 numpy==2.4.6
 scikit-learn==1.6.1
@@ -18,4 +19,5 @@ requests==2.34.2
 tqdm==4.67.3
 huggingface-hub==1.33.0
 tokenizers==0.23.3
+safetensors==0.8.0
 safetensors==0.8.0

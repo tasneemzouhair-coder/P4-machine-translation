@@ -1,0 +1,19 @@
+corpus,version,source,target,reported_pairs,source_tokens,target_tokens,size_mb,download_url,size_category
+OpenSubtitles,v2024,fa,ko,21741911.0,128126447.0,89657105.0,602281,https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2024/moses/fa-ko.txt.zip,Large
+CCMatrix,v1,fa,ko,1561939.0,19576234.0,13881569.0,110154,https://object.pouta.csc.fi/OPUS-CCMatrix/v1/moses/fa-ko.txt.zip,Large
+NLLB,v1,fa,ko,1561939.0,19577192.0,13882243.0,110164,https://object.pouta.csc.fi/OPUS-NLLB/v1/moses/fa-ko.txt.zip,Large
+MultiCCAligned,v1.1,fa,ko,909664.0,12435887.0,9662101.0,79042,https://object.pouta.csc.fi/OPUS-MultiCCAligned/v1.1/moses/fa-ko.txt.zip,Large
+LinguaTools-WikiTitles,v2014,fa,ko,481578.0,969286.0,1247176.0,6876,https://object.pouta.csc.fi/OPUS-LinguaTools-WikiTitles/v2014/moses/fa-ko.txt.zip,Large
+XLEnt,v1.2,fa,ko,417748.0,897848.0,1092239.0,10845,https://object.pouta.csc.fi/OPUS-XLEnt/v1.2/moses/fa-ko.txt.zip,Large
+TED2020,v1,fa,ko,296108.0,5458431.0,3429840.0,24284,https://object.pouta.csc.fi/OPUS-TED2020/v1/moses/fa-ko.txt.zip,Large
+NeuLab-TedTalks,v1,fa,ko,150003.0,359459.0,3312211.0,12582,https://object.pouta.csc.fi/OPUS-NeuLab-TedTalks/v1/moses/fa-ko.txt.zip,Large
+Tanzil,v1,fa,ko,68596.0,2058307.0,1191894.0,8205,https://object.pouta.csc.fi/OPUS-Tanzil/v1/moses/fa-ko.txt.zip,Medium
+KDE4,v2,fa,ko,54922.0,289086.0,221194.0,1176,https://object.pouta.csc.fi/OPUS-KDE4/v2/moses/fa-ko.txt.zip,Medium
+WikiMatrix,v1,fa,ko,26573.0,373627.0,280771.0,2582,https://object.pouta.csc.fi/OPUS-WikiMatrix/v1/moses/fa-ko.txt.zip,Medium
+QED,v2.0a,fa,ko,13290.0,2907098.0,174884.0,6863,https://object.pouta.csc.fi/OPUS-QED/v2.0a/moses/fa-ko.txt.zip,Medium
+tldr-pages,v2026-07-07,fa,ko,1242.0,8652.0,6572.0,30,https://object.pouta.csc.fi/OPUS-tldr-pages/v2026-07-07/moses/fa-ko.txt.zip,Small
+GNOME,v1,fa,ko,405.0,973.0,835.0,7,https://object.pouta.csc.fi/OPUS-GNOME/v1/moses/fa-ko.txt.zip,Very small
+wikimedia,v20260327,fa,ko,348.0,18949.0,7940.0,87,https://object.pouta.csc.fi/OPUS-wikimedia/v20260327/moses/fa-ko.txt.zip,Very small
+ELRC-wikipedia_health,v1,fa,ko,315.0,4308.0,6618.0,38,https://object.pouta.csc.fi/OPUS-ELRC-wikipedia_health/v1/moses/fa-ko.txt.zip,Very small
+GlobalVoices,v2018q4,fa,ko,116.0,1183.0,924.0,9,https://object.pouta.csc.fi/OPUS-GlobalVoices/v2018q4/moses/fa-ko.txt.zip,Very small
+Ubuntu,v14.10,fa,ko,,,,9,https://object.pouta.csc.fi/OPUS-Ubuntu/v14.10/moses/fa-ko.txt.zip,Unknown

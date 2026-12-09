@@ -1,0 +1,4 @@
+dataset,sentence_pairs,corpus_distribution,training_membership_verified,training_content_verified
+train_unfiltered_5000,5000,"{'CCMatrix': 3000, 'MultiCCAligned': 2000}",True,True
+train_quality_070_5000,5000,"{'CCMatrix': 3000, 'MultiCCAligned': 2000}",True,True
+train_quality_080_5000,5000,"{'CCMatrix': 3000, 'MultiCCAligned': 2000}",True,True

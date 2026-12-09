@@ -1,0 +1,2 @@
+model,revision,parameters,device,dtype,loading_seconds,python,torch,transformers,sacrebleu,max_new_tokens,num_beams,do_sample,length_penalty
+facebook/nllb-200-distilled-600M,f8d333a098d19b4fd9a8b18f94170487ad3f821d,615073792,cpu,torch.float32,68.73253226280212,3.13.18,2.14.1+cpu,5.24.1,2.5.1,128,4,False,1.0
