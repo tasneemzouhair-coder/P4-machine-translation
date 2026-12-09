@@ -1,0 +1,7 @@
+first_split,second_split,ids,sources,targets,pairs
+train,validation,0,0,0,0
+train,test_in_domain,0,0,0,0
+train,test_cross_domain,0,0,0,0
+validation,test_in_domain,0,0,0,0
+validation,test_cross_domain,0,0,0,0
+test_in_domain,test_cross_domain,0,0,0,0

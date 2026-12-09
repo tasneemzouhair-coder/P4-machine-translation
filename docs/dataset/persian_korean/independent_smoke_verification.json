@@ -1,0 +1,190 @@
+{
+  "created_at_utc": "2026-12-09T18:52:40.337958+00:00",
+  "git_commit": "d5ce02811c88a23aacb6d5458556b35617631c34",
+  "dataset_version": "2.0.0-rc2",
+  "mode": "smoke",
+  "dataset_files_verified": 7,
+  "dataset_inventory": [
+    {
+      "dataset": "train",
+      "rows": 399,
+      "sha256": "1aee5a22a664a4d806f2421985f11e539811079170c431a1cd7a913b1b8f9145",
+      "structure_verified": true
+    },
+    {
+      "dataset": "validation",
+      "rows": 39,
+      "sha256": "6900605f8d67ffac797a4e3fbe3eaa043893c7908bcf8b60439433c5be3ce20a",
+      "structure_verified": true
+    },
+    {
+      "dataset": "test_in_domain",
+      "rows": 39,
+      "sha256": "ad489dbaa23241a46133dfb2f67bb00b78ddb43a979c15875f7876f356887b09",
+      "structure_verified": true
+    },
+    {
+      "dataset": "test_cross_domain",
+      "rows": 50,
+      "sha256": "237a057b565132ca5a2c7c1dbcff3a74cb699fb33ec1af73e89ff9820336aab8",
+      "structure_verified": true
+    },
+    {
+      "dataset": "train_unfiltered_50",
+      "rows": 50,
+      "sha256": "85537bd4aad5c34263ff81a3e405daf998b64f9a191fcbf989da1c31878eca0c",
+      "structure_verified": true
+    },
+    {
+      "dataset": "train_quality_070_50",
+      "rows": 50,
+      "sha256": "9800186cf24ceba047df43bdbfd59cd4418e3e4f2e910daa32dd7bc8c547f3e5",
+      "structure_verified": true
+    },
+    {
+      "dataset": "train_quality_080_50",
+      "rows": 50,
+      "sha256": "6a441aa01b72135f0eaf01ff32ddb756b23fe3ed71a460b5effe1f6b364d2c2f",
+      "structure_verified": true
+    }
+  ],
+  "experiment_inventory": [
+    {
+      "dataset": "train_unfiltered_50",
+      "sentence_pairs": 50,
+      "corpus_distribution": {
+        "CCMatrix": 30,
+        "MultiCCAligned": 20
+      },
+      "training_membership_verified": true,
+      "training_content_verified": true
+    },
+    {
+      "dataset": "train_quality_070_50",
+      "sentence_pairs": 50,
+      "corpus_distribution": {
+        "CCMatrix": 30,
+        "MultiCCAligned": 20
+      },
+      "training_membership_verified": true,
+      "training_content_verified": true
+    },
+    {
+      "dataset": "train_quality_080_50",
+      "sentence_pairs": 50,
+      "corpus_distribution": {
+        "CCMatrix": 30,
+        "MultiCCAligned": 20
+      },
+      "training_membership_verified": true,
+      "training_content_verified": true
+    }
+  ],
+  "semantic_scores_verified": 500,
+  "semantic_inventory": [
+    {
+      "dataset": "train_unfiltered_50",
+      "threshold": null,
+      "minimum_similarity": 0.13307151198387146,
+      "mean_similarity": 0.7871433359384536,
+      "maximum_similarity": 0.9848836064338684,
+      "threshold_verified": true
+    },
+    {
+      "dataset": "train_quality_070_50",
+      "threshold": 0.7,
+      "minimum_similarity": 0.717350959777832,
+      "mean_similarity": 0.8829437124729157,
+      "maximum_similarity": 0.9902060031890869,
+      "threshold_verified": true
+    },
+    {
+      "dataset": "train_quality_080_50",
+      "threshold": 0.8,
+      "minimum_similarity": 0.8000033497810364,
+      "mean_similarity": 0.9056396853923797,
+      "maximum_similarity": 0.9838203191757202,
+      "threshold_verified": true
+    }
+  ],
+  "split_overlap_inventory": [
+    {
+      "first_split": "train",
+      "second_split": "validation",
+      "ids": 0,
+      "sources": 0,
+      "targets": 0,
+      "pairs": 0
+    },
+    {
+      "first_split": "train",
+      "second_split": "test_in_domain",
+      "ids": 0,
+      "sources": 0,
+      "targets": 0,
+      "pairs": 0
+    },
+    {
+      "first_split": "train",
+      "second_split": "test_cross_domain",
+      "ids": 0,
+      "sources": 0,
+      "targets": 0,
+      "pairs": 0
+    },
+    {
+      "first_split": "validation",
+      "second_split": "test_in_domain",
+      "ids": 0,
+      "sources": 0,
+      "targets": 0,
+      "pairs": 0
+    },
+    {
+      "first_split": "validation",
+      "second_split": "test_cross_domain",
+      "ids": 0,
+      "sources": 0,
+      "targets": 0,
+      "pairs": 0
+    },
+    {
+      "first_split": "test_in_domain",
+      "second_split": "test_cross_domain",
+      "ids": 0,
+      "sources": 0,
+      "targets": 0,
+      "pairs": 0
+    }
+  ],
+  "experiment_overlap": [
+    {
+      "first_experiment": "train_unfiltered_50",
+      "second_experiment": "train_quality_070_50",
+      "shared_pairs": 7,
+      "jaccard_similarity": 0.07526881720430108
+    },
+    {
+      "first_experiment": "train_unfiltered_50",
+      "second_experiment": "train_quality_080_50",
+      "shared_pairs": 9,
+      "jaccard_similarity": 0.0989010989010989
+    },
+    {
+      "first_experiment": "train_quality_070_50",
+      "second_experiment": "train_quality_080_50",
+      "shared_pairs": 11,
+      "jaccard_similarity": 0.12359550561797752
+    }
+  ],
+  "completion_marker_integrity": true,
+  "matched_training_sizes": true,
+  "matched_corpus_composition": true,
+  "semantic_thresholds_verified": true,
+  "exact_normalized_split_isolation": true,
+  "near_duplicate_leakage_verified": false,
+  "document_level_leakage_verified": false,
+  "full_external_benchmark_overlap_rechecked": false,
+  "standard_dataset_generation_started": false,
+  "status": "PASSED"
+}

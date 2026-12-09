@@ -1,0 +1,7 @@
+left_split,right_split,sample_id_overlap,normalized_source_overlap,normalized_target_overlap,normalized_pair_overlap,passed
+train.csv,validation.csv,0,0,0,0,True
+train.csv,test_in_domain.csv,0,0,0,0,True
+train.csv,test_cross_domain.csv,0,0,0,0,True
+validation.csv,test_in_domain.csv,0,0,0,0,True
+validation.csv,test_cross_domain.csv,0,0,0,0,True
+test_in_domain.csv,test_cross_domain.csv,0,0,0,0,True

@@ -1,0 +1,4 @@
+experiment,dataset,sentence_pairs,bidirectional_examples,CCMatrix,MultiCCAligned,training_membership_verified,content_verified
+E1,train_unfiltered_50.csv,50,100,30,20,True,True
+E2,train_quality_070_50.csv,50,100,30,20,True,True
+E3,train_quality_080_50.csv,50,100,30,20,True,True

@@ -1,0 +1,100 @@
+{
+  "created_at_utc": "2026-12-09T19:23:52.744866+00:00",
+  "repository_url": "https://github.com/tasneemzouhair-coder/P4-machine-translation.git",
+  "source_branch": "feature/persian-korean-migration",
+  "expected_commit": "d5ce02811c88a23aacb6d5458556b35617631c34",
+  "actual_commit": "d5ce02811c88a23aacb6d5458556b35617631c34",
+  "config_sha256": "19d1d85ee42db45f5427cfe2027e4da3a3143a86dca09c43d1d9d077c51e9d1c",
+  "requirements_sha256": "7c05d213cdb4ec2cb7c3fb31c3767e6d5a286c118bc29f504627281dcc3c11b9",
+  "dataset_version": "2.0.0-rc2",
+  "critical_files_verified": 16,
+  "implementation_inventory": [
+    {
+      "path": "configs/persian_korean_config.json",
+      "size_bytes": 7487,
+      "sha256": "19d1d85ee42db45f5427cfe2027e4da3a3143a86dca09c43d1d9d077c51e9d1c"
+    },
+    {
+      "path": "requirements.txt",
+      "size_bytes": 527,
+      "sha256": "7c05d213cdb4ec2cb7c3fb31c3767e6d5a286c118bc29f504627281dcc3c11b9"
+    },
+    {
+      "path": "scripts/download_data.py",
+      "size_bytes": 3983,
+      "sha256": "7be865da936721a5f64fcd1519cd3b81857cb3255275d3c603214b0d6f431f62"
+    },
+    {
+      "path": "scripts/download_flores.py",
+      "size_bytes": 10703,
+      "sha256": "d2cbe02c9de1a60a972206769de2215b9c3c1ddf6829b49489fb315744e4bd96"
+    },
+    {
+      "path": "scripts/prepare_data.py",
+      "size_bytes": 27698,
+      "sha256": "de3a0ff56c93f9b6eec5f464b36f328b9faaa8f20a3b076327cd759b4230a96e"
+    },
+    {
+      "path": "scripts/dataset/loading.py",
+      "size_bytes": 3810,
+      "sha256": "42ce4572c56b2797850f6e529bc8c30dcdd0b3d581d0639bb9a2f20642caddbe"
+    },
+    {
+      "path": "scripts/dataset/normalization.py",
+      "size_bytes": 3200,
+      "sha256": "521a2317beec16c3895d966c91f747a4c32643d55ea38543ab3130936c83b7ea"
+    },
+    {
+      "path": "scripts/dataset/structural_filtering.py",
+      "size_bytes": 5062,
+      "sha256": "aa94d4fc139491679e9a7a2edda0a39dce403ed76974898a944bf0fdcf8b4315"
+    },
+    {
+      "path": "scripts/dataset/deduplication.py",
+      "size_bytes": 5850,
+      "sha256": "8c3002a9bbe7ed9d81707ec58a47c621e6b3252db4b2bad87223f778337d0289"
+    },
+    {
+      "path": "scripts/dataset/semantic_filtering.py",
+      "size_bytes": 13430,
+      "sha256": "bc072e4fd69d3d4e8efdfd5dea049391f7d21079ca0a826adcc71e6454ee023b"
+    },
+    {
+      "path": "scripts/dataset/leakage_prevention.py",
+      "size_bytes": 7336,
+      "sha256": "ec988a4d3b26700f20b297c421a945215b8f2d4359d8455187960deccc59758e"
+    },
+    {
+      "path": "scripts/dataset/splitting.py",
+      "size_bytes": 17078,
+      "sha256": "30c4d2266c5bb7d2473292efea48d86b63e7063da574b531800df917c09e5d66"
+    },
+    {
+      "path": "scripts/dataset/reporting.py",
+      "size_bytes": 15025,
+      "sha256": "9432ba20c6ee77ec7ff56f6807ffefb8a01c098a0bc1608040547760bfa6562c"
+    },
+    {
+      "path": "tests/test_dataset_pipeline.py",
+      "size_bytes": 16978,
+      "sha256": "e0d1edc390c45d187274049a72b6cbbf3a8194dda94bf114cca7c5c7a1a98dae"
+    },
+    {
+      "path": "tests/test_pipeline_rc2.py",
+      "size_bytes": 15147,
+      "sha256": "5f12e980da5112be835f1c56e549fd67928b03d9a0f7300e0449d3908eb728af"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 17400,
+      "sha256": "76a1b57182de10c912dec3b70e6c8645896a798de0ec78caab965dbaaeec7f77"
+    }
+  ],
+  "working_tree_clean": true,
+  "previous_generated_artifacts_present": false,
+  "model_cache_empty": true,
+  "authentication_persisted": false,
+  "remote_repository_modified": false,
+  "checkout_duration_seconds": 11.098969146999934,
+  "status": "PASSED"
+}

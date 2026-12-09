@@ -1,0 +1,7 @@
+dataset,flores_split,flores_pairs,sources,targets,pairs
+train,dev,997,0,0,0
+validation,dev,997,0,0,0
+test_in_domain,dev,997,0,0,0
+train,devtest,1012,0,0,0
+validation,devtest,1012,0,0,0
+test_in_domain,devtest,1012,0,0,0

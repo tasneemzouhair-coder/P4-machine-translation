@@ -1,0 +1,7 @@
+direction,metric,tie_margin,direct_wins,ties,pivot_wins,samples
+fa_ko,chrF++,1.0,27,18,55,100
+fa_ko,reference_similarity,0.01,29,31,40,100
+fa_ko,source_similarity,0.01,35,37,28,100
+ko_fa,chrF++,1.0,39,16,45,100
+ko_fa,reference_similarity,0.01,33,28,39,100
+ko_fa,source_similarity,0.01,40,33,27,100

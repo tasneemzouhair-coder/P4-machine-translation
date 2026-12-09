@@ -1,0 +1,5 @@
+experiment,samples,mean_sentence_chrf,numeric_source_samples,source_numeric_mismatch_count,reference_numeric_mismatch_count,median_length_ratio,unusual_length_count
+fa_ko_direct,100,28.169088894845505,22,4,8,0.93875,1
+fa_ko_pivot,100,29.633804942428032,22,6,7,0.9483828090385467,2
+ko_fa_direct,100,38.17350851752888,31,17,10,0.9705627705627706,2
+ko_fa_pivot,100,38.902424472511655,31,16,7,0.9426075268817204,1

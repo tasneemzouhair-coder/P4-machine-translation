@@ -1,0 +1,11 @@
+{
+  "dataset_split": "FLORES dev",
+  "predictions_analyzed": 400,
+  "paired_comparisons": 200,
+  "semantic_tie_margin": 0.01,
+  "chrf_tie_margin": 1.0,
+  "qualitative_candidates": 40,
+  "unique_qualitative_candidates": 33,
+  "human_evaluation_performed": false,
+  "flores_devtest_accessed": false
+}
