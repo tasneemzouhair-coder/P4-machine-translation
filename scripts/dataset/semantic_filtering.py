@@ -90,6 +90,72 @@ def calculate_chunk_fingerprint(
     return digest.hexdigest()
 
 
+
+
+def validate_cached_scores(scores, records, max_sequence_length):
+    """Validate cached score structure and numerical integrity."""
+
+    if not isinstance(scores, list):
+        return False
+
+    if len(scores) != len(records):
+        return False
+
+    required_fields = {
+        "sample_id",
+        "semantic_similarity",
+        "source_semantic_token_length",
+        "target_semantic_token_length",
+        "potentially_truncated"
+    }
+
+    for score, record in zip(scores, records):
+
+        if not isinstance(score, dict):
+            return False
+
+        if not required_fields.issubset(score):
+            return False
+
+        if score["sample_id"] != record["sample_id"]:
+            return False
+
+        similarity = score["semantic_similarity"]
+
+        if isinstance(similarity, bool):
+            return False
+
+        if not isinstance(similarity, (int, float)):
+            return False
+
+        if not np.isfinite(similarity):
+            return False
+
+        if not -1.0 <= similarity <= 1.0:
+            return False
+
+        source_length = score["source_semantic_token_length"]
+        target_length = score["target_semantic_token_length"]
+
+        for length in [source_length, target_length]:
+
+            if type(length) is not int or length < 1:
+                return False
+
+        expected_truncation = (
+            source_length > max_sequence_length
+            or target_length > max_sequence_length
+        )
+
+        if type(score["potentially_truncated"]) is not bool:
+            return False
+
+        if score["potentially_truncated"] != expected_truncation:
+            return False
+
+    return True
+
+
 class SemanticScorer:
     """Configuration-driven LaBSE semantic scorer."""
 
@@ -411,6 +477,11 @@ class SemanticScorer:
                         checkpoint["fingerprint"] == fingerprint
                         and checkpoint["metadata"] == metadata
                         and cached_ids == expected_ids
+                        and validate_cached_scores(
+                            checkpoint["scores"],
+                            chunk,
+                            self.max_sequence_length
+                        )
                     ):
 
                         cached_scores = checkpoint["scores"]
@@ -419,7 +490,9 @@ class SemanticScorer:
                     OSError,
                     ValueError,
                     KeyError,
-                    TypeError
+                    TypeError,
+                    AttributeError,
+                    OverflowError
                 ):
 
                     cached_scores = None

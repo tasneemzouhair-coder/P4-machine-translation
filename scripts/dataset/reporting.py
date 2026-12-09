@@ -405,6 +405,24 @@ def verify_dataset_manifest(
 
     verification = {}
 
+    expected_files = {
+        information["filename"]
+        for information in manifest["datasets"].values()
+    }
+
+    actual_files = {
+        path.name
+        for path in dataset_directory.glob("*.csv")
+        if path.is_file()
+    }
+
+    unexpected_files = actual_files - expected_files
+
+    if unexpected_files:
+        raise AssertionError(
+            f"Unexpected dataset files: {sorted(unexpected_files)}"
+        )
+
     for name, information in manifest[
         "datasets"
     ].items():

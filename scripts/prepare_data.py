@@ -1,6 +1,11 @@
 """Persian-Korean dataset preparation pipeline."""
 
 import argparse
+import fcntl
+import shutil
+
+from contextlib import contextmanager
+from datetime import datetime, timezone
 import hashlib
 import json
 import random
@@ -21,7 +26,7 @@ from dataset.leakage_prevention import EvaluationLeakageIndex
 
 from dataset.splitting import (
     create_group_splits,
-    create_nested_training_subsets,
+    create_matched_training_subsets,
     summarize_splits,
     verify_splits
 )
@@ -52,22 +57,6 @@ DEFAULT_CONFIG = (
     / "persian_korean_config.json"
 )
 
-MODES = {
-    "smoke": {
-        "CCMatrix": 300,
-        "MultiCCAligned": 200,
-        "ted_candidates": 150,
-        "ted_test_size": 50,
-        "training_sizes": [50]
-    },
-    "standard": {
-        "CCMatrix": 12000,
-        "MultiCCAligned": 8000,
-        "ted_candidates": 2000,
-        "ted_test_size": 500,
-        "training_sizes": [5000]
-    }
-}
 
 
 def initialize_seeds(seed):
@@ -128,10 +117,16 @@ def verify_raw_archives(raw_directory, config):
     manifest = {}
 
     required_corpora = [
-        "CCMatrix",
-        "MultiCCAligned",
-        "TED2020"
+        *config["active_corpora"]["training"],
+        config["active_corpora"]["cross_domain_evaluation"]
     ]
+
+    excluded = set(config["active_corpora"]["excluded"])
+
+    if excluded.intersection(required_corpora):
+        raise ValueError(
+            "Excluded corpus selected for processing"
+        )
 
     for corpus in required_corpora:
 
@@ -173,15 +168,21 @@ def build_protected_index(
 
     index = EvaluationLeakageIndex(config)
 
-    print("Indexing complete TED2020 corpus...")
+    cross_domain_corpus = config[
+        "active_corpora"
+    ]["cross_domain_evaluation"]
+
+    print(
+        f"Indexing complete {cross_domain_corpus} corpus..."
+    )
 
     index.add_records(
         stream_configured_corpus(
             raw_directory,
-            "TED2020",
+            cross_domain_corpus,
             config
         ),
-        "TED2020"
+        cross_domain_corpus
     )
 
     for split in ["dev", "devtest"]:
@@ -295,7 +296,7 @@ def collect_training_candidates(
 
     with DeduplicationIndex(database_path) as index:
 
-        for corpus in ["CCMatrix", "MultiCCAligned"]:
+        for corpus in config["active_corpora"]["training"]:
 
             print(f"\nProcessing {corpus}...")
 
@@ -310,7 +311,7 @@ def collect_training_candidates(
 
             sampled, population = reservoir_sample(
                 records,
-                mode_settings[corpus],
+                mode_settings["training_candidates"][corpus],
                 corpus_seed(seed, corpus)
             )
 
@@ -333,7 +334,7 @@ def collect_training_candidates(
     return candidates, deduplication_statistics
 
 
-def collect_ted_candidates(
+def collect_cross_domain_candidates(
     raw_directory,
     intermediate_directory,
     config,
@@ -342,10 +343,14 @@ def collect_ted_candidates(
 
     seed = config["random_seed"]
 
+    cross_domain_corpus = config[
+        "active_corpora"
+    ]["cross_domain_evaluation"]
+
     flores_index = EvaluationLeakageIndex(config)
 
     flores_directory = (
-        intermediate_directory.parent / "flores"
+        intermediate_directory.parent.parent / "flores"
     )
 
     for split in ["dev", "devtest"]:
@@ -361,7 +366,7 @@ def collect_ted_candidates(
 
     database_path = (
         intermediate_directory
-        / "ted_deduplication.sqlite"
+        / "cross_domain_deduplication.sqlite"
     )
 
     with DeduplicationIndex(database_path) as index:
@@ -370,7 +375,7 @@ def collect_ted_candidates(
 
             records = stream_configured_corpus(
                 raw_directory,
-                "TED2020",
+                cross_domain_corpus,
                 config
             )
 
@@ -395,12 +400,12 @@ def collect_ted_candidates(
 
         sampled, population = reservoir_sample(
             eligible_records(),
-            mode_settings["ted_candidates"],
-            corpus_seed(seed, "TED2020")
+            mode_settings["cross_domain_candidates"],
+            corpus_seed(seed, cross_domain_corpus)
         )
 
     print(
-        f"TED2020: {population:,} eligible pairs; "
+        f"{cross_domain_corpus}: {population:,} eligible pairs; "
         f"{len(sampled):,} sampled"
     )
 
@@ -482,52 +487,215 @@ def filter_nllb_lengths(records, config):
 def construct_training_subsets(
     training_records,
     sizes,
-    seed
+    seed,
+    config
 ):
+
+    settings = config["training_experiments"]
+
+    if not settings["match_training_sizes"]:
+        raise ValueError("Matched training sizes are required")
+
+    if not settings["match_corpus_composition"]:
+        raise ValueError("Matched corpus composition is required")
+
+    proportions = settings["corpus_proportions"]
+
+    conditions = settings["conditions"]
+
+    if set(proportions) != set(
+        config["active_corpora"]["training"]
+    ):
+        raise ValueError(
+            "Corpus proportions do not match active training corpora"
+        )
 
     subsets = {}
     availability = {}
+    experiment_statistics = {}
 
-    thresholds = {
-        "unfiltered": None,
-        "quality_070": 0.70,
-        "quality_080": 0.80
-    }
+    for label, condition in conditions.items():
 
-    for label, threshold in thresholds.items():
+        threshold = condition["minimum_similarity"]
 
-        eligible_count = sum(
-            not record.get("potentially_truncated", False)
+        available_records = [
+            record
+            for record in training_records
+            if not record.get("potentially_truncated", False)
             and (
                 threshold is None
                 or record["semantic_similarity"] >= threshold
             )
-            for record in training_records
+        ]
+
+        availability[label] = {
+            "total": len(available_records),
+            "by_corpus": dict(
+                Counter(
+                    record["corpus"]
+                    for record in available_records
+                )
+            )
+        }
+
+        selected_subsets = create_matched_training_subsets(
+            training_records,
+            sizes=sizes,
+            corpus_proportions=proportions,
+            seed=seed,
+            minimum_similarity=threshold
         )
 
-        availability[label] = eligible_count
+        for size, selected in selected_subsets.items():
 
-        for size in sizes:
+            subset_name = f"train_{label}_{size}"
 
-            if eligible_count < size:
+            subsets[subset_name] = selected
 
-                print(
-                    f"Skipping {label}_{size}: "
-                    f"only {eligible_count:,} eligible"
+            scores = np.asarray(
+                [
+                    record["semantic_similarity"]
+                    for record in selected
+                ],
+                dtype=float
+            )
+
+            experiment_statistics[subset_name] = {
+                "experiment_id": condition["experiment_id"],
+                "sentence_pairs": len(selected),
+                "minimum_similarity": threshold,
+                "corpus_distribution": dict(
+                    Counter(
+                        record["corpus"]
+                        for record in selected
+                    )
+                ),
+                "mean_semantic_similarity": float(
+                    np.mean(scores)
+                ),
+                "median_semantic_similarity": float(
+                    np.median(scores)
+                ),
+                "minimum_observed_similarity": float(
+                    np.min(scores)
+                ),
+                "maximum_observed_similarity": float(
+                    np.max(scores)
+                ),
+                "bidirectional_examples": (
+                    2 * len(selected)
+                    if settings["bidirectional_training"]
+                    else len(selected)
+                )
+            }
+
+            print(
+                f"{subset_name}: "
+                f"{len(selected):,} pairs | "
+                f"{experiment_statistics[subset_name]['corpus_distribution']}"
+            )
+
+    # Verify matching across experimental conditions.
+
+    for size in sizes:
+
+        expected_distribution = {
+            corpus: int(round(size * proportion))
+            for corpus, proportion in proportions.items()
+            if int(round(size * proportion)) > 0
+        }
+
+        for label in conditions:
+
+            subset_name = f"train_{label}_{size}"
+
+            if subset_name not in subsets:
+                raise AssertionError(
+                    f"Missing required experiment: {subset_name}"
                 )
 
-                continue
+            statistics = experiment_statistics[subset_name]
 
-            subset = create_nested_training_subsets(
-                training_records,
-                sizes=[size],
-                seed=seed,
-                minimum_similarity=threshold
-            )[size]
+            if statistics["sentence_pairs"] != size:
+                raise AssertionError(
+                    f"Incorrect training size: {subset_name}"
+                )
 
-            subsets[f"train_{label}_{size}"] = subset
+            if (
+                statistics["corpus_distribution"]
+                != expected_distribution
+            ):
+                raise AssertionError(
+                    f"Incorrect corpus composition: {subset_name}"
+                )
 
-    return subsets, availability
+    return subsets, availability, experiment_statistics
+
+
+
+
+@contextmanager
+def execution_lock(data_root, mode):
+    """Prevent concurrent execution of the same preparation mode."""
+
+    lock_directory = Path(data_root) / "intermediate" / "locks"
+    lock_directory.mkdir(parents=True, exist_ok=True)
+
+    lock_path = lock_directory / f"{mode}.lock"
+
+    with lock_path.open("a+", encoding="utf-8") as lock_file:
+
+        try:
+
+            fcntl.flock(
+                lock_file.fileno(),
+                fcntl.LOCK_EX | fcntl.LOCK_NB
+            )
+
+        except BlockingIOError as error:
+
+            raise RuntimeError(
+                f"Preparation mode already running: {mode}"
+            ) from error
+
+        try:
+
+            yield
+
+        finally:
+
+            fcntl.flock(
+                lock_file.fileno(),
+                fcntl.LOCK_UN
+            )
+
+
+def reset_generated_directory(directory, allowed_parent):
+    """Recreate a generated output directory safely."""
+
+    directory = Path(directory)
+    allowed_parent = Path(allowed_parent)
+
+    if directory.is_symlink():
+        raise ValueError(
+            f"Refusing to reset symbolic link: {directory}"
+        )
+
+    if directory.resolve().parent != allowed_parent.resolve():
+        raise ValueError(
+            f"Unsafe generated directory: {directory}"
+        )
+
+    if directory.exists():
+
+        if not directory.is_dir():
+            raise ValueError(
+                f"Expected a directory: {directory}"
+            )
+
+        shutil.rmtree(directory)
+
+    directory.mkdir(parents=True, exist_ok=True)
 
 
 def main():
@@ -562,12 +730,44 @@ def main():
 
     args = parser.parse_args()
 
+    with execution_lock(args.data_root, args.mode):
+        run_pipeline(args)
+
+
+def run_pipeline(args):
+
     start_time = time.perf_counter()
 
     with args.config.open("r", encoding="utf-8") as file:
         config = json.load(file)
 
-    mode_settings = MODES[args.mode]
+    mode_settings = config["execution_modes"][args.mode]
+
+    cross_domain_corpus = config[
+        "active_corpora"
+    ]["cross_domain_evaluation"]
+
+    active_training = set(
+        config["active_corpora"]["training"]
+    )
+
+    excluded = set(
+        config["active_corpora"]["excluded"]
+    )
+
+    if active_training.intersection(excluded):
+        raise ValueError("Excluded training corpus selected")
+
+    if cross_domain_corpus in excluded:
+        raise ValueError("Excluded evaluation corpus selected")
+
+    if cross_domain_corpus in active_training:
+        raise ValueError(
+            "Cross-domain corpus cannot be a training corpus"
+        )
+
+    if config["external_benchmark"]["allow_training"]:
+        raise ValueError("FLORES training is prohibited")
 
     initialize_seeds(config["random_seed"])
 
@@ -575,7 +775,9 @@ def main():
 
     raw_directory = data_root / "raw"
     flores_directory = data_root / "flores"
-    intermediate_directory = data_root / "intermediate"
+    intermediate_directory = (
+        data_root / "intermediate" / args.mode
+    )
 
     checkpoint_directory = data_root / "semantic"
 
@@ -588,6 +790,18 @@ def main():
     )
 
     figure_directory = report_directory / "figures"
+
+    reset_generated_directory(
+        output_directory,
+        data_root / "processed"
+    )
+
+    reset_generated_directory(
+        report_directory,
+        data_root / "audits"
+    )
+
+    completion_marker = output_directory / "_SUCCESS.json"
 
     for directory in [
         intermediate_directory,
@@ -673,26 +887,28 @@ def main():
         if not record["potentially_truncated"]
     ]
 
-    print("\n--- Stage 5: TED2020 evaluation sampling ---")
+    print(
+        f"\n--- Stage 5: {cross_domain_corpus} evaluation sampling ---"
+    )
 
-    ted_candidates = collect_ted_candidates(
+    cross_domain_candidates = collect_cross_domain_candidates(
         raw_directory,
         intermediate_directory,
         config,
         mode_settings
     )
 
-    ted_scored = list(
+    cross_domain_scored = list(
         scorer.score_records(
-            ted_candidates,
+            cross_domain_candidates,
             checkpoint_directory,
-            f"{args.mode}_ted"
+            f"{args.mode}_{cross_domain_corpus}_evaluation"
         )
     )
 
-    ted_eligible = [
+    cross_domain_eligible = [
         record
-        for record in ted_scored
+        for record in cross_domain_scored
         if record["semantic_eligible"]
     ]
 
@@ -737,33 +953,40 @@ def main():
 
     print("\n--- Stage 8: Training subset construction ---")
 
-    subsets, availability = construct_training_subsets(
-        splits["train"],
-        mode_settings["training_sizes"],
-        config["random_seed"]
+    subsets, availability, experiment_statistics = (
+        construct_training_subsets(
+            splits["train"],
+            mode_settings["training_sizes"],
+            config["random_seed"],
+            config
+        )
     )
 
-    ted_test_size = mode_settings["ted_test_size"]
+    cross_domain_test_size = mode_settings[
+        "cross_domain_test_size"
+    ]
 
-    if len(ted_eligible) < ted_test_size:
+    if len(cross_domain_eligible) < cross_domain_test_size:
 
         raise ValueError(
-            "Insufficient eligible TED evaluation pairs"
+            f"Insufficient eligible {cross_domain_corpus} pairs: "
+            f"{len(cross_domain_eligible)} available, "
+            f"{cross_domain_test_size} required"
         )
 
-    ted_test, _ = reservoir_sample(
-        ted_eligible,
-        ted_test_size,
+    cross_domain_test, _ = reservoir_sample(
+        cross_domain_eligible,
+        cross_domain_test_size,
         corpus_seed(
             config["random_seed"],
-            "TED2020-final"
+            f"{cross_domain_corpus}-final"
         )
     )
 
     datasets = {
         **splits,
         **subsets,
-        "test_cross_domain": ted_test
+        "test_cross_domain": cross_domain_test
     }
 
     print("\n--- Stage 9: Dataset export ---")
@@ -869,21 +1092,50 @@ def main():
         "deduplication": deduplication_statistics,
         "split_summary": summarize_splits(splits),
         "training_subset_availability": availability,
+        "training_experiment_statistics": experiment_statistics,
+        "matched_training_sizes": True,
+        "matched_corpus_composition": True,
         "exported_training_subsets": sorted(subsets),
-        "ted_evaluation_pairs": len(ted_test),
+        "cross_domain_corpus": cross_domain_corpus,
+        "cross_domain_evaluation_pairs": len(cross_domain_test),
+        "active_training_corpora": config["active_corpora"]["training"],
+        "excluded_corpora": config["active_corpora"]["excluded"],
         "elapsed_seconds": elapsed_seconds,
         "status": "provisional",
         "limitations": [
             "Near-duplicate detection not executed",
             "Document-level leakage not checked",
-            "Corpus composition not matched across quality subsets",
-            "Corpus licensing review pending"
+            "Training corpus rights remain source-dependent",
+            "Legal clearance has not been established",
+            "Public dataset and checkpoint release prohibited by project policy"
         ]
     }
 
     write_json(
         report_directory / "dataset_statistics.json",
         summary
+    )
+
+    write_json(
+        completion_marker,
+        {
+            "status": "completed",
+            "mode": args.mode,
+            "dataset_version": config["dataset_version"],
+            "config_sha256": summary["config_sha256"],
+            "dataset_manifest_sha256": calculate_sha256(
+                output_directory / "dataset_manifest.json"
+            ),
+            "dataset_statistics_sha256": calculate_sha256(
+                report_directory / "dataset_statistics.json"
+            ),
+            "verified_datasets": export_verification[
+                "verified_datasets"
+            ],
+            "completed_at_utc": datetime.now(
+                timezone.utc
+            ).isoformat()
+        }
     )
 
     print("\n--- Dataset Preparation Summary ---")

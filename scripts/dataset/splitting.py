@@ -509,3 +509,216 @@ def summarize_splits(
         }
 
     return summary
+
+def create_matched_training_subsets(
+    training_records: list[dict],
+    sizes: list[int],
+    corpus_proportions: dict[str, float],
+    seed: int = 42,
+    minimum_similarity: float | None = None
+) -> dict[int, list[dict]]:
+    """Create deterministic, corpus-matched nested training subsets."""
+
+    if not sizes:
+        raise ValueError("No training sizes specified")
+
+    if any(size <= 0 for size in sizes):
+        raise ValueError("Training sizes must be positive")
+
+    if not corpus_proportions:
+        raise ValueError("No corpus proportions specified")
+
+    if any(
+        proportion <= 0
+        for proportion in corpus_proportions.values()
+    ):
+        raise ValueError("Corpus proportions must be positive")
+
+    if not np.isclose(
+        sum(corpus_proportions.values()), 1.0
+    ):
+        raise ValueError("Corpus proportions must sum to 1")
+
+    if minimum_similarity is not None:
+        if not -1.0 <= minimum_similarity <= 1.0:
+            raise ValueError("Invalid cosine similarity threshold")
+
+    eligible_by_corpus = {
+        corpus: []
+        for corpus in corpus_proportions
+    }
+
+    seen_ids = set()
+
+    for record in training_records:
+
+        if record.get("split") != "train":
+            raise ValueError(
+                "Training subsets must contain training records only"
+            )
+
+        sample_id = record["sample_id"]
+
+        if sample_id in seen_ids:
+            raise ValueError(
+                f"Duplicate training sample ID: {sample_id}"
+            )
+
+        seen_ids.add(sample_id)
+
+        corpus = record["corpus"]
+
+        if corpus not in eligible_by_corpus:
+            raise ValueError(
+                f"Unexpected training corpus: {corpus}"
+            )
+
+        if record.get("potentially_truncated", False):
+            continue
+
+        if "semantic_similarity" not in record:
+            raise ValueError(
+                f"Missing semantic similarity: {sample_id}"
+            )
+
+        similarity = float(record["semantic_similarity"])
+
+        if not np.isfinite(similarity):
+            raise ValueError(
+                f"Invalid semantic similarity: {sample_id}"
+            )
+
+        if (
+            minimum_similarity is not None
+            and similarity < minimum_similarity
+        ):
+            continue
+
+        eligible_by_corpus[corpus].append(record)
+
+    # Independent deterministic random ordering per corpus.
+
+    ordered_by_corpus = {}
+
+    for corpus, records in eligible_by_corpus.items():
+
+        records = sorted(
+            records,
+            key=lambda record: record["sample_id"]
+        )
+
+        payload = f"{seed}:{corpus}".encode("utf-8")
+
+        corpus_seed = int.from_bytes(
+            hashlib.sha256(payload).digest()[:8],
+            "big"
+        )
+
+        rng = np.random.default_rng(corpus_seed)
+
+        permutation = rng.permutation(len(records))
+
+        ordered_by_corpus[corpus] = [
+            records[index]
+            for index in permutation
+        ]
+
+    subsets = {}
+
+    for size in sorted(set(sizes)):
+
+        quotas = {}
+
+        for corpus, proportion in corpus_proportions.items():
+
+            exact_quota = size * proportion
+
+            if not np.isclose(
+                exact_quota,
+                round(exact_quota),
+                rtol=0,
+                atol=1e-9
+            ):
+                raise ValueError(
+                    f"Non-integer quota for {corpus}: "
+                    f"{exact_quota}"
+                )
+
+            quotas[corpus] = int(round(exact_quota))
+
+        if sum(quotas.values()) != size:
+            raise AssertionError("Corpus quotas do not sum to size")
+
+        selected = []
+
+        for corpus, quota in quotas.items():
+
+            available = len(ordered_by_corpus[corpus])
+
+            if available < quota:
+                raise ValueError(
+                    f"Insufficient eligible {corpus} records: "
+                    f"{available:,} available, "
+                    f"{quota:,} required, "
+                    f"threshold={minimum_similarity}"
+                )
+
+            selected.extend(
+                ordered_by_corpus[corpus][:quota]
+            )
+
+        # Deterministic mixed-corpus ordering.
+
+        selected.sort(
+            key=lambda record: (
+                hashlib.sha256(
+                    f"{seed}:{record['sample_id']}".encode("utf-8")
+                ).hexdigest(),
+                record["sample_id"]
+            )
+        )
+
+        observed = dict(
+            Counter(
+                record["corpus"]
+                for record in selected
+            )
+        )
+
+        if observed != {
+            corpus: quota
+            for corpus, quota in quotas.items()
+            if quota > 0
+        }:
+            raise AssertionError("Corpus composition mismatch")
+
+        if len(selected) != size:
+            raise AssertionError("Training subset size mismatch")
+
+        selected_ids = {
+            record["sample_id"]
+            for record in selected
+        }
+
+        if len(selected_ids) != size:
+            raise AssertionError("Duplicate selected sample IDs")
+
+        subsets[size] = selected
+
+    # Verify nested membership across sizes.
+
+    previous_ids = set()
+
+    for size in sorted(subsets):
+
+        current_ids = {
+            record["sample_id"]
+            for record in subsets[size]
+        }
+
+        if not previous_ids.issubset(current_ids):
+            raise AssertionError("Nested subset verification failed")
+
+        previous_ids = current_ids
+
+    return subsets
