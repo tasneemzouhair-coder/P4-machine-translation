@@ -1,0 +1,107 @@
+{
+  "package_name": "P4_Persian_Korean_RC2_Research_Evidence",
+  "created_at_utc": "2026-12-09T19:14:50.504627+00:00",
+  "dataset_version": "2.0.0-rc2",
+  "pipeline_commit": "d5ce02811c88a23aacb6d5458556b35617631c34",
+  "fresh_runtime_reproduction_completed": false,
+  "contains_processed_sentence_pairs": false,
+  "contains_model_weights": false,
+  "contains_flores_sentences": false,
+  "files": [
+    {
+      "repository_path": "docs/dataset/persian_korean/completion_marker.json",
+      "size_bytes": 451,
+      "sha256": "7a2c52772aa11cde559e711d42725c8021f797a60df56047f4056ef19922218b"
+    },
+    {
+      "repository_path": "docs/dataset/persian_korean/dataset_manifest.json",
+      "size_bytes": 3359,
+      "sha256": "f9d661c9eaa9953682103466150c0cb5d9536156124bbe75dc24163de07270ea"
+    },
+    {
+      "repository_path": "docs/dataset/persian_korean/dataset_preparation_summary.md",
+      "size_bytes": 2986,
+      "sha256": "a46297eead42ff2ca3e417c9f049d6c866f28de68da7a78e2da3549a5c3b05f3"
+    },
+    {
+      "repository_path": "docs/dataset/persian_korean/final_verification_report.json",
+      "size_bytes": 8363,
+      "sha256": "0f774b0d9488d7d5b00ef2ac9df1dee72e523fea04a3c543a3ea4008433987be"
+    },
+    {
+      "repository_path": "docs/dataset/persian_korean/independent_smoke_verification.json",
+      "size_bytes": 5140,
+      "sha256": "07729c2ec490b8c40d1a1388571a37a1b4045f4c6acf7a3c8bd690cce4682ce7"
+    },
+    {
+      "repository_path": "docs/dataset/persian_korean/research_usage_decision.json",
+      "size_bytes": 791,
+      "sha256": "5aaaffda9aa1690ad0bd63b9895964d9fdf96cc879c041b1f9e0885abea98b31"
+    },
+    {
+      "repository_path": "docs/dataset/persian_korean/smoke_execution_report.json",
+      "size_bytes": 2708,
+      "sha256": "1840e6d129e67c12502936b99fcfc12503d93aa48ad8394cee790e7a7a5b5a1e"
+    },
+    {
+      "repository_path": "docs/dataset/persian_korean/standard_execution_report.json",
+      "size_bytes": 4354,
+      "sha256": "274dda80beebfd92eadf9976d209c061e74798b3819e46bfccad9523b6946f77"
+    },
+    {
+      "repository_path": "docs/dataset/persian_korean/team_packaging_report.json",
+      "size_bytes": 578,
+      "sha256": "96a8ec08f7073178125a248efe42cf88c4d84af16971794f23b7df509e36f8c2"
+    },
+    {
+      "repository_path": "figures/dataset/persian_korean/dataset_preparation_funnel.png",
+      "size_bytes": 64476,
+      "sha256": "7ccc8a66adfc82304751155daff38f22ecfb7efd27b7745d900ac37c90d4a716"
+    },
+    {
+      "repository_path": "figures/dataset/persian_korean/semantic_distributions.png",
+      "size_bytes": 72548,
+      "sha256": "90f625b5a8d8cdc1304f7168a5f8f26836ee68b87f4a38e577fd8710e1b1bd19"
+    },
+    {
+      "repository_path": "results/dataset/persian_korean/dataset_inventory.csv",
+      "size_bytes": 746,
+      "sha256": "2a9fde2b3cb4722caa7496482032de80876a3e07090fc05e804f443845750e51"
+    },
+    {
+      "repository_path": "results/dataset/persian_korean/dataset_statistics.json",
+      "size_bytes": 4279,
+      "sha256": "c57057ba4ae3b317304b35bac6d676c3dbf41751fe23be8c90c0dd01c2efb1f8"
+    },
+    {
+      "repository_path": "results/dataset/persian_korean/experiment_inventory.csv",
+      "size_bytes": 346,
+      "sha256": "14a58547bb889f5ea632f1c573f119f393ea4c3b6c5cc1deb8d2a92feab9db77"
+    },
+    {
+      "repository_path": "results/dataset/persian_korean/experiment_overlap.csv",
+      "size_bytes": 277,
+      "sha256": "dd293042cf4b84deb998ad360faf6de395d7eed42a6354539d9156ae74229a05"
+    },
+    {
+      "repository_path": "results/dataset/persian_korean/experimental_comparison.csv",
+      "size_bytes": 565,
+      "sha256": "8c19e0f255ee8101811844de6253f94cd45ca9caf3c05226f8da9f8a5fec2a6c"
+    },
+    {
+      "repository_path": "results/dataset/persian_korean/flores_overlap.csv",
+      "size_bytes": 219,
+      "sha256": "580af669bcc7ea3c624de1f9d3df1dcbf07bdddbc53d393a8555058c354983ed"
+    },
+    {
+      "repository_path": "results/dataset/persian_korean/semantic_verification.csv",
+      "size_bytes": 923,
+      "sha256": "72f95c12cb8df63b2d7a42b3f58c6970d1ecb240053764e1ab78f6270058bcdf"
+    },
+    {
+      "repository_path": "results/dataset/persian_korean/split_overlap.csv",
+      "size_bytes": 249,
+      "sha256": "be9decd8ccbe26b94e960a8fd78d18a4793415439421aff4fddb33a6216dfa56"
+    }
+  ]
+}

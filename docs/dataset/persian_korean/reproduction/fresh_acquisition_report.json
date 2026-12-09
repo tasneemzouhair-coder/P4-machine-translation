@@ -1,0 +1,72 @@
+{
+  "created_at_utc": "2026-12-09T19:28:42.895057+00:00",
+  "git_commit": "d5ce02811c88a23aacb6d5458556b35617631c34",
+  "automatic_acquisition_verified": true,
+  "download_script": "scripts/download_data.py",
+  "active_corpora": [
+    "CCMatrix",
+    "MultiCCAligned",
+    "WikiMatrix"
+  ],
+  "excluded_corpora": [
+    "TED2020",
+    "KDE4"
+  ],
+  "active_archives_verified": 3,
+  "excluded_archives_downloaded_unnecessarily": [
+    "TED2020_v1_fa-ko.zip",
+    "KDE4_v2_fa-ko.zip"
+  ],
+  "excluded_archives_retained": false,
+  "all_archive_checksums_verified": true,
+  "all_archive_crc_checks_verified": true,
+  "total_archive_bytes": 196381336,
+  "total_expected_raw_pairs": 2498176,
+  "corpus_inventory": [
+    {
+      "corpus": "CCMatrix",
+      "version": "1",
+      "archive_filename": "CCMatrix_v1_fa-ko.zip",
+      "download_url": "https://object.pouta.csc.fi/OPUS-CCMatrix/v1/moses/fa-ko.txt.zip",
+      "expected_raw_pairs": 1561939,
+      "size_bytes": 112797828,
+      "size_mib": 107.57239151000977,
+      "sha256": "d3640e7affe222cf98ff0364e44210a01781230a1ad2af39a449c44c03bf3741",
+      "member_count": 5,
+      "checksum_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "corpus": "MultiCCAligned",
+      "version": "1.1",
+      "archive_filename": "MultiCCAligned_v1.1_fa-ko.zip",
+      "download_url": "https://object.pouta.csc.fi/OPUS-MultiCCAligned/v1.1/moses/fa-ko.txt.zip",
+      "expected_raw_pairs": 909664,
+      "size_bytes": 80939468,
+      "size_mib": 77.18989181518555,
+      "sha256": "e76b47ab4936e5fa65707fa1aa87a44a2091644118e3fff31a5398d4b50dd29c",
+      "member_count": 5,
+      "checksum_verified": true,
+      "zip_crc_verified": true
+    },
+    {
+      "corpus": "WikiMatrix",
+      "version": "1",
+      "archive_filename": "WikiMatrix_v1_fa-ko.zip",
+      "download_url": "https://object.pouta.csc.fi/OPUS-WikiMatrix/v1/moses/fa-ko.txt.zip",
+      "expected_raw_pairs": 26573,
+      "size_bytes": 2644040,
+      "size_mib": 2.5215530395507812,
+      "sha256": "f7b4f7c4867832535f325380e1eb0624f73438f8b0525457f72e7f44c6060fcd",
+      "member_count": 5,
+      "checksum_verified": true,
+      "zip_crc_verified": true
+    }
+  ],
+  "previous_archives_reused": false,
+  "model_cache_empty": true,
+  "repository_clean": true,
+  "download_duration_seconds": 143.53306812699998,
+  "total_duration_seconds": 146.16181843100003,
+  "status": "PASSED"
+}

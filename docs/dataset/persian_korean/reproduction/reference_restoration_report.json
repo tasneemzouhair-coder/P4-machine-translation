@@ -1,0 +1,22 @@
+{
+  "created_at_utc": "2026-12-09T19:22:44.903036+00:00",
+  "backup_sha256": "be6dfee7841e6275dd695c0374b4a41a454b48ef7bf7749326da8d0cc86951db",
+  "backup_payload_files_verified": 29,
+  "reference_files_restored": [
+    "reproduction_reference.json",
+    "original_smoke_verification.json",
+    "original_smoke_execution_report.json",
+    "original_standard_verification.json"
+  ],
+  "git_commit": "d5ce02811c88a23aacb6d5458556b35617631c34",
+  "config_sha256": "19d1d85ee42db45f5427cfe2027e4da3a3143a86dca09c43d1d9d077c51e9d1c",
+  "standard_reference_checksums": 7,
+  "original_smoke_verification_passed": true,
+  "original_standard_verification_passed": true,
+  "original_datasets_restored": false,
+  "original_model_caches_restored": false,
+  "original_semantic_checkpoints_restored": false,
+  "uploaded_backup_removed": true,
+  "fresh_runtime_independence_preserved": true,
+  "status": "PASSED"
+}

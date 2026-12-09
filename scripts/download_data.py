@@ -90,6 +90,110 @@ def download_archive(url, output_path, expected_checksum):
             temporary_path.unlink()
 
 
+
+def select_corpora(config):
+    """Select active corpora while preserving configuration order.
+
+    Configurations without active_corpora retain the legacy
+    behavior of selecting all configured corpora.
+    """
+
+    corpora = config.get("corpora")
+
+    if not isinstance(corpora, dict) or not corpora:
+        raise ValueError(
+            "Configuration must contain a non-empty corpora mapping."
+        )
+
+    if "active_corpora" not in config:
+        return dict(corpora)
+
+    active = config["active_corpora"]
+
+    if not isinstance(active, dict):
+        raise ValueError(
+            "active_corpora must be a mapping."
+        )
+
+    training = active.get("training")
+    cross_domain = active.get("cross_domain_evaluation")
+    excluded = active.get("excluded", [])
+
+    if (
+        not isinstance(training, list)
+        or not training
+        or any(
+            not isinstance(name, str) or not name.strip()
+            for name in training
+        )
+    ):
+        raise ValueError(
+            "Active training corpora must be a non-empty list of names."
+        )
+
+    if (
+        not isinstance(cross_domain, str)
+        or not cross_domain.strip()
+    ):
+        raise ValueError(
+            "A valid cross-domain evaluation corpus is required."
+        )
+
+    if (
+        not isinstance(excluded, list)
+        or any(
+            not isinstance(name, str) or not name.strip()
+            for name in excluded
+        )
+    ):
+        raise ValueError(
+            "Excluded corpora must be a list of corpus names."
+        )
+
+    if len(training) != len(set(training)):
+        raise ValueError(
+            "Duplicate active training corpus declarations."
+        )
+
+    if len(excluded) != len(set(excluded)):
+        raise ValueError(
+            "Duplicate excluded corpus declarations."
+        )
+
+    if cross_domain in training:
+        raise ValueError(
+            "Cross-domain evaluation corpus cannot also be "
+            "an active training corpus."
+        )
+
+    active_names = set(training) | {cross_domain}
+    excluded_names = set(excluded)
+
+    conflicts = active_names & excluded_names
+
+    if conflicts:
+        raise ValueError(
+            f"Corpora cannot be both active and excluded: "
+            f"{sorted(conflicts)}"
+        )
+
+    missing = (
+        active_names | excluded_names
+    ) - set(corpora)
+
+    if missing:
+        raise ValueError(
+            f"Declared corpora missing from configuration: "
+            f"{sorted(missing)}"
+        )
+
+    return {
+        name: info
+        for name, info in corpora.items()
+        if name in active_names
+    }
+
+
 def main():
 
     parser = argparse.ArgumentParser(
@@ -99,7 +203,7 @@ def main():
     parser.add_argument(
         "--config",
         type=Path,
-        default=PROJECT_ROOT / "configs/dataset_config.json"
+        default=PROJECT_ROOT / "configs" / "persian_korean_config.json"
     )
 
     parser.add_argument(
@@ -118,6 +222,14 @@ def main():
 
         config = json.load(f)
 
+    selected_corpora = select_corpora(config)
+
+    skipped_corpora = [
+        name
+        for name in config["corpora"]
+        if name not in selected_corpora
+    ]
+
     raw_dir = PROJECT_ROOT / "data/raw"
 
     raw_dir.mkdir(
@@ -129,7 +241,14 @@ def main():
 
     verified = 0
 
-    for name, info in config["corpora"].items():
+    print("Selected corpora:", ", ".join(selected_corpora))
+
+    if skipped_corpora:
+        print("Inactive corpora skipped:", ", ".join(skipped_corpora))
+
+    print()
+
+    for name, info in selected_corpora.items():
 
         output_path = raw_dir / info["archive_filename"]
 
@@ -189,7 +308,7 @@ def main():
 
     print(
         f"\nVerified corpora: "
-        f"{verified}/{len(config['corpora'])}"
+        f"{verified}/{len(selected_corpora)}"
     )
 
     print("Dataset acquisition: PASSED")

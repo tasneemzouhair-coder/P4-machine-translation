@@ -1,0 +1,13 @@
+{
+  "method": "paired percentile bootstrap",
+  "resamples": 10000,
+  "confidence_level": 0.95,
+  "random_seed": 42,
+  "difference_definition": "pivot_minus_direct",
+  "dataset_split": "FLORES dev",
+  "samples_per_direction": 100,
+  "comparisons": 8,
+  "execution_seconds": 4.265384955000627,
+  "multiple_comparison_adjustment": false,
+  "flores_devtest_accessed": false
+}
