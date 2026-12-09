@@ -1,0 +1,13 @@
+{
+  "method": "paired approximate randomization",
+  "alternative": "two-sided",
+  "randomizations": 10000,
+  "random_seed": 42,
+  "significance_level": 0.05,
+  "multiple_comparison_correction": "Holm-Bonferroni",
+  "comparison_family_size": 8,
+  "dataset_split": "FLORES dev",
+  "samples_per_direction": 100,
+  "execution_seconds": 3.520149596999545,
+  "flores_devtest_accessed": false
+}
