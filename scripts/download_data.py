@@ -99,7 +99,7 @@ def main():
     parser.add_argument(
         "--config",
         type=Path,
-        default=PROJECT_ROOT / "configs/dataset_config.json"
+        default=PROJECT_ROOT / "configs" / "persian_korean_config.json"
     )
 
     parser.add_argument(
