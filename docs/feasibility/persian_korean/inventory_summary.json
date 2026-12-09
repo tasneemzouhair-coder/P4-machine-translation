@@ -1,0 +1,11 @@
+{
+  "project": "Persian-Korean Machine Translation",
+  "artifact_count": 68,
+  "total_size_bytes": 7191428,
+  "critical_artifacts_expected": 17,
+  "critical_artifacts_verified": 17,
+  "missing_critical_artifacts": [],
+  "checksum_algorithm": "SHA-256",
+  "raw_corpora_included": false,
+  "model_weights_included": false
+}
