@@ -1,0 +1,2 @@
+language_pair,random_auc,hard_auc,combined_auc,best_f1_threshold,best_f1,precision,recall,potentially_truncated_pairs
+fa-ko,0.9999919517831327,0.9970463044097186,0.9985191280964256,0.7,0.9784244856999498,0.9789156626506024,0.9779338014042126,0

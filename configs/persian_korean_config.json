@@ -1,0 +1,266 @@
+{
+  "dataset_version": "2.0.0-rc2",
+  "status": "provisional",
+  "random_seed": 42,
+  "languages": {
+    "source": {
+      "name": "Persian",
+      "iso_code": "fa",
+      "nllb_code": "pes_Arab"
+    },
+    "target": {
+      "name": "Korean",
+      "iso_code": "ko",
+      "nllb_code": "kor_Hang"
+    },
+    "pivot": {
+      "name": "English",
+      "iso_code": "en",
+      "nllb_code": "eng_Latn"
+    }
+  },
+  "corpora": {
+    "CCMatrix": {
+      "version": "1",
+      "download_url": "https://object.pouta.csc.fi/OPUS-CCMatrix/v1/moses/fa-ko.txt.zip",
+      "archive_filename": "CCMatrix_v1_fa-ko.zip",
+      "sha256": "d3640e7affe222cf98ff0364e44210a01781230a1ad2af39a449c44c03bf3741",
+      "expected_raw_pairs": 1561939,
+      "purpose": "primary_training"
+    },
+    "MultiCCAligned": {
+      "version": "1.1",
+      "download_url": "https://object.pouta.csc.fi/OPUS-MultiCCAligned/v1.1/moses/fa-ko.txt.zip",
+      "archive_filename": "MultiCCAligned_v1.1_fa-ko.zip",
+      "sha256": "e76b47ab4936e5fa65707fa1aa87a44a2091644118e3fff31a5398d4b50dd29c",
+      "expected_raw_pairs": 909664,
+      "purpose": "supplementary_training"
+    },
+    "TED2020": {
+      "version": "1",
+      "download_url": "https://object.pouta.csc.fi/OPUS-TED2020/v1/moses/fa-ko.txt.zip",
+      "archive_filename": "TED2020_v1_fa-ko.zip",
+      "sha256": "3f7228b4398ccd8e084303139a68ce9ca9fe6205f558b991fd7e0d27cfa0940f",
+      "expected_raw_pairs": 296108,
+      "purpose": "excluded_pending_permission"
+    },
+    "WikiMatrix": {
+      "version": "1",
+      "download_url": "https://object.pouta.csc.fi/OPUS-WikiMatrix/v1/moses/fa-ko.txt.zip",
+      "archive_filename": "WikiMatrix_v1_fa-ko.zip",
+      "sha256": "f7b4f7c4867832535f325380e1eb0624f73438f8b0525457f72e7f44c6060fcd",
+      "expected_raw_pairs": 26573,
+      "purpose": "cross_domain_evaluation"
+    },
+    "KDE4": {
+      "version": "2",
+      "download_url": "https://object.pouta.csc.fi/OPUS-KDE4/v2/moses/fa-ko.txt.zip",
+      "archive_filename": "KDE4_v2_fa-ko.zip",
+      "sha256": "d2221066b518cb4bce87bb69611f6ca123650936ff0341f8e73ab4c045d84ca4",
+      "expected_raw_pairs": 54922,
+      "purpose": "excluded"
+    }
+  },
+  "external_benchmark": {
+    "name": "FLORES-200",
+    "download_url": "https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz",
+    "sha256": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6",
+    "development_split": "dev",
+    "final_evaluation_split": "devtest",
+    "allow_training": false
+  },
+  "normalization": {
+    "unicode_form": "NFC",
+    "collapse_whitespace": true,
+    "casefold": false,
+    "remove_numeric_citations": false,
+    "normalize_persian_character_variants": true,
+    "preserve_zero_width_non_joiner": true,
+    "preserve_original_text": true
+  },
+  "structural_filtering": {
+    "remove_empty_pairs": true,
+    "remove_identical_pairs": true,
+    "remove_normalized_duplicates": true,
+    "require_source_arabic_script": true,
+    "require_target_hangul_script": true,
+    "audit_numeric_inconsistency": true,
+    "length_ratio_threshold": null
+  },
+  "semantic_filtering": {
+    "model_id": "sentence-transformers/LaBSE",
+    "revision": "836121a0533e5664b21c7aacc5d22951f2b8b25b",
+    "max_sequence_length": 256,
+    "batch_size_cpu": 16,
+    "batch_size_gpu": 64,
+    "processing_chunk_size": 5000,
+    "normalize_embeddings": true,
+    "similarity_metric": "cosine",
+    "primary_threshold": 0.7,
+    "sensitivity_thresholds": [
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8
+    ],
+    "reject_truncated_pairs": true,
+    "checkpointing": true
+  },
+  "sampling": {
+    "method": "deterministic_random_sampling",
+    "random_seed": 42,
+    "training_candidate_budget": null,
+    "proposed_training_sizes": [
+      5000,
+      10000,
+      25000,
+      50000
+    ],
+    "nested_training_subsets": true
+  },
+  "leakage_prevention": {
+    "exact_source_matching": true,
+    "exact_target_matching": true,
+    "exact_pair_matching": true,
+    "cross_corpus_deduplication": true,
+    "near_duplicate_method": "pending_integration",
+    "document_level_overlap_check": false,
+    "protected_evaluation_corpora": [
+      "WikiMatrix",
+      "FLORES-200"
+    ],
+    "document_level_check_status": "not_implemented"
+  },
+  "splitting": {
+    "method": "GroupShuffleSplit",
+    "grouping_algorithm": "Union-Find",
+    "train_proportion": 0.8,
+    "validation_proportion": 0.1,
+    "test_proportion": 0.1,
+    "random_seed": 42,
+    "cross_domain_corpus": "WikiMatrix"
+  },
+  "tokenizer": {
+    "model_id": "facebook/nllb-200-distilled-600M",
+    "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+    "training_max_source_length": 128,
+    "training_max_target_length": 128,
+    "padding": "dynamic"
+  },
+  "evaluation": {
+    "directions": [
+      "fa-ko",
+      "ko-fa"
+    ],
+    "metrics": [
+      "BLEU",
+      "chrF++",
+      "LaBSE"
+    ],
+    "num_beams": 4,
+    "max_input_length": 512,
+    "max_new_tokens": 128,
+    "do_sample": false,
+    "length_penalty": 1.0,
+    "confidence_level": 0.95,
+    "bootstrap_resamples": 10000,
+    "significance_level": 0.05,
+    "record_latency": true,
+    "record_hardware": true,
+    "randomization_resamples": 10000,
+    "significance_test": "paired_approximate_randomization",
+    "multiple_comparison_correction": "Holm"
+  },
+  "export": {
+    "encoding": "utf-8",
+    "format": "csv",
+    "columns": [
+      "sample_id",
+      "source",
+      "target",
+      "corpus",
+      "pair_id"
+    ],
+    "line_terminator": "\n",
+    "sample_id_format": "corpus_version_originalPairID",
+    "pair_id_indexing": "zero-based"
+  },
+  "expected_results": null,
+  "active_corpora": {
+    "training": [
+      "CCMatrix",
+      "MultiCCAligned"
+    ],
+    "cross_domain_evaluation": "WikiMatrix",
+    "excluded": [
+      "TED2020",
+      "KDE4"
+    ]
+  },
+  "training_experiments": {
+    "match_training_sizes": true,
+    "match_corpus_composition": true,
+    "corpus_proportions": {
+      "CCMatrix": 0.6,
+      "MultiCCAligned": 0.4
+    },
+    "conditions": {
+      "unfiltered": {
+        "experiment_id": "E1",
+        "minimum_similarity": null
+      },
+      "quality_070": {
+        "experiment_id": "E2",
+        "minimum_similarity": 0.7
+      },
+      "quality_080": {
+        "experiment_id": "E3",
+        "minimum_similarity": 0.8
+      }
+    },
+    "insufficient_samples_policy": "fail_explicitly",
+    "bidirectional_training": true
+  },
+  "execution_modes": {
+    "smoke": {
+      "training_candidates": {
+        "CCMatrix": 300,
+        "MultiCCAligned": 200
+      },
+      "cross_domain_candidates": 200,
+      "cross_domain_test_size": 50,
+      "training_sizes": [
+        50
+      ]
+    },
+    "standard": {
+      "training_candidates": {
+        "CCMatrix": 12000,
+        "MultiCCAligned": 8000
+      },
+      "cross_domain_candidates": 2000,
+      "cross_domain_test_size": 500,
+      "training_sizes": [
+        5000
+      ]
+    }
+  },
+  "licensing": {
+    "project_scope": "non_commercial_academic_research",
+    "legal_clearance_established": false,
+    "training_corpus_status": {
+      "CCMatrix": "conditional",
+      "MultiCCAligned": "conditional"
+    },
+    "excluded_pending_permission": [
+      "TED2020"
+    ],
+    "public_dataset_release": false,
+    "public_checkpoint_release": false,
+    "public_sentence_level_predictions_release": false,
+    "aggregate_metrics_release": true,
+    "flores_training_allowed": false,
+    "wiki_matrix_evaluation_status": "proposed"
+  }
+}

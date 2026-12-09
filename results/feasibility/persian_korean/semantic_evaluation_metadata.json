@@ -1,0 +1,16 @@
+{
+  "model": "sentence-transformers/LaBSE",
+  "revision": "836121a0533e5664b21c7aacc5d22951f2b8b25b",
+  "device": "cpu",
+  "batch_size": 16,
+  "max_sequence_length": 256,
+  "dataset_split": "FLORES dev",
+  "prediction_count": 400,
+  "unique_sentences": 600,
+  "embedding_dimension": 768,
+  "encoding_seconds": 108.6304386970005,
+  "potentially_truncated_sentences": 0,
+  "truncated_prediction_records": 0,
+  "fine_tuning_performed": false,
+  "flores_devtest_accessed": false
+}

@@ -1,0 +1,4 @@
+corpus,version,archive_filename,download_url,expected_raw_pairs,size_bytes,size_mib,sha256,member_count,checksum_verified,zip_crc_verified
+CCMatrix,1,CCMatrix_v1_fa-ko.zip,https://object.pouta.csc.fi/OPUS-CCMatrix/v1/moses/fa-ko.txt.zip,1561939,112797828,107.57239151000977,d3640e7affe222cf98ff0364e44210a01781230a1ad2af39a449c44c03bf3741,5,True,True
+MultiCCAligned,1.1,MultiCCAligned_v1.1_fa-ko.zip,https://object.pouta.csc.fi/OPUS-MultiCCAligned/v1.1/moses/fa-ko.txt.zip,909664,80939468,77.18989181518555,e76b47ab4936e5fa65707fa1aa87a44a2091644118e3fff31a5398d4b50dd29c,5,True,True
+WikiMatrix,1,WikiMatrix_v1_fa-ko.zip,https://object.pouta.csc.fi/OPUS-WikiMatrix/v1/moses/fa-ko.txt.zip,26573,2644040,2.5215530395507812,f7b4f7c4867832535f325380e1eb0624f73438f8b0525457f72e7f44c6060fcd,5,True,True

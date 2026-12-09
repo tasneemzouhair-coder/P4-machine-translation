@@ -1,0 +1,141 @@
+{
+  "dataset_version": "2.0.0-rc2",
+  "datasets": {
+    "test_cross_domain": {
+      "columns": [
+        "sample_id",
+        "source",
+        "target",
+        "corpus",
+        "pair_id"
+      ],
+      "corpus_distribution": {
+        "WikiMatrix": 50
+      },
+      "filename": "test_cross_domain.csv",
+      "records": 50,
+      "sha256": "237a057b565132ca5a2c7c1dbcff3a74cb699fb33ec1af73e89ff9820336aab8",
+      "size_bytes": 15094
+    },
+    "test_in_domain": {
+      "columns": [
+        "sample_id",
+        "source",
+        "target",
+        "corpus",
+        "pair_id"
+      ],
+      "corpus_distribution": {
+        "CCMatrix": 24,
+        "MultiCCAligned": 15
+      },
+      "filename": "test_in_domain.csv",
+      "records": 39,
+      "sha256": "ad489dbaa23241a46133dfb2f67bb00b78ddb43a979c15875f7876f356887b09",
+      "size_bytes": 10216
+    },
+    "train": {
+      "columns": [
+        "sample_id",
+        "source",
+        "target",
+        "corpus",
+        "pair_id"
+      ],
+      "corpus_distribution": {
+        "CCMatrix": 236,
+        "MultiCCAligned": 163
+      },
+      "filename": "train.csv",
+      "records": 399,
+      "sha256": "1aee5a22a664a4d806f2421985f11e539811079170c431a1cd7a913b1b8f9145",
+      "size_bytes": 93190
+    },
+    "train_quality_070_50": {
+      "columns": [
+        "sample_id",
+        "source",
+        "target",
+        "corpus",
+        "pair_id"
+      ],
+      "corpus_distribution": {
+        "CCMatrix": 30,
+        "MultiCCAligned": 20
+      },
+      "filename": "train_quality_070_50.csv",
+      "records": 50,
+      "sha256": "9800186cf24ceba047df43bdbfd59cd4418e3e4f2e910daa32dd7bc8c547f3e5",
+      "size_bytes": 10800
+    },
+    "train_quality_080_50": {
+      "columns": [
+        "sample_id",
+        "source",
+        "target",
+        "corpus",
+        "pair_id"
+      ],
+      "corpus_distribution": {
+        "CCMatrix": 30,
+        "MultiCCAligned": 20
+      },
+      "filename": "train_quality_080_50.csv",
+      "records": 50,
+      "sha256": "6a441aa01b72135f0eaf01ff32ddb756b23fe3ed71a460b5effe1f6b364d2c2f",
+      "size_bytes": 12004
+    },
+    "train_unfiltered_50": {
+      "columns": [
+        "sample_id",
+        "source",
+        "target",
+        "corpus",
+        "pair_id"
+      ],
+      "corpus_distribution": {
+        "CCMatrix": 30,
+        "MultiCCAligned": 20
+      },
+      "filename": "train_unfiltered_50.csv",
+      "records": 50,
+      "sha256": "85537bd4aad5c34263ff81a3e405daf998b64f9a191fcbf989da1c31878eca0c",
+      "size_bytes": 12773
+    },
+    "validation": {
+      "columns": [
+        "sample_id",
+        "source",
+        "target",
+        "corpus",
+        "pair_id"
+      ],
+      "corpus_distribution": {
+        "CCMatrix": 21,
+        "MultiCCAligned": 18
+      },
+      "filename": "validation.csv",
+      "records": 39,
+      "sha256": "6900605f8d67ffac797a4e3fbe3eaa043893c7908bcf8b60439433c5be3ce20a",
+      "size_bytes": 9750
+    }
+  },
+  "languages": {
+    "pivot": {
+      "iso_code": "en",
+      "name": "English",
+      "nllb_code": "eng_Latn"
+    },
+    "source": {
+      "iso_code": "fa",
+      "name": "Persian",
+      "nllb_code": "pes_Arab"
+    },
+    "target": {
+      "iso_code": "ko",
+      "name": "Korean",
+      "nllb_code": "kor_Hang"
+    }
+  },
+  "random_seed": 42
+}

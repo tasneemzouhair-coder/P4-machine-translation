@@ -1,0 +1,4 @@
+first_experiment,second_experiment,shared_pairs,jaccard_similarity
+train_unfiltered_5000,train_quality_070_5000,1527,0.18021952083087453
+train_unfiltered_5000,train_quality_080_5000,1594,0.18962645729241018
+train_quality_070_5000,train_quality_080_5000,2069,0.2608750472828143

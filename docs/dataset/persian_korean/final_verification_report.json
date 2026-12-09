@@ -1,0 +1,304 @@
+{
+  "created_at_utc": "2026-12-09T19:05:21.326149+00:00",
+  "git_commit": "d5ce02811c88a23aacb6d5458556b35617631c34",
+  "dataset_version": "2.0.0-rc2",
+  "mode": "standard",
+  "dataset_files_verified": 7,
+  "training_semantic_scores_verified": 20000,
+  "wikimatrix_semantic_scores_verified": 2000,
+  "matched_training_sizes": true,
+  "matched_corpus_composition": true,
+  "semantic_thresholds_verified": true,
+  "exact_normalized_split_isolation": true,
+  "flores_exact_overlap_verified": true,
+  "held_out_corpus_isolation": true,
+  "unique_experimental_training_pairs": 10428,
+  "dataset_inventory": [
+    {
+      "dataset": "train",
+      "rows": 15928,
+      "size_bytes": 3716198,
+      "sha256": "a79d0be9310ed33866de90b82e280f7fd01f42cff2c35dbf766a9256876af65a",
+      "structure_verified": true
+    },
+    {
+      "dataset": "validation",
+      "rows": 1542,
+      "size_bytes": 387569,
+      "sha256": "ac072cc134336381c5dd8b812eafb0f4f245a39934512592066f1eff30fe7a8b",
+      "structure_verified": true
+    },
+    {
+      "dataset": "test_in_domain",
+      "rows": 1551,
+      "size_bytes": 376232,
+      "sha256": "c18deb7dfde67ac8d4c5454479e6960f500523752553c01733da00ccb04d63bc",
+      "structure_verified": true
+    },
+    {
+      "dataset": "test_cross_domain",
+      "rows": 500,
+      "size_bytes": 148537,
+      "sha256": "c11655df7047c16c42dc2e574e81e56187175d672ba5f3af1d08296479e13f9a",
+      "structure_verified": true
+    },
+    {
+      "dataset": "train_unfiltered_5000",
+      "rows": 5000,
+      "size_bytes": 1152755,
+      "sha256": "12a67c7afd4684b4fcc92d03a3ce07463a9a3a3317832a37acee9285764a909b",
+      "structure_verified": true
+    },
+    {
+      "dataset": "train_quality_070_5000",
+      "rows": 5000,
+      "size_bytes": 1219240,
+      "sha256": "8a99071b0509244cbb72727b0fb870c4f65b446ae73d919efa742f65473df566",
+      "structure_verified": true
+    },
+    {
+      "dataset": "train_quality_080_5000",
+      "rows": 5000,
+      "size_bytes": 1299453,
+      "sha256": "719f055754d573465559425b3db6480ac0ef6fa728c07579f3b46b5142582d08",
+      "structure_verified": true
+    }
+  ],
+  "experiment_inventory": [
+    {
+      "dataset": "train_unfiltered_5000",
+      "sentence_pairs": 5000,
+      "corpus_distribution": {
+        "CCMatrix": 3000,
+        "MultiCCAligned": 2000
+      },
+      "training_membership_verified": true,
+      "training_content_verified": true
+    },
+    {
+      "dataset": "train_quality_070_5000",
+      "sentence_pairs": 5000,
+      "corpus_distribution": {
+        "CCMatrix": 3000,
+        "MultiCCAligned": 2000
+      },
+      "training_membership_verified": true,
+      "training_content_verified": true
+    },
+    {
+      "dataset": "train_quality_080_5000",
+      "sentence_pairs": 5000,
+      "corpus_distribution": {
+        "CCMatrix": 3000,
+        "MultiCCAligned": 2000
+      },
+      "training_membership_verified": true,
+      "training_content_verified": true
+    }
+  ],
+  "semantic_inventory": [
+    {
+      "dataset": "train",
+      "rows": 15928,
+      "threshold": null,
+      "minimum_similarity": -0.35665884613990784,
+      "mean_similarity": 0.7829571197874515,
+      "median_similarity": 0.8519260585308075,
+      "maximum_similarity": 0.9978991150856018,
+      "truncation_rejections_verified": true,
+      "threshold_verified": true
+    },
+    {
+      "dataset": "validation",
+      "rows": 1542,
+      "threshold": 0.7,
+      "minimum_similarity": 0.7010369300842285,
+      "mean_similarity": 0.8720643504507037,
+      "median_similarity": 0.8844166994094849,
+      "maximum_similarity": 0.998328447341919,
+      "truncation_rejections_verified": true,
+      "threshold_verified": true
+    },
+    {
+      "dataset": "test_in_domain",
+      "rows": 1551,
+      "threshold": 0.7,
+      "minimum_similarity": 0.7005349397659302,
+      "mean_similarity": 0.8737483213671863,
+      "median_similarity": 0.884462833404541,
+      "maximum_similarity": 0.9951947331428528,
+      "truncation_rejections_verified": true,
+      "threshold_verified": true
+    },
+    {
+      "dataset": "test_cross_domain",
+      "rows": 500,
+      "threshold": 0.7,
+      "minimum_similarity": 0.7011751532554626,
+      "mean_similarity": 0.8353674829006195,
+      "median_similarity": 0.8355443775653839,
+      "maximum_similarity": 0.9845736026763916,
+      "truncation_rejections_verified": true,
+      "threshold_verified": true
+    },
+    {
+      "dataset": "train_unfiltered_5000",
+      "rows": 5000,
+      "threshold": null,
+      "minimum_similarity": -0.35665884613990784,
+      "mean_similarity": 0.7800455664183944,
+      "median_similarity": 0.8515457808971405,
+      "maximum_similarity": 0.9972307085990906,
+      "truncation_rejections_verified": true,
+      "threshold_verified": true
+    },
+    {
+      "dataset": "train_quality_070_5000",
+      "rows": 5000,
+      "threshold": 0.7,
+      "minimum_similarity": 0.700669527053833,
+      "mean_similarity": 0.8705128317952157,
+      "median_similarity": 0.8838834464550018,
+      "maximum_similarity": 0.9962254762649536,
+      "truncation_rejections_verified": true,
+      "threshold_verified": true
+    },
+    {
+      "dataset": "train_quality_080_5000",
+      "rows": 5000,
+      "threshold": 0.8,
+      "minimum_similarity": 0.8003014326095581,
+      "mean_similarity": 0.8946736854195595,
+      "median_similarity": 0.8978398740291595,
+      "maximum_similarity": 0.9978991150856018,
+      "truncation_rejections_verified": true,
+      "threshold_verified": true
+    }
+  ],
+  "split_overlap_inventory": [
+    {
+      "first_split": "train",
+      "second_split": "validation",
+      "ids": 0,
+      "sources": 0,
+      "targets": 0,
+      "pairs": 0
+    },
+    {
+      "first_split": "train",
+      "second_split": "test_in_domain",
+      "ids": 0,
+      "sources": 0,
+      "targets": 0,
+      "pairs": 0
+    },
+    {
+      "first_split": "train",
+      "second_split": "test_cross_domain",
+      "ids": 0,
+      "sources": 0,
+      "targets": 0,
+      "pairs": 0
+    },
+    {
+      "first_split": "validation",
+      "second_split": "test_in_domain",
+      "ids": 0,
+      "sources": 0,
+      "targets": 0,
+      "pairs": 0
+    },
+    {
+      "first_split": "validation",
+      "second_split": "test_cross_domain",
+      "ids": 0,
+      "sources": 0,
+      "targets": 0,
+      "pairs": 0
+    },
+    {
+      "first_split": "test_in_domain",
+      "second_split": "test_cross_domain",
+      "ids": 0,
+      "sources": 0,
+      "targets": 0,
+      "pairs": 0
+    }
+  ],
+  "flores_overlap_inventory": [
+    {
+      "dataset": "train",
+      "flores_split": "dev",
+      "flores_pairs": 997,
+      "sources": 0,
+      "targets": 0,
+      "pairs": 0
+    },
+    {
+      "dataset": "validation",
+      "flores_split": "dev",
+      "flores_pairs": 997,
+      "sources": 0,
+      "targets": 0,
+      "pairs": 0
+    },
+    {
+      "dataset": "test_in_domain",
+      "flores_split": "dev",
+      "flores_pairs": 997,
+      "sources": 0,
+      "targets": 0,
+      "pairs": 0
+    },
+    {
+      "dataset": "train",
+      "flores_split": "devtest",
+      "flores_pairs": 1012,
+      "sources": 0,
+      "targets": 0,
+      "pairs": 0
+    },
+    {
+      "dataset": "validation",
+      "flores_split": "devtest",
+      "flores_pairs": 1012,
+      "sources": 0,
+      "targets": 0,
+      "pairs": 0
+    },
+    {
+      "dataset": "test_in_domain",
+      "flores_split": "devtest",
+      "flores_pairs": 1012,
+      "sources": 0,
+      "targets": 0,
+      "pairs": 0
+    }
+  ],
+  "experiment_overlap": [
+    {
+      "first_experiment": "train_unfiltered_5000",
+      "second_experiment": "train_quality_070_5000",
+      "shared_pairs": 1527,
+      "jaccard_similarity": 0.18021952083087453
+    },
+    {
+      "first_experiment": "train_unfiltered_5000",
+      "second_experiment": "train_quality_080_5000",
+      "shared_pairs": 1594,
+      "jaccard_similarity": 0.18962645729241018
+    },
+    {
+      "first_experiment": "train_quality_070_5000",
+      "second_experiment": "train_quality_080_5000",
+      "shared_pairs": 2069,
+      "jaccard_similarity": 0.2608750472828143
+    }
+  ],
+  "near_duplicate_leakage_verified": false,
+  "document_level_leakage_verified": false,
+  "fresh_runtime_reproduction_completed": false,
+  "formal_legal_clearance_established": false,
+  "verification_duration_seconds": 2.3044206290001057,
+  "status": "PASSED"
+}
