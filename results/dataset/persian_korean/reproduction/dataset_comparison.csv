@@ -1,0 +1,8 @@
+dataset,gpu_rows,cpu_rows,gpu_size_bytes,cpu_size_bytes,cpu_sha256,row_count_match,file_size_match,schema_verified,normalized_pair_uniqueness_verified,manifest_verified
+train.csv,399,399,93190,93190,1aee5a22a664a4d806f2421985f11e539811079170c431a1cd7a913b1b8f9145,True,True,True,True,True
+validation.csv,39,39,9750,9750,6900605f8d67ffac797a4e3fbe3eaa043893c7908bcf8b60439433c5be3ce20a,True,True,True,True,True
+test_in_domain.csv,39,39,10216,10216,ad489dbaa23241a46133dfb2f67bb00b78ddb43a979c15875f7876f356887b09,True,True,True,True,True
+test_cross_domain.csv,50,50,15094,15094,237a057b565132ca5a2c7c1dbcff3a74cb699fb33ec1af73e89ff9820336aab8,True,True,True,True,True
+train_unfiltered_50.csv,50,50,12773,12773,85537bd4aad5c34263ff81a3e405daf998b64f9a191fcbf989da1c31878eca0c,True,True,True,True,True
+train_quality_070_50.csv,50,50,10800,10800,9800186cf24ceba047df43bdbfd59cd4418e3e4f2e910daa32dd7bc8c547f3e5,True,True,True,True,True
+train_quality_080_50.csv,50,50,12004,12004,6a441aa01b72135f0eaf01ff32ddb756b23fe3ed71a460b5effe1f6b364d2c2f,True,True,True,True,True

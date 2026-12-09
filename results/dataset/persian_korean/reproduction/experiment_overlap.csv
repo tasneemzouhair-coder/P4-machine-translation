@@ -1,0 +1,4 @@
+left_experiment,right_experiment,shared_pairs,union_pairs,jaccard_similarity
+E1,E2,7,93,0.07526881720430108
+E1,E3,9,91,0.0989010989010989
+E2,E3,11,89,0.12359550561797752

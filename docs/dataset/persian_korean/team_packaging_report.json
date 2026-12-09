@@ -1,0 +1,14 @@
+{
+  "created_at_utc": "2026-12-09T19:06:53.811436+00:00",
+  "package_filename": "P4_Persian_Korean_RC2_Team_Datasets.zip",
+  "package_path": "/content/persian_korean_handover/P4_Persian_Korean_RC2_Team_Datasets.zip",
+  "package_size_bytes": 3241610,
+  "package_sha256": "15447948bd310c092564f35394609b1d22a795cb0637bd42018aaafccf157a4b",
+  "dataset_files": 7,
+  "verified_payload_files": 21,
+  "zip_crc_verified": true,
+  "all_payload_checksums_verified": true,
+  "public_redistribution_allowed": false,
+  "packaging_duration_seconds": 0.7483321670001715,
+  "status": "PASSED"
+}

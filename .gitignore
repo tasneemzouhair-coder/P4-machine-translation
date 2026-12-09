@@ -276,3 +276,55 @@ dataset_engineering_release_*.zip
 
 # Reproducibility execution logs
 reproduction_test.log
+
+# =====================================================
+# Persian-Korean Machine Translation
+# =====================================================
+
+# External benchmark datasets
+/data/flores/*
+!/data/flores/.gitkeep
+
+# Intermediate dataset preparation
+/data/intermediate/*
+!/data/intermediate/.gitkeep
+
+# Semantic scoring checkpoints
+/data/semantic/*
+!/data/semantic/.gitkeep
+
+# Local dataset caches
+/data/cache/
+/data/tmp/
+/data/staging/
+
+# Partial downloads and unfinished exports
+*.part
+*.pending
+*.tmp
+
+# Generated dataset storage
+*.parquet
+*.arrow
+*.npy
+*.npz
+
+# Text-containing evaluation outputs
+/results/predictions/
+/results/translations/
+/results/samples/
+/results/semantic_scores/
+
+# Local feasibility experiment directories
+/persian_korean_feasibility/
+/georgian_vietnamese_feasibility/
+
+# Additional model and experiment caches
+/hf_cache/
+/model_cache/
+/training_checkpoints/
+/evaluation_cache/
+
+# Local notebook execution artifacts
+/notebooks/outputs/
+/notebooks/checkpoints/

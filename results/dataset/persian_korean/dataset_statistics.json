@@ -1,0 +1,147 @@
+{
+  "active_training_corpora": [
+    "CCMatrix",
+    "MultiCCAligned"
+  ],
+  "candidate_count": 20000,
+  "config_sha256": "19d1d85ee42db45f5427cfe2027e4da3a3143a86dca09c43d1d9d077c51e9d1c",
+  "cross_domain_corpus": "WikiMatrix",
+  "cross_domain_evaluation_pairs": 500,
+  "deduplication": {
+    "cross_corpus_duplicates": 19020,
+    "duplicate_pairs": 37331,
+    "processed_pairs": 2470496,
+    "unique_pairs": 2433165,
+    "within_corpus_duplicates": 18311
+  },
+  "elapsed_seconds": 585.7655504140002,
+  "excluded_corpora": [
+    "TED2020",
+    "KDE4"
+  ],
+  "exported_training_subsets": [
+    "train_quality_070_5000",
+    "train_quality_080_5000",
+    "train_unfiltered_5000"
+  ],
+  "limitations": [
+    "Near-duplicate detection not executed",
+    "Document-level leakage not checked",
+    "Training corpus rights remain source-dependent",
+    "Legal clearance has not been established",
+    "Public dataset and checkpoint release prohibited by project policy"
+  ],
+  "matched_corpus_composition": true,
+  "matched_training_sizes": true,
+  "mode": "standard",
+  "nllb_length_rejections": 97,
+  "semantic_scored": 20000,
+  "semantic_threshold_eligible": 15360,
+  "semantic_truncation_rejections": 3,
+  "split_summary": {
+    "test_in_domain": {
+      "corpus_distribution": {
+        "CCMatrix": 894,
+        "MultiCCAligned": 657
+      },
+      "independent_groups": 1549,
+      "largest_group": 2,
+      "mean_semantic_similarity": 0.8737483213671863,
+      "median_semantic_similarity": 0.884462833404541,
+      "proportion": 0.08154145418221966,
+      "records": 1551
+    },
+    "train": {
+      "corpus_distribution": {
+        "CCMatrix": 9597,
+        "MultiCCAligned": 6331
+      },
+      "independent_groups": 15857,
+      "largest_group": 6,
+      "mean_semantic_similarity": 0.7829571197874515,
+      "median_semantic_similarity": 0.8519260585308075,
+      "proportion": 0.8373902528783975,
+      "records": 15928
+    },
+    "validation": {
+      "corpus_distribution": {
+        "CCMatrix": 879,
+        "MultiCCAligned": 663
+      },
+      "independent_groups": 1540,
+      "largest_group": 2,
+      "mean_semantic_similarity": 0.8720643504507037,
+      "median_semantic_similarity": 0.8844166994094849,
+      "proportion": 0.0810682929393828,
+      "records": 1542
+    }
+  },
+  "status": "provisional",
+  "training_experiment_statistics": {
+    "train_quality_070_5000": {
+      "bidirectional_examples": 10000,
+      "corpus_distribution": {
+        "CCMatrix": 3000,
+        "MultiCCAligned": 2000
+      },
+      "experiment_id": "E2",
+      "maximum_observed_similarity": 0.9962254762649536,
+      "mean_semantic_similarity": 0.8705128317952157,
+      "median_semantic_similarity": 0.8838834464550018,
+      "minimum_observed_similarity": 0.700669527053833,
+      "minimum_similarity": 0.7,
+      "sentence_pairs": 5000
+    },
+    "train_quality_080_5000": {
+      "bidirectional_examples": 10000,
+      "corpus_distribution": {
+        "CCMatrix": 3000,
+        "MultiCCAligned": 2000
+      },
+      "experiment_id": "E3",
+      "maximum_observed_similarity": 0.9978991150856018,
+      "mean_semantic_similarity": 0.8946736854195595,
+      "median_semantic_similarity": 0.8978398740291595,
+      "minimum_observed_similarity": 0.8003014326095581,
+      "minimum_similarity": 0.8,
+      "sentence_pairs": 5000
+    },
+    "train_unfiltered_5000": {
+      "bidirectional_examples": 10000,
+      "corpus_distribution": {
+        "CCMatrix": 3000,
+        "MultiCCAligned": 2000
+      },
+      "experiment_id": "E1",
+      "maximum_observed_similarity": 0.9972307085990906,
+      "mean_semantic_similarity": 0.7800455664183944,
+      "median_semantic_similarity": 0.8515457808971405,
+      "minimum_observed_similarity": -0.35665884613990784,
+      "minimum_similarity": null,
+      "sentence_pairs": 5000
+    }
+  },
+  "training_subset_availability": {
+    "quality_070": {
+      "by_corpus": {
+        "CCMatrix": 7052,
+        "MultiCCAligned": 5171
+      },
+      "total": 12223
+    },
+    "quality_080": {
+      "by_corpus": {
+        "CCMatrix": 5559,
+        "MultiCCAligned": 4431
+      },
+      "total": 9990
+    },
+    "unfiltered": {
+      "by_corpus": {
+        "CCMatrix": 9597,
+        "MultiCCAligned": 6331
+      },
+      "total": 15928
+    }
+  }
+}

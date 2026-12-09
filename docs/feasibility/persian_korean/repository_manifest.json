@@ -1,0 +1,220 @@
+{
+  "source_archive_sha256": "9777166e35fcfbb8b8ba35240c9ca775bd3c944b944e45aac86727faf63f0011",
+  "files": [
+    {
+      "original_path": "reports/archive_member_inventory.csv",
+      "repository_path": "results/feasibility/persian_korean/archive_member_inventory.csv",
+      "sha256": "647f7d55f893369a15dfa4476d994ee1f3ce4b985c83dcd11ce3565ed67ab5be"
+    },
+    {
+      "original_path": "reports/corpus_download_manifest.csv",
+      "repository_path": "results/feasibility/persian_korean/corpus_download_manifest.csv",
+      "sha256": "065a9ea4010c17696bd064711364c1441484827f67a6f18ff9f3695bb16349bd"
+    },
+    {
+      "original_path": "reports/final_feasibility/artifact_inventory.csv",
+      "repository_path": "docs/feasibility/persian_korean/artifact_inventory.csv",
+      "sha256": "0ed5b15e5a911cbe56c4ff368ea9978f8a3269c7ecba8961c71df9efa67c497c"
+    },
+    {
+      "original_path": "reports/final_feasibility/baseline_comparison.csv",
+      "repository_path": "results/feasibility/persian_korean/baseline_comparison.csv",
+      "sha256": "f183eea3629ca8c82f26317ab80d12fa55cd689267884dfb4dabd39e790b4a0f"
+    },
+    {
+      "original_path": "reports/final_feasibility/direction_comparisons.csv",
+      "repository_path": "results/feasibility/persian_korean/direction_comparisons.csv",
+      "sha256": "2f3f6386a6107516560383872e9a6fdd75b9c6285c72a72f5e85ff98adf41170"
+    },
+    {
+      "original_path": "reports/final_feasibility/feasibility_report.json",
+      "repository_path": "docs/feasibility/persian_korean/feasibility_report.json",
+      "sha256": "04060cffeb76cadcf9e0abedb0bc4571438cfd1faabc1cefaa5de919c52c0445"
+    },
+    {
+      "original_path": "reports/final_feasibility/feasibility_report.md",
+      "repository_path": "docs/feasibility/persian_korean/feasibility_report.md",
+      "sha256": "8ce19421daaeffa68a305a8806828df6a519587168ed3e88d1bc69931dc1709b"
+    },
+    {
+      "original_path": "reports/final_feasibility/figures/01_raw_corpus_availability.png",
+      "repository_path": "figures/feasibility/persian_korean/01_raw_corpus_availability.png",
+      "sha256": "82974a9859ee51690a0d15cbe7379db027780db8fc528deca9c24c11d8c6b87b"
+    },
+    {
+      "original_path": "reports/final_feasibility/figures/02_semantic_threshold_calibration.png",
+      "repository_path": "figures/feasibility/persian_korean/02_semantic_threshold_calibration.png",
+      "sha256": "cb1be8bbc4da1fcff34185961ec5774498c13d823572fb336e69fb1d608900cb"
+    },
+    {
+      "original_path": "reports/final_feasibility/figures/03_representative_corpus_quality.png",
+      "repository_path": "figures/feasibility/persian_korean/03_representative_corpus_quality.png",
+      "sha256": "e94197b862f933338b79126b3454f67a527b3028dbe9ec3f8f7052cdc2ff9217"
+    },
+    {
+      "original_path": "reports/final_feasibility/figures/04_training_threshold_sensitivity.png",
+      "repository_path": "figures/feasibility/persian_korean/04_training_threshold_sensitivity.png",
+      "sha256": "257e6f46badf455612083c419a37110d4bb0a87de9cc58a8795566c816e2e740"
+    },
+    {
+      "original_path": "reports/final_feasibility/figures/05_lexical_baseline_comparison.png",
+      "repository_path": "figures/feasibility/persian_korean/05_lexical_baseline_comparison.png",
+      "sha256": "8a05a232601986fa39ea85cbfd789954467785c12f0c375f9d23f7a8a1fcc57a"
+    },
+    {
+      "original_path": "reports/final_feasibility/figures/06_semantic_baseline_comparison.png",
+      "repository_path": "figures/feasibility/persian_korean/06_semantic_baseline_comparison.png",
+      "sha256": "d861b62b20019795a6c8212f4e076e36748e17c90ffdb5166b165fa112d1e100"
+    },
+    {
+      "original_path": "reports/final_feasibility/figures/07_computational_efficiency.png",
+      "repository_path": "figures/feasibility/persian_korean/07_computational_efficiency.png",
+      "sha256": "74f919c33b8c635c466a776a122201e0c1d1fbbafaf5d0666ee71c4d4e0f44ef"
+    },
+    {
+      "original_path": "reports/final_feasibility/figures/08_bootstrap_confidence_intervals.png",
+      "repository_path": "figures/feasibility/persian_korean/08_bootstrap_confidence_intervals.png",
+      "sha256": "42d823efb6ff332261cb23277b18d650b2b8f794607164fb7163467da5028696"
+    },
+    {
+      "original_path": "reports/final_feasibility/figures/09_sentence_win_tie_loss.png",
+      "repository_path": "figures/feasibility/persian_korean/09_sentence_win_tie_loss.png",
+      "sha256": "66c6a1128e5e21390567140e203662dc6f84f60f3309a6fcf2e0922dadbd9f1a"
+    },
+    {
+      "original_path": "reports/final_feasibility/figures/figure_manifest.csv",
+      "repository_path": "figures/feasibility/persian_korean/figure_manifest.csv",
+      "sha256": "975f1fe5dd887893dac22b0cd4a40e834195e21be8c8174739eb3550f59cebad"
+    },
+    {
+      "original_path": "reports/final_feasibility/inventory_summary.json",
+      "repository_path": "docs/feasibility/persian_korean/inventory_summary.json",
+      "sha256": "e1d16aac54f4d4d7e53361cf7fb834b41e4d646f785c417be327ecdca741ba9a"
+    },
+    {
+      "original_path": "reports/opus_corpus_inventory.csv",
+      "repository_path": "results/feasibility/persian_korean/opus_corpus_inventory.csv",
+      "sha256": "11ee9deb9213ca5ea6907fe981665eae0b7a0e693de33f114023e29987a2a139"
+    },
+    {
+      "original_path": "reports/opus_major_corpora.csv",
+      "repository_path": "results/feasibility/persian_korean/opus_major_corpora.csv",
+      "sha256": "8924b3bed227e82ccd1b7ffe6afe42bacdbd383d751d9bbd4ac0218052462826"
+    },
+    {
+      "original_path": "reports/refined_feasibility/cross_corpus_overlap.csv",
+      "repository_path": "results/feasibility/persian_korean/cross_corpus_overlap.csv",
+      "sha256": "711c4c8e67ba319d02ae30d5a67856da03eda8b52454d24d862f41453ffd1104"
+    },
+    {
+      "original_path": "reports/refined_feasibility/flores_dev_overlap.csv",
+      "repository_path": "results/feasibility/persian_korean/flores_dev_overlap.csv",
+      "sha256": "60f2e3d03b938b83046af45c0154898b4ced5f4abac9b556f2d62362d5b37d36"
+    },
+    {
+      "original_path": "reports/refined_feasibility/normalized_corpus_inventory.csv",
+      "repository_path": "results/feasibility/persian_korean/normalized_corpus_inventory.csv",
+      "sha256": "de18a7d097462755db2e639ee0a15314519a9d7c33392edd0156eef53236e912"
+    },
+    {
+      "original_path": "reports/refined_feasibility/refined_retention_projections.csv",
+      "repository_path": "results/feasibility/persian_korean/refined_retention_projections.csv",
+      "sha256": "d874ceb86db6c17a1d93c870328f48fecb15cfa9c86610c6b42a075ef0be5535"
+    },
+    {
+      "original_path": "reports/refined_feasibility/training_threshold_sensitivity.csv",
+      "repository_path": "results/feasibility/persian_korean/training_threshold_sensitivity.csv",
+      "sha256": "a3818bd47bea56ac6e661cc8c5c24589bcb9846a463597ca1fc6e5d2cf00a63e"
+    },
+    {
+      "original_path": "reports/structural_inspection.csv",
+      "repository_path": "results/feasibility/persian_korean/structural_inspection.csv",
+      "sha256": "cd06010f1327794a57d58baaec0058cb3a11847454e0f6f637c0e69955769568"
+    },
+    {
+      "original_path": "reports/translation_benchmark/direct_pivot/error_analysis/error_analysis_metadata.json",
+      "repository_path": "results/feasibility/persian_korean/error_analysis_metadata.json",
+      "sha256": "1e3b1a83420974149012bc1343e1a5870da3f06af172b68d45e19d6fb31d547c"
+    },
+    {
+      "original_path": "reports/translation_benchmark/direct_pivot/error_analysis/experiment_diagnostics.csv",
+      "repository_path": "results/feasibility/persian_korean/experiment_diagnostics.csv",
+      "sha256": "74fc63fdfe6bc4a96699ab434165d91872627f1b06dcd45a020029d49a7b83f3"
+    },
+    {
+      "original_path": "reports/translation_benchmark/direct_pivot/error_analysis/win_tie_loss.csv",
+      "repository_path": "results/feasibility/persian_korean/win_tie_loss.csv",
+      "sha256": "079cfc96a36a84d5babab13ff90584826d7f5106574a66a07d67e02e676cd6a4"
+    },
+    {
+      "original_path": "reports/translation_benchmark/direct_pivot/semantic_evaluation/semantic_evaluation_metadata.json",
+      "repository_path": "results/feasibility/persian_korean/semantic_evaluation_metadata.json",
+      "sha256": "b575458e0424d9f970dfa66fdcf45171c1ae095154d68d63f82e99325ee77dc8"
+    },
+    {
+      "original_path": "reports/translation_benchmark/direct_pivot/semantic_evaluation/semantic_metrics.csv",
+      "repository_path": "results/feasibility/persian_korean/semantic_metrics.csv",
+      "sha256": "16e378b253d30a824722518d1ccfcb8e5869536a37c4ea92ee70f69d2b212e30"
+    },
+    {
+      "original_path": "reports/translation_benchmark/direct_pivot/statistical_analysis/bootstrap_confidence_intervals.csv",
+      "repository_path": "results/feasibility/persian_korean/bootstrap_confidence_intervals.csv",
+      "sha256": "395b29ef5097b3d4f9d8771337f3bee9ae499fb631a96b39a1a9a70ce62ffc44"
+    },
+    {
+      "original_path": "reports/translation_benchmark/direct_pivot/statistical_analysis/bootstrap_metadata.json",
+      "repository_path": "results/feasibility/persian_korean/bootstrap_metadata.json",
+      "sha256": "9014e77218921a59477da2600ccb126b0f00f33a57c77cbc6f7f06cb11624db1"
+    },
+    {
+      "original_path": "reports/translation_benchmark/direct_pivot/statistical_analysis/significance_testing_metadata.json",
+      "repository_path": "results/feasibility/persian_korean/significance_testing_metadata.json",
+      "sha256": "9d5729ce88220c5d0070b4e56c5aca26f44fc28a7109571c35f40bbada9fc70e"
+    },
+    {
+      "original_path": "reports/translation_benchmark/direct_pivot/statistical_analysis/statistical_significance.csv",
+      "repository_path": "results/feasibility/persian_korean/statistical_significance.csv",
+      "sha256": "ee71c4335935951e91358dcdfa2203f8d8680aa91bed019371bf12b097071157"
+    },
+    {
+      "original_path": "reports/translation_benchmark/direct_pivot/translation_metrics.csv",
+      "repository_path": "results/feasibility/persian_korean/translation_metrics.csv",
+      "sha256": "8d2102f6bf72e1156b4c585a6312200b0435575258312389872a45164e1eae1f"
+    },
+    {
+      "original_path": "reports/translation_benchmark/language_support.csv",
+      "repository_path": "results/feasibility/persian_korean/language_support.csv",
+      "sha256": "4366e42b34d45a20b05b398ba546c38c9b0bff1408dfd5692711515431d6f636"
+    },
+    {
+      "original_path": "reports/translation_benchmark/translation_environment.csv",
+      "repository_path": "results/feasibility/persian_korean/translation_environment.csv",
+      "sha256": "d49878766ed356bc8ae0109af9780260db85ef11531c328e363c92719ce445be"
+    },
+    {
+      "original_path": "semantic/calibration/calibration_metrics.csv",
+      "repository_path": "results/feasibility/persian_korean/calibration_metrics.csv",
+      "sha256": "cece3377df6ce5aa229c6cd4e744b1d3c28e21d436227c869682b5c2ede9148f"
+    },
+    {
+      "original_path": "semantic/calibration/distribution_summary.csv",
+      "repository_path": "results/feasibility/persian_korean/distribution_summary.csv",
+      "sha256": "7396c2a5da88ff50b12139649d72d54a72f1735c1c629d1ae9ec00235aea593b"
+    },
+    {
+      "original_path": "semantic/calibration/threshold_analysis.csv",
+      "repository_path": "results/feasibility/persian_korean/threshold_analysis.csv",
+      "sha256": "1c6639eb801bce074751392f0fe3b262a224fe0a70e2ad1569f5a73a9ebe3eba"
+    },
+    {
+      "original_path": "semantic/representative_sampling/semantic_distribution_summary.csv",
+      "repository_path": "results/feasibility/persian_korean/semantic_distribution_summary.csv",
+      "sha256": "5edd1db59936431e8849c1c0cee1feaa045bdb736171fa6bacf112fa745fa15b"
+    },
+    {
+      "original_path": "semantic/representative_sampling/semantic_retention_projections.csv",
+      "repository_path": "results/feasibility/persian_korean/semantic_retention_projections.csv",
+      "sha256": "9a4bf6d01fe24d7a2e616b319c47ac2b337962c63601dbf56de29f94f8b97e78"
+    }
+  ]
+}

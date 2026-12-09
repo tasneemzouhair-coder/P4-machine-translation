@@ -1,0 +1,6 @@
+corpus,raw_pairs,nonempty_pairs,exact_unique_nonempty,normalized_unique_nonempty,exact_duplicate_nonempty_rows,normalized_duplicate_nonempty_rows
+CCMatrix,1561939,1561939,1561939,1561883,0,56
+MultiCCAligned,909664,909663,892338,892337,17325,17326
+TED2020,296108,293186,289344,289344,3842,3842
+KDE4,54922,54922,44827,44827,10095,10095
+WikiMatrix,26573,26572,26572,26572,0,0
