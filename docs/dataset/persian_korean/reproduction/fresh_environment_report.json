@@ -1,0 +1,21 @@
+{
+  "created_at_utc": "2026-12-09T19:21:12.596762+00:00",
+  "python_version": "3.13.18",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "torch_version": "2.14.1+cpu",
+  "cuda_available": false,
+  "execution_device": "cpu",
+  "execution_mode": "smoke",
+  "logical_cpus": 2,
+  "physical_cpus": 1,
+  "available_ram_gib": 11.258094787597656,
+  "available_storage_gib": 107.61632537841797,
+  "original_repository_absent": true,
+  "isolated_model_cache_empty": true,
+  "cpu_computation_verified": true,
+  "expected_git_commit": "d5ce02811c88a23aacb6d5458556b35617631c34",
+  "expected_config_sha256": "19d1d85ee42db45f5427cfe2027e4da3a3143a86dca09c43d1d9d077c51e9d1c",
+  "standard_reproduction_deferred": true,
+  "deferral_reason": "Colab GPU usage limits",
+  "status": "PASSED"
+}

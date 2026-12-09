@@ -1,0 +1,96 @@
+{
+  "created_at_utc": "2026-12-09T19:44:07.313531+00:00",
+  "dataset_version": "2.0.0-rc2",
+  "tested_commit": "d5ce02811c88a23aacb6d5458556b35617631c34",
+  "fresh_runtime_smoke_reproduction_completed": true,
+  "byte_for_byte_dataset_reproduction": true,
+  "full_standard_fresh_runtime_reproduction_completed": false,
+  "payload_files": 16,
+  "contains_raw_corpora": false,
+  "contains_generated_datasets": false,
+  "contains_model_weights": false,
+  "contains_semantic_checkpoints": false,
+  "manual_content_review_required_before_commit": true,
+  "files": [
+    {
+      "repository_path": "docs/dataset/persian_korean/reproduction/fresh_runtime_reproduction_report.json",
+      "size_bytes": 6155,
+      "sha256": "f7b69294c6cef0497b920ce7341f4fc0bb69f204ad32c76b3c6488cba9f03c57"
+    },
+    {
+      "repository_path": "docs/dataset/persian_korean/reproduction/fresh_runtime_reproduction_report.md",
+      "size_bytes": 3125,
+      "sha256": "fc3521218a73aa1f737482fb8529922ce7b4d46499ee93ec75eba3d9656806aa"
+    },
+    {
+      "repository_path": "docs/dataset/persian_korean/reproduction/fresh_environment_report.json",
+      "size_bytes": 782,
+      "sha256": "5c4bed6e9ea31ea5fa0109db24cfa3ac8d4134f7ecb9a32c8f22434fa724d59a"
+    },
+    {
+      "repository_path": "docs/dataset/persian_korean/reproduction/reference_restoration_report.json",
+      "size_bytes": 899,
+      "sha256": "ce8db92ce825aa9426b66b0ebc84726db13ae6cadffae68e24f569c4f7d2cb35"
+    },
+    {
+      "repository_path": "docs/dataset/persian_korean/reproduction/fresh_checkout_report.json",
+      "size_bytes": 3565,
+      "sha256": "86a98e251fe642d3d3de27bb8a193c9ac5f048992064730f8e718ee92850445f"
+    },
+    {
+      "repository_path": "docs/dataset/persian_korean/reproduction/fresh_runtime_test_report.json",
+      "size_bytes": 3110,
+      "sha256": "adbd1cebb387a09615e612923efe39b1a3fcd1581d9aea0dcd96f4b1b23ad9f3"
+    },
+    {
+      "repository_path": "docs/dataset/persian_korean/reproduction/fresh_acquisition_report.json",
+      "size_bytes": 2400,
+      "sha256": "9313391e3d2eb07ec7d2a5e15b5f319f32e73c4f24f5a1c95302773809e98db1"
+    },
+    {
+      "repository_path": "docs/dataset/persian_korean/reproduction/fresh_smoke_execution_report.json",
+      "size_bytes": 2486,
+      "sha256": "4ec24ca81ac3361b1f39bd804dce95d1a537cc663d023b88bc89eb7538aa3ac1"
+    },
+    {
+      "repository_path": "docs/dataset/persian_korean/reproduction/fresh_independent_verification.json",
+      "size_bytes": 7185,
+      "sha256": "482518c923f876fa7f6b2d9f876d2fcfb523cd130a14852dafaa9fdc747b961e"
+    },
+    {
+      "repository_path": "docs/dataset/persian_korean/reproduction/smoke_dataset_manifest.json",
+      "size_bytes": 3303,
+      "sha256": "15be68ec96a0616f7ba7c4adb4ed3156aa51683206e5faf85d3809e23e0deb45"
+    },
+    {
+      "repository_path": "results/dataset/persian_korean/reproduction/hardware_performance_comparison.csv",
+      "size_bytes": 270,
+      "sha256": "de5511bf630c16ea068b52c757b5f650c6da0b5976a9b87c29bb746a6e4493f8"
+    },
+    {
+      "repository_path": "results/dataset/persian_korean/reproduction/fresh_corpus_manifest.csv",
+      "size_bytes": 798,
+      "sha256": "c5b33e3dca27831a802c01e245e428f39060b9b1bdbc54e7fe361d2533e8d76d"
+    },
+    {
+      "repository_path": "results/dataset/persian_korean/reproduction/dataset_comparison.csv",
+      "size_bytes": 1065,
+      "sha256": "3eff6c7a4421cd41098cbf3a0e5282f18e832561900d4d9374246cbbc829de4e"
+    },
+    {
+      "repository_path": "results/dataset/persian_korean/reproduction/split_overlap.csv",
+      "size_bytes": 400,
+      "sha256": "181d2876b5f1975daf807f1393a58c64904b464638d56ee14b6b1a471ef7cb9d"
+    },
+    {
+      "repository_path": "results/dataset/persian_korean/reproduction/experiment_verification.csv",
+      "size_bytes": 279,
+      "sha256": "b481da354fb4922f23c49fc01a995b1e95b1de6a8d0588b0755b107228fcfc08"
+    },
+    {
+      "repository_path": "results/dataset/persian_korean/reproduction/experiment_overlap.csv",
+      "size_bytes": 170,
+      "sha256": "991eed7a3c29430527b96cbf8423fe53e342b501a696f3b6832319ae4ce27ce6"
+    }
+  ]
+}

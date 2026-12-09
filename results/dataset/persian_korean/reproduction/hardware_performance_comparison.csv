@@ -1,0 +1,4 @@
+stage,gpu_seconds,cpu_seconds,gpu_value_approximate,cpu_to_gpu_ratio
+Training semantic scoring,3.0,95.56,True,31.853333333333335
+WikiMatrix semantic scoring,2.17,62.98,False,29.023041474654377
+Complete pipeline wall time,483.22,667.0996285660001,False,1.380529838512479

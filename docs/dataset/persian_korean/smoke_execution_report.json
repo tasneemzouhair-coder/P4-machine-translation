@@ -1,0 +1,80 @@
+{
+  "created_at_utc": "2026-12-09T18:51:15.030032+00:00",
+  "git_commit": "d5ce02811c88a23aacb6d5458556b35617631c34",
+  "dataset_version": "2.0.0-rc2",
+  "config_sha256": "19d1d85ee42db45f5427cfe2027e4da3a3143a86dca09c43d1d9d077c51e9d1c",
+  "mode": "smoke",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "execution_command": [
+    "/usr/bin/python3",
+    "-u",
+    "scripts/prepare_data.py",
+    "--config",
+    "/content/P4-machine-translation/configs/persian_korean_config.json",
+    "--mode",
+    "smoke",
+    "--device",
+    "cuda",
+    "--data-root",
+    "/content/P4-machine-translation/data"
+  ],
+  "execution_duration_seconds": 483.2227396760002,
+  "return_code": 0,
+  "completion_marker": {
+    "completed_at_utc": "2026-12-09T18:51:13.139789+00:00",
+    "config_sha256": "19d1d85ee42db45f5427cfe2027e4da3a3143a86dca09c43d1d9d077c51e9d1c",
+    "dataset_manifest_sha256": "15be68ec96a0616f7ba7c4adb4ed3156aa51683206e5faf85d3809e23e0deb45",
+    "dataset_statistics_sha256": "caa4f2cab21da2cf4422d33730fd5c440d6b21825a25dcef2d2c323d8ae1c4e0",
+    "dataset_version": "2.0.0-rc2",
+    "mode": "smoke",
+    "status": "completed",
+    "verified_datasets": 7
+  },
+  "expected_datasets_present": 7,
+  "dataset_inventory": [
+    {
+      "filename": "train.csv",
+      "size_bytes": 93190,
+      "sha256": "1aee5a22a664a4d806f2421985f11e539811079170c431a1cd7a913b1b8f9145"
+    },
+    {
+      "filename": "validation.csv",
+      "size_bytes": 9750,
+      "sha256": "6900605f8d67ffac797a4e3fbe3eaa043893c7908bcf8b60439433c5be3ce20a"
+    },
+    {
+      "filename": "test_in_domain.csv",
+      "size_bytes": 10216,
+      "sha256": "ad489dbaa23241a46133dfb2f67bb00b78ddb43a979c15875f7876f356887b09"
+    },
+    {
+      "filename": "test_cross_domain.csv",
+      "size_bytes": 15094,
+      "sha256": "237a057b565132ca5a2c7c1dbcff3a74cb699fb33ec1af73e89ff9820336aab8"
+    },
+    {
+      "filename": "train_unfiltered_50.csv",
+      "size_bytes": 12773,
+      "sha256": "85537bd4aad5c34263ff81a3e405daf998b64f9a191fcbf989da1c31878eca0c"
+    },
+    {
+      "filename": "train_quality_070_50.csv",
+      "size_bytes": 10800,
+      "sha256": "9800186cf24ceba047df43bdbfd59cd4418e3e4f2e910daa32dd7bc8c547f3e5"
+    },
+    {
+      "filename": "train_quality_080_50.csv",
+      "size_bytes": 12004,
+      "sha256": "6a441aa01b72135f0eaf01ff32ddb756b23fe3ed71a460b5effe1f6b364d2c2f"
+    }
+  ],
+  "repository_modified": false,
+  "real_corpus_processing_completed": true,
+  "real_model_pipeline_execution_completed": true,
+  "independent_dataset_verification_completed": false,
+  "standard_dataset_generation_completed": false,
+  "model_training_started": false,
+  "formal_legal_clearance_established": false,
+  "status": "PASSED"
+}

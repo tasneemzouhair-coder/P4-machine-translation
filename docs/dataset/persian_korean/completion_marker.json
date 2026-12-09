@@ -1,0 +1,10 @@
+{
+  "completed_at_utc": "2026-12-09T19:03:52.528867+00:00",
+  "config_sha256": "19d1d85ee42db45f5427cfe2027e4da3a3143a86dca09c43d1d9d077c51e9d1c",
+  "dataset_manifest_sha256": "f9d661c9eaa9953682103466150c0cb5d9536156124bbe75dc24163de07270ea",
+  "dataset_statistics_sha256": "c57057ba4ae3b317304b35bac6d676c3dbf41751fe23be8c90c0dd01c2efb1f8",
+  "dataset_version": "2.0.0-rc2",
+  "mode": "standard",
+  "status": "completed",
+  "verified_datasets": 7
+}

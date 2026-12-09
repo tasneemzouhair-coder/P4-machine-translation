@@ -1,0 +1,128 @@
+{
+  "created_at_utc": "2026-12-09T19:03:54.559347+00:00",
+  "git_commit": "d5ce02811c88a23aacb6d5458556b35617631c34",
+  "dataset_version": "2.0.0-rc2",
+  "config_sha256": "19d1d85ee42db45f5427cfe2027e4da3a3143a86dca09c43d1d9d077c51e9d1c",
+  "mode": "standard",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "torch_version": "2.14.1+cu130",
+  "cuda_version": "13.0",
+  "execution_command": [
+    "/usr/bin/python3",
+    "-u",
+    "scripts/prepare_data.py",
+    "--config",
+    "/content/P4-machine-translation/configs/persian_korean_config.json",
+    "--mode",
+    "standard",
+    "--device",
+    "cuda",
+    "--data-root",
+    "/content/P4-machine-translation/data"
+  ],
+  "execution_duration_seconds": 598.17174097,
+  "return_code": 0,
+  "completion_marker": {
+    "completed_at_utc": "2026-12-09T19:03:52.528867+00:00",
+    "config_sha256": "19d1d85ee42db45f5427cfe2027e4da3a3143a86dca09c43d1d9d077c51e9d1c",
+    "dataset_manifest_sha256": "f9d661c9eaa9953682103466150c0cb5d9536156124bbe75dc24163de07270ea",
+    "dataset_statistics_sha256": "c57057ba4ae3b317304b35bac6d676c3dbf41751fe23be8c90c0dd01c2efb1f8",
+    "dataset_version": "2.0.0-rc2",
+    "mode": "standard",
+    "status": "completed",
+    "verified_datasets": 7
+  },
+  "dataset_files_generated": 7,
+  "dataset_inventory": [
+    {
+      "filename": "train.csv",
+      "size_bytes": 3716198,
+      "sha256": "a79d0be9310ed33866de90b82e280f7fd01f42cff2c35dbf766a9256876af65a"
+    },
+    {
+      "filename": "validation.csv",
+      "size_bytes": 387569,
+      "sha256": "ac072cc134336381c5dd8b812eafb0f4f245a39934512592066f1eff30fe7a8b"
+    },
+    {
+      "filename": "test_in_domain.csv",
+      "size_bytes": 376232,
+      "sha256": "c18deb7dfde67ac8d4c5454479e6960f500523752553c01733da00ccb04d63bc"
+    },
+    {
+      "filename": "test_cross_domain.csv",
+      "size_bytes": 148537,
+      "sha256": "c11655df7047c16c42dc2e574e81e56187175d672ba5f3af1d08296479e13f9a"
+    },
+    {
+      "filename": "train_unfiltered_5000.csv",
+      "size_bytes": 1152755,
+      "sha256": "12a67c7afd4684b4fcc92d03a3ce07463a9a3a3317832a37acee9285764a909b"
+    },
+    {
+      "filename": "train_quality_070_5000.csv",
+      "size_bytes": 1219240,
+      "sha256": "8a99071b0509244cbb72727b0fb870c4f65b446ae73d919efa742f65473df566"
+    },
+    {
+      "filename": "train_quality_080_5000.csv",
+      "size_bytes": 1299453,
+      "sha256": "719f055754d573465559425b3db6480ac0ef6fa728c07579f3b46b5142582d08"
+    }
+  ],
+  "training_experiments": {
+    "train_quality_070_5000": {
+      "bidirectional_examples": 10000,
+      "corpus_distribution": {
+        "CCMatrix": 3000,
+        "MultiCCAligned": 2000
+      },
+      "experiment_id": "E2",
+      "maximum_observed_similarity": 0.9962254762649536,
+      "mean_semantic_similarity": 0.8705128317952157,
+      "median_semantic_similarity": 0.8838834464550018,
+      "minimum_observed_similarity": 0.700669527053833,
+      "minimum_similarity": 0.7,
+      "sentence_pairs": 5000
+    },
+    "train_quality_080_5000": {
+      "bidirectional_examples": 10000,
+      "corpus_distribution": {
+        "CCMatrix": 3000,
+        "MultiCCAligned": 2000
+      },
+      "experiment_id": "E3",
+      "maximum_observed_similarity": 0.9978991150856018,
+      "mean_semantic_similarity": 0.8946736854195595,
+      "median_semantic_similarity": 0.8978398740291595,
+      "minimum_observed_similarity": 0.8003014326095581,
+      "minimum_similarity": 0.8,
+      "sentence_pairs": 5000
+    },
+    "train_unfiltered_5000": {
+      "bidirectional_examples": 10000,
+      "corpus_distribution": {
+        "CCMatrix": 3000,
+        "MultiCCAligned": 2000
+      },
+      "experiment_id": "E1",
+      "maximum_observed_similarity": 0.9972307085990906,
+      "mean_semantic_similarity": 0.7800455664183944,
+      "median_semantic_similarity": 0.8515457808971405,
+      "minimum_observed_similarity": -0.35665884613990784,
+      "minimum_similarity": null,
+      "sentence_pairs": 5000
+    }
+  },
+  "matched_training_sizes": true,
+  "matched_corpus_composition": true,
+  "held_out_wikimatrix_pairs": 500,
+  "repository_modified": false,
+  "standard_dataset_generation_completed": true,
+  "independent_standard_verification_completed": false,
+  "fresh_runtime_reproduction_completed": false,
+  "model_training_started": false,
+  "formal_legal_clearance_established": false,
+  "status": "PASSED"
+}
