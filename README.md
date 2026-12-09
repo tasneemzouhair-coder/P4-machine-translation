@@ -1,302 +1,372 @@
-Project 4 — Scottish Gaelic to Irish Machine Translation
+# Project 4 — Persian–Korean Machine Translation
 
-Course: COE025 — Natural Language Processing
-University: İstinye University
-Presentation: December 14, 2026
+**Course:** COE025 — Natural Language Processing  
+**University:** İstinye University  
+**Presentation:** December 14, 2026  
+**Dataset version:** `2.0.0-rc1` (provisional)
 
-1. Project Overview
+## 1. Project Overview
 
-This project investigates machine translation between Scottish Gaelic and Irish, two closely related, low-resource Celtic languages.
+This project investigates bidirectional Persian–Korean machine translation using NLLB-200, comparing direct translation, English-pivot translation and quality-aware fine-tuning.
 
-We compare direct translation, English-pivot translation and domain-aware fine-tuning using NLLB-200.
+**Primary research question:** Can quality-aware direct fine-tuning approach or exceed English-pivot translation quality while retaining the computational advantages of direct translation?
 
-The objective is to investigate whether fine-tuning improves translation quality and whether supplementary technical-domain data improves cross-domain generalization.
+## 2. Research Questions
 
-2. Research Questions
+- How do direct and pivot translation compare in both directions?
+- Does semantic filtering improve training data usefulness and translation quality?
+- How does the filtering threshold affect generalization?
+- Which linguistic errors occur most frequently?
+- What are the computational trade-offs and statistical uncertainties?
 
-* Does direct translation outperform English-pivot translation?
-* Can fine-tuning improve translation quality?
-* Does supplementary technical-domain data improve generalization?
-* Which linguistic errors are most common between these languages?
-* What are the computational trade-offs between translation approaches?
+## 3. Languages
 
-3. Languages
+| Language | OPUS | NLLB | Role |
+|---|---|---|---|
+| Persian | fa | pes_Arab | Source / target |
+| Korean | ko | kor_Hang | Source / target |
+| English | en | eng_Latn | Pivot |
 
-Language	NLLB Language Code	Role
-Scottish Gaelic	gla_Latn	Source
-Irish	gle_Latn	Target
-English	eng_Latn	Pivot
+Both Persian and Korean commonly exhibit subject–object–verb order, but differ in writing systems, morphology and grammatical constructions. Korean honorifics and Persian orthographic conventions are relevant to error analysis.
 
-4. Datasets
+## 4. Language-Pair Selection
 
-All datasets were obtained through OPUS.
+| Criterion | Georgian–Vietnamese | Persian–Korean |
+|---|---:|---:|
+| Investigated corpora | 5 | 5 |
+| Raw pairs | 372,126 | 2,849,206 |
+| Estimated pairs with LaBSE similarity ≥0.70 | 86,084 | 2,159,399 |
 
-Corpus	Original Pairs	Retained Candidates	Purpose
-OpenSubtitles	21,401	17,127	Primary training corpus
-GNOME	5,404	986	Supplementary technical corpus
-Wikimedia	1,075	609	Cross-domain evaluation
-XLEnt	12,256	Excluded	Optional future research
+These are sample-based semantic retention projections, not finalized dataset counts. Persian–Korean was selected for its larger estimated aligned candidate pool and feasibility within the project timeline. The original Scottish Gaelic–Irish implementation is archived separately.
 
-Preliminary Dataset Splits
+## 5. Dataset Sources
 
-Split	Pairs
-Training	14,482
-Validation	1,817
-In-domain test	1,814
-Cross-domain test	609
-Total	18,722
+All selected parallel corpora were acquired through [OPUS](https://opus.nlpl.eu/).
 
-These counts are preliminary and subject to final quality and licensing verification.
+| Corpus | Version | Raw pairs | Intended purpose |
+|---|---|---:|---|
+| CCMatrix | v1 | 1,561,939 | Primary training |
+| MultiCCAligned | v1.1 | 909,664 | Supplementary training |
+| TED2020 | v1 | 296,108 | Cross-domain evaluation |
+| KDE4 | v2 | 54,922 | Optional technical analysis |
+| WikiMatrix | v1 | 26,573 | Optional corpus analysis |
+| **Total** | | **2,849,206** | |
 
-Dataset Preparation
+CCMatrix and WikiMatrix are mined parallel data; MultiCCAligned includes English-aligned non-English pairs; TED2020 contains translated talk transcripts; KDE4 contains software localization text. Inclusion is subject to licensing review.
 
-* Structural quality assessment
-* Text normalization
-* Duplicate removal
-* Length-ratio filtering
-* Numerical consistency checking
-* Placeholder consistency checking
-* LaBSE semantic similarity analysis
-* Corpus-specific semantic filtering
-* Software identifier removal
-* Exact sentence leakage prevention
-* Token-length verification
-* Group-aware dataset splitting
+## 6. Structural Quality Assessment
 
-5. Experimental Design
+| Corpus | Duplicates | Empty pairs | Identical pairs |
+|---|---:|---:|---:|
+| CCMatrix | 0 | 0 | 0 |
+| MultiCCAligned | 17,325 | 1 | 1 |
+| TED2020 | 6,763 | 2,922 | 2,924 |
+| KDE4 | 10,095 | 0 | 4,091 |
+| WikiMatrix | 0 | 1 | 1 |
+| **Total** | **34,183** | **2,924** | **7,017** |
 
-ID	Model	Approach	Priority
-B1	NLLB-200 Distilled 600M	Direct translation	Mandatory
-B2	NLLB-200 Distilled 600M	English-pivot translation	Mandatory
-B3	NLLB-200 1.3B	Direct translation	Optional
-P1	Fine-tuned NLLB-200 600M	OpenSubtitles	Mandatory
-P2	Fine-tuned NLLB-200 600M	OpenSubtitles + GNOME	Recommended
+Categories can overlap. Checks include line alignment, script consistency, sentence lengths, duplication, normalization, numerical and placeholder consistency, and token lengths. Script consistency is not definitive language identification.
 
-All systems must use identical finalized evaluation sets.
+## 7. Semantic Quality Assessment
 
-6. Evaluation Methodology
+- Model: `sentence-transformers/LaBSE`
+- Revision: `836121a0533e5664b21c7aacc5d22951f2b8b25b`
+- Cosine similarity; maximum length 256 tokens; seed 42.
 
-* BLEU
-* chrF++
-* Supplementary semantic similarity
-* Named-entity preservation
-* Numerical preservation
-* Negation preservation
-* Human linguistic evaluation
-* 95% confidence intervals
-* Paired statistical significance testing
-* Inference latency
-* GPU memory consumption
+Calibration used 997 FLORES-200 development pairs, random negatives, hard negatives and identity controls.
 
-7. Team Responsibilities
-
-Member	Responsibility	Branch
-Person 1	Dataset engineering and quality assurance	feature/dataset
-Person 2	Baseline models	feature/baselines
-Person 3	Model fine-tuning	feature/fine-tuning
-Person 4	Evaluation and statistical analysis	feature/evaluation
-Person 5	Literature review and linguistic analysis	feature/linguistic-analysis
-
-8. Notebook Organization
-
-Notebook	Purpose
-01_Dataset_and_Model_Feasibility.ipynb	Preliminary research and feasibility
-02_Dataset_Preparation.ipynb	Final reproducible dataset preparation
-03_Baseline_Models.ipynb	Baseline experiments
-04_Model_Fine_Tuning.ipynb	Proposed model training
-05_Evaluation_and_Statistics.ipynb	Quantitative evaluation
-06_Linguistic_Error_Analysis.ipynb	Qualitative evaluation
-
-9. Reproducibility Requirements
-
-All experiments must:
-
-* Use fixed random seeds.
-* Record software versions.
-* Record model and dataset revisions.
-* Record hardware configurations.
-* Use shared dataset splits.
-* Export predictions in a consistent format.
-* Document hyperparameters.
-* Avoid personal Google Drive dependencies.
-* Provide instructions for execution from a fresh checkout.
-
-10. Collaboration Rules
-
-* Work on your assigned feature branch.
-* Do not overwrite another member’s files.
-* Submit changes through pull requests.
-* Document significant methodological decisions.
-* Do not use test results for hyperparameter selection.
-* Do not commit credentials, access tokens, raw datasets or large model checkpoints.
-* Verify licensing before training on or redistributing datasets.
-
-11. Project Timeline
-
-Date	Milestone
-December 7	Feasibility assessment and repository setup
-December 8	Final dataset preparation
-December 9	Baseline experiments and training smoke test
-December 10	Model fine-tuning
-December 11	Evaluation and statistical analysis
-December 12	Linguistic analysis and final results
-December 13	Presentation preparation
-December 14	Final presentation
-
-12. Current Progress
-
-* Language pair selection
-* Dataset sourcing
-* Model compatibility verification
-* Direct translation feasibility
-* Pivot translation feasibility
-* Structural quality assessment
-* Semantic similarity investigation
-* Preliminary data filtering
-* Exact leakage detection
-* Preliminary dataset splitting
-* Licensing verification
-* Near-duplicate leakage verification
-* Bilingual reference validation
-* Final dataset preparation
-* Baseline experiments
-* Fine-tuning
-* Statistical evaluation
-* Linguistic error analysis
-* Final presentation
-
-13. Known Limitations
-
-* Parallel corpora contain noisy or imperfect translations.
-* Semantic similarity does not guarantee linguistic correctness.
-* Exact leakage checks do not guarantee the absence of near-duplicates.
-* Potential contamination from pretrained model data cannot be ruled out.
-* Training and redistribution permissions require verification.
-* Human bilingual validation remains necessary.
-
-
-  ## Dataset Preparation
-
-### Dataset Overview
-
-The project uses Scottish Gaelic–Irish parallel corpora
-from three OPUS sources:
-
-- OpenSubtitles v2024
-- GNOME v1
-- Wikimedia v20260327
-
-Dataset version: `1.0.0-rc1`
-
-| Dataset | Translation pairs |
+| Calibration metric | Result |
 |---|---:|
-| Raw corpora | 27,880 |
-| Training | 14,510 |
-| Validation | 1,801 |
-| In-domain test | 1,801 |
-| Cross-domain test | 609 |
-| Total processed | 18,721 |
+| Positive mean | 0.8546 |
+| Random negative mean | 0.2977 |
+| Hard negative mean | 0.5371 |
+| Combined ROC-AUC | 0.9985 |
+| Selected threshold | 0.70 |
+| Precision | 97.89% |
+| Recall | 97.79% |
+| F1 | 97.84% |
+| False-positive rate | 1.05% |
 
-### Reproduce the Dataset
+The threshold maximized F1 among investigated thresholds while maintaining recall above 95%. Domain transfer remains uncertain.
 
-A CUDA-compatible PyTorch environment is recommended.
+| Corpus | Sample | Mean | Median | Retained ≥0.70 | Estimated jointly eligible |
+|---|---:|---:|---:|---:|---:|
+| CCMatrix | 1,000 | .7690 | .8296 | 73.4% | 1,146,463 |
+| MultiCCAligned | 1,000 | .8109 | .8782 | 83.1% | 755,931 |
+| TED2020 | 500 | .7578 | .7797 | 72.8% | 213,198 |
+| KDE4 | 300 | .6856 | .7313 | 56.0% | 26,546 |
+| WikiMatrix | 500 | .6271 | .6396 | 40.2% | 10,682 |
+| **Total** | **3,300** | | | | **2,152,820** |
 
-Install the pinned dependencies:
+Joint eligibility combines semantic and structural checks; projections are not exact globally deduplicated counts.
+
+| Threshold | Estimated CCMatrix + MultiCCAligned candidates |
+|---|---:|
+| 0.60 | 2,084,556 |
+| 0.65 | 1,991,647 |
+| 0.70 | 1,902,394 |
+| 0.75 | 1,760,688 |
+| 0.80 | 1,551,871 |
+
+## 8. Deduplication and Leakage Prevention
+
+| Metric | Result |
+|---|---:|
+| Sum of individually normalized unique nonempty pairs | 2,814,963 |
+| Globally normalized unique nonempty pairs | 2,795,052 |
+| Redundant cross-corpus pairs | 19,911 |
+| TED2020 overlap with primary training corpora | 379 |
+| Exact normalized FLORES dev pair overlap | 0 |
+
+The pipeline implements exact pair, source and target overlap checks, protected evaluation indexing and group-aware splitting. Near-duplicate and document-level verification remain outstanding.
+
+## 9. Dataset Preparation
+
+Configuration: [persian_korean_config.json](configs/persian_korean_config.json).
+
+Pipeline: acquisition and SHA-256 verification → loading → normalization → structural filtering → deduplication → protected evaluation filtering → deterministic sampling → LaBSE scoring → token-length checks → group-aware splitting → training subsets → export and reporting.
+
+| Split | Intended source |
+|---|---|
+| Training | CCMatrix and MultiCCAligned |
+| Validation | Held-out primary corpus data |
+| In-domain test | Held-out primary corpus data |
+| Cross-domain test | TED2020 |
+| External benchmark | FLORES-200 devtest |
+
+Final counts and checksums are pending. FLORES dev is used for calibration and preliminary experiments; devtest is reserved for final evaluation, with automated exact-match decontamination permitted but no training or model selection.
+
+## 10. Translation Models
+
+- Model: `facebook/nllb-200-distilled-600M`
+- Revision: `f8d333a098d19b4fd9a8b18f94170487ad3f821d`
+- Parameters: 615,073,792
+- Architecture: multilingual encoder–decoder Transformer.
+
+```text
+Direct: Persian ↔ Korean
+Pivot:  Persian ↔ English ↔ Korean
+```
+
+## 11. Experimental Design
+
+| ID | Approach | Status |
+|---|---|---|
+| B1 | Pretrained NLLB direct | Preliminary benchmark complete |
+| B2 | Pretrained NLLB English pivot | Preliminary benchmark complete |
+| E1 | Fine-tuning on structurally eligible, semantically unfiltered data | Planned |
+| E2 | Fine-tuning on similarity ≥0.70 | Planned |
+| E3 | Fine-tuning on similarity ≥0.80 | Planned |
+
+Controlled comparisons should match training sample counts, corpus composition, initialization, hyperparameters, evaluation sets, decoding and seeds where feasible. Final training sizes remain provisional.
+
+## 12. Preliminary Baseline Results
+
+100 reproducibly sampled FLORES dev pairs, evaluated in both directions; 400 predictions total. CPU inference, batch size 4, beam size 4, maximum 128 new tokens.
+
+| Direction | Strategy | BLEU | chrF++ | Reference similarity | Source similarity | Seconds/sentence |
+|---|---|---:|---:|---:|---:|---:|
+| fa→ko | Direct | 34.1994 | 27.9083 | .8673 | .8949 | 8.1232 |
+| fa→ko | Pivot | 35.9366 | 29.1442 | .8727 | .8906 | 16.0956 |
+| ko→fa | Direct | 14.4839 | 38.8811 | .8652 | .8915 | 8.6955 |
+| ko→fa | Pivot | 15.7430 | 39.6181 | .8695 | .8871 | 15.6781 |
+
+BLEU uses character tokenization for Korean and international tokenization for Persian; compare within direction only. Times are amortized batched CPU processing times, not interactive latency. Pivot costs 1.98× and 1.80× direct inference respectively. Pivot improves lexical and reference similarity point estimates, while direct has higher source similarity. No paired randomization comparison reached significance.
+
+## 13. Statistical Evaluation
+
+Paired percentile bootstrap (10,000 iterations, 95% CI), two-sided paired approximate randomization (10,000 iterations), Holm correction across eight comparisons, seed 42. Differences are pivot minus direct.
+
+| Direction | Metric | Difference | 95% CI | Raw p | Holm p |
+|---|---|---:|---|---:|---:|
+| fa→ko | BLEU | 1.7372 | [0.0196, 3.4521] | .0549 | .4392 |
+| fa→ko | chrF++ | 1.2359 | [-.2559, 2.7239] | .1104 | .7727 |
+| fa→ko | Reference similarity | .0054 | [-.0047, .0151] | .2949 | 1 |
+| fa→ko | Source similarity | -.0044 | [-.0138, .0048] | .3770 | 1 |
+| ko→fa | BLEU | 1.2591 | [-.5718, 3.0219] | .1798 | 1 |
+| ko→fa | chrF++ | .7371 | [-.7147, 2.1706] | .3164 | 1 |
+| ko→fa | Reference similarity | .0043 | [-.0039, .0126] | .3150 | 1 |
+| ko→fa | Source similarity | -.0044 | [-.0122, .0033] | .2798 | 1 |
+
+The unadjusted fa→ko BLEU bootstrap interval narrowly excludes zero, but its randomization p-value exceeds .05. These methods use different statistical constructions. Non-significance does not establish equivalence.
+
+## 14. Evaluation Methodology
+
+- Automatic: BLEU, chrF++, source/reference LaBSE similarity, numerical indicators, output lengths, empty outputs and potential truncation.
+- Linguistic (planned): named entities, numbers, negation, omissions/additions, morphology, word order, honorifics, Persian orthography, pivot drift and bilingual human validation where available.
+- Statistical: paired intervals, significance tests, multiplicity correction and sentence-level win/tie/loss.
+- Computational: throughput, inference time, training duration, GPU memory and hardware/software configuration.
+
+All final systems must use identical evaluation sets.
+
+## 15. Research Evidence
+
+- [Feasibility report](docs/feasibility/persian_korean/feasibility_report.md)
+- [Machine-readable report](docs/feasibility/persian_korean/feasibility_report.json)
+- [Artifact inventory](docs/feasibility/persian_korean/artifact_inventory.csv)
+- [Repository manifest](docs/feasibility/persian_korean/repository_manifest.json)
+- [Aggregate results and methodology metadata](results/feasibility/persian_korean/)
+- [Nine research figures](figures/feasibility/persian_korean/)
+
+## 16. Repository Structure
+
+```text
+P4-machine-translation/
+├── configs/
+│   └── persian_korean_config.json
+├── data/
+├── docs/
+│   └── feasibility/persian_korean/
+├── figures/
+│   └── feasibility/persian_korean/
+├── models/
+├── notebooks/
+├── results/
+│   └── feasibility/persian_korean/
+├── scripts/
+│   ├── dataset/
+│   │   ├── loading.py
+│   │   ├── normalization.py
+│   │   ├── structural_filtering.py
+│   │   ├── deduplication.py
+│   │   ├── semantic_filtering.py
+│   │   ├── leakage_prevention.py
+│   │   ├── splitting.py
+│   │   └── reporting.py
+│   ├── download_data.py
+│   ├── download_flores.py
+│   └── prepare_data.py
+├── tests/
+│   └── test_dataset_pipeline.py
+├── .gitignore
+├── requirements.txt
+└── README.md
+```
+
+Raw and processed sentence-level data, model weights and checkpoints are not redistributed.
+
+## 17. Notebook Organization
+
+| Notebook | Purpose | Status |
+|---|---|---|
+| `01_Georgian_Vietnamese_Feasibility.ipynb` | Comparative feasibility | Integration planned |
+| `02_Persian_Korean_Feasibility.ipynb` | Persian–Korean feasibility | Available |
+| `03_Dataset_Preparation.ipynb` | Dataset preparation | In progress |
+| `04_Baseline_Models.ipynb` | Final baselines | Planned |
+| `05_Model_Fine_Tuning.ipynb` | Quality-aware training | Planned |
+| `06_Evaluation_and_Statistics.ipynb` | Final evaluation | Planned |
+| `07_Fresh_Runtime_Reproduction_Test.ipynb` | Independent reproduction | Planned |
+
+## 18. Reproducing the Dataset
+
+Install PyTorch appropriate to the hardware, then install pinned dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
-```
-
-Download and verify the original corpora:
-
-```bash
+python -m unittest discover -s tests -v
 python scripts/download_data.py
 ```
 
-Run the dataset preparation pipeline:
+Smoke test:
 
 ```bash
-python scripts/prepare_data.py
+python scripts/prepare_data.py --mode smoke --device cpu
 ```
 
-The pipeline automatically performs structural filtering,
-semantic filtering, deduplication, leakage prevention,
-group-aware splitting, tokenization analysis and dataset
-checksum verification.
+Standard execution (CUDA environment):
 
-### Dataset Engineering Documentation
+```bash
+python scripts/prepare_data.py --mode standard --device cuda
+```
 
-- [Dataset Card](docs/dataset_card.md)
-- [Reproduction Guide](docs/dataset_reproduction.md)
-- [Dataset Statistics](docs/dataset_statistics.json)
-- [Dataset Configuration](configs/dataset_config.json)
-- [Environment Information](docs/environment.json)
-- [Reproducibility Report](docs/reproducibility_report.json)
-- [Preparation Notebook](notebooks/02_Dataset_Preparation.ipynb)
+Smoke mode reduces sampling sizes but still requires corpus acquisition and scanning. Commands are implemented but fresh-runtime verification is pending. See [configuration](configs/persian_korean_config.json), [reproduction guide](docs/dataset_reproduction.md) and [data formats](docs/data_formats.md); the latter two are pending migration updates.
 
-### Dataset Reproducibility Status
+## 19. Reproducibility Requirements
 
-Dataset release: `1.0.0-rc1`
+- Fixed seeds, pinned dependencies, exact model revisions and dataset checksums.
+- Shared splits, sample identifiers and prediction formats.
+- Document hardware, hyperparameters and decoding configurations.
+- No personal Google Drive dependencies.
+- Fresh-checkout instructions and transparent reporting of incomplete experiments.
 
-The standalone dataset preparation pipeline has been successfully
-validated across two execution environments.
+## 20. Team Responsibilities
 
-| Verification | GPU (Tesla T4) | Fresh CPU Runtime |
-|---|---:|---:|
-| Execution time | 4.12 min | 46.31 min |
-| Final translation pairs | 18,721 | 18,721 |
-| Matching dataset checksums | 4/4 | 4/4 |
-| Dataset integrity checks | PASSED | PASSED |
-| Leakage prevention checks | PASSED | PASSED |
+| Member | Responsibility | Branch |
+|---|---|---|
+| Person 1 | Dataset engineering and quality assurance | `feature/dataset` |
+| Person 2 | Baseline models | `feature/baselines` |
+| Person 3 | Model fine-tuning | `feature/fine-tuning` |
+| Person 4 | Evaluation and statistical analysis | `feature/evaluation` |
+| Person 5 | Literature review and linguistic analysis | `feature/linguistic-analysis` |
 
-The fresh-runtime test additionally verified:
+Migration is coordinated on `feature/persian-korean-migration`. Existing branches require review before reuse; responsibilities remain unchanged unless explicitly reassigned.
 
-- Successful cloning of the repository.
-- All 17 pinned dependencies.
-- SHA-256 integrity of all three raw corpus archives.
-- Automatic dataset preparation without manual dataset uploads.
-- Exact reproduction of all four processed dataset files.
-- Compatibility with CPU-only execution.
+## 21. Collaboration Rules
 
-**Tested commit:** `1a68200b5668c451361bcfcd9d003361fb9e8bf3`
+- Use assigned branches and pull requests; preserve teammates' files.
+- Document methodological decisions and use shared dataset versions.
+- Do not independently change finalized splits or use test results for tuning.
+- Never commit credentials, unauthorized sentence-level data or large checkpoints.
+- Verify licensing before training or redistribution; review before merging.
 
-#### Reproducibility Evidence
+## 22. Project Timeline
 
-- [Dataset reproduction instructions](docs/dataset_reproduction.md)
-- [Original GPU reproducibility report](docs/reproducibility_report.json)
-- [Fresh-runtime CPU reproducibility report](docs/fresh_runtime_reproducibility.json)
-- [Dataset configuration](configs/dataset_config.json)
-- [Dataset card](docs/dataset_card.md)
-- [Processed dataset manifest](docs/processed_dataset_manifest.json)
+| Date | Milestone |
+|---|---|
+| December 7–9 | Feasibility and repository migration |
+| December 9–10 | Dataset preparation and training smoke tests |
+| December 10–11 | Controlled fine-tuning |
+| December 11–12 | Final evaluation and statistics |
+| December 12–13 | Linguistic analysis and presentation preparation |
+| December 14 | Presentation |
 
-#### Limitations
+Provisional, dependent on resources, licensing and pipeline verification.
 
-- CPU and GPU execution times are not a controlled hardware benchmark.
-- Exact reproducibility applies to the four final processed datasets,
-  not necessarily every intermediate audit artifact.
-- Corpus licensing verification and independent bilingual reference
-  validation remain outstanding.
-- Raw corpora, processed datasets and text-containing audit files
-  are not redistributed through this repository.
+## 23. Current Progress
 
-### Team Coordination
+- [x] Language-pair feasibility and archived Gaelic–Irish implementation
+- [x] Corpus acquisition, structural inspection and checksum recording
+- [x] Semantic calibration, representative sampling and retention projections
+- [x] Preliminary duplication and FLORES dev overlap analysis
+- [x] NLLB compatibility and preliminary bidirectional baselines
+- [x] Lexical, semantic and statistical evaluation; preliminary error diagnostics
+- [x] Feasibility documentation, figures and modular pipeline implementation
+- [x] Unit test implementation
+- [ ] Unit test execution verification and repository migration verification
+- [ ] Updated reproduction and data format documentation
+- [ ] Licensing, near-duplicate and document-level verification
+- [ ] Final dataset preparation, checksums and fresh-runtime reproduction
+- [ ] Controlled subsets, training smoke test and fine-tuning
+- [ ] Final in-domain, cross-domain and FLORES devtest evaluation
+- [ ] Final statistical and linguistic analysis, bilingual validation and presentation
 
-All model training and evaluation experiments must use
-the same dataset version and sample identifiers.
+## 24. Known Limitations
 
-Do not independently modify dataset splits, filtering
-thresholds or random seeds.
+- Noisy mined data; projected retention is not exhaustive scoring.
+- Script checks are not language identification; semantic similarity is not factual or linguistic correctness.
+- LaBSE is used for filtering and evaluation, introducing metric dependence.
+- FLORES calibration may not transfer to noisy web data.
+- Exact leakage checks do not exclude near-duplicates, document overlap or pretrained-model contamination.
+- Preliminary benchmark uses 100 dev pairs; non-significance does not imply equivalence.
+- Direction-specific BLEU tokenization and CPU timing limit comparisons.
+- Numerical diagnostics do not establish factual correctness.
+- Human bilingual validation, licensing, fine-tuning and cross-device reproduction remain outstanding.
 
-### Licensing and Validation
+## 25. Licensing and Responsible Research
 
-The dataset remains provisional pending corpus licensing
-verification and independent bilingual reference validation.
+Academic research use remains subject to corpus and model terms. Verify permissions before training or redistribution, preserve required attribution and document unresolved restrictions. Only aggregate evidence is intended for repository distribution. Dataset version `2.0.0-rc1` remains provisional.
 
-Raw corpora, processed datasets and text-containing audit
-files must not be committed to the repository until the
-applicable distribution permissions are confirmed.
-* Fine-tuning feasibility and performance have not yet been established.
+## 26. Development Environment
 
-14. Development Environment
+Google Colab, Python, PyTorch, Hugging Face Transformers and Datasets, SentenceTransformers, SacreBLEU, NumPy, Pandas, SciPy, scikit-learn, Matplotlib, Git and GitHub. Preliminary Persian–Korean feasibility used CPU; CUDA is recommended for final filtering and training.
 
-Google Colab, Python, PyTorch, Hugging Face Transformers, SentenceTransformers, SacreBLEU and NVIDIA Tesla T4 GPU.
+## 27. Archived Implementation
+
+- Branch: `archive/gaelic-irish`
+- Release: `v0.1.0-gaelic-irish`
+
+The archived Scottish Gaelic–Irish implementation retains its original dataset workflow and reproducibility evidence. Its results do not verify the new Persian–Korean pipeline.
+
+---
+
+**COE025 — Natural Language Processing · İstinye University · December 2026**
