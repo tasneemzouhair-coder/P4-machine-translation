@@ -14,7 +14,7 @@ kept in private team storage and are not committed.
 | `compute_summary.csv` | Per system, direction and split: rows, total runtime, sentences per second, amortized generation time per sentence, peak GPU memory, empty outputs |
 | `latency_benchmark.csv` | Batch-size-1 generation-timing benchmark (100 in-domain sentences per direction) |
 | `sanity_metrics.csv` | Corpus BLEU and chrF++ with SacreBLEU signatures, plus a target-script diagnostic. Not the official evaluation |
-| `run_evidence/05_Baseline_Models_executed_redacted.ipynb` | Executed notebook from the final run, sentence-level outputs removed |
+| `05_Baseline_Models_executed_redacted.ipynb` | Executed notebook from the final run, sentence-level outputs removed |
 | `integrity_report.csv` | Per system, direction and split: row counts, ID coverage, file hashes, empty outputs, input truncation, generation-limit counts, script diagnostics |
 
 ---
@@ -102,7 +102,7 @@ Full details per file: `integrity_report.csv`.
 - Every file's SHA-256 matches the value recorded in the run metadata.
 - Empty outputs: 0 predictions and 0 English intermediates.
 - Failed batches or failed runs: none. A failed batch stops the notebook with an error, and all
-  12 runs completed in one pass. The executed notebook log (`run_evidence/`) shows all 12 runs
+  12 runs completed in one pass. The executed notebook log (`05_Baseline_Models_executed_redacted.ipynb`) shows all 12 runs
   generated in this session; none printed `reused from checkpoint`.
 - Input truncation (> 512 tokens): 0 in every run and stage.
 
@@ -126,12 +126,12 @@ translation without manual review.
 **Sample IDs of flagged outputs.** The run recorded counts, not IDs. All 48 flagged IDs
 (B1: 35, B2: 13) were recovered after the run and match the recorded counts in every file and stage:
 
-- `scripts/baselines/recover_generation_limit_ids.py` re-tokenizes the saved outputs with the pinned
+- `scripts/recover_generation_limit_ids.py` re-tokenizes the saved outputs with the pinned
   tokenizer. Its counts matched the metadata for all 12 B2 stage rows and for 3 of the 6 B1 runs.
   For the other 3 B1 runs (fa_ko in_domain, fa_ko flores_devtest, ko_fa in_domain) it found fewer
   flags (28 of 35 in total), because decoding drops special tokens such as `<unk>`, so text
   length does not always reproduce the generated token count.
-- `scripts/baselines/regenerate_generation_limit_ids.py` regenerated those 3 B1 runs on a Tesla T4
+- `scripts/regenerate_generation_limit_ids.py` regenerated those 3 B1 runs on a Tesla T4
   with identical settings and batching and read the flag from the generated token IDs. The
   regenerated counts equal the recorded counts (14, 5 and 11), and every flagged regenerated output
   is identical to the saved prediction.
@@ -221,7 +221,7 @@ Holm correction are required before any difference is described as statistically
 - **Timing** values are single measurements on one Colab T4 session.
 - **Generation-limit IDs** were not logged during the run; they were recovered and verified
   afterwards (§5). Future runs should log the IDs directly.
-- **Run evidence.** `run_evidence/05_Baseline_Models_executed_redacted.ipynb` is the executed
+- **Run evidence.** `05_Baseline_Models_executed_redacted.ipynb` is the executed
   notebook from the final run with the example-sentence preview output, widgets and progress
   bars removed. Its source cells equal the committed notebook except `SMOKE_TEST = False`, and
   execution counts 1–16 show one in-order pass. The unredacted executed copy stays private.
