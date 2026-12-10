@@ -1,0 +1,5 @@
+model_id,direction,num_sentences,batch_size,mean_latency_ms,median_latency_ms,p95_latency_ms,pivot_over_direct_ratio
+B1,fa_ko,100,1,344.28,274.61,740.26,1.92
+B2,fa_ko,100,1,661.14,545.12,1374.0,1.92
+B1,ko_fa,100,1,407.69,325.83,997.38,1.761
+B2,ko_fa,100,1,718.05,573.07,1557.28,1.761

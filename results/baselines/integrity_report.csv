@@ -1,0 +1,13 @@
+model_id,direction,split,expected_rows,rows,unique_sample_ids,missing_ids,unexpected_ids,prediction_sha256,sha256_matches_metadata,empty_predictions,no_target_script_outputs,latin_only_outputs,input_truncated,generation_limit_hits,stage1_generation_limit_hits,stage2_generation_limit_hits,pivot_text_rows,empty_pivot_text
+B1,fa_ko,in_domain,1551,1551,1551,0,0,854006b1ba3714af5ff58eecd4c7d2dff1ce229f60b5f697455faf43ad42f0c8,True,0,6,4,0,14,,,,
+B1,fa_ko,cross_domain,500,500,500,0,0,3fecb9279f196e0c271105ef0c13f2b4b052203056e775086afee537f2dfd63a,True,0,4,3,0,1,,,,
+B1,fa_ko,flores_devtest,1012,1012,1012,0,0,56194550e06b4f4cd7eeaab72b0ac5c85cd54027ca369ad2b78a0a6f3f3f5988,True,0,0,0,0,5,,,,
+B1,ko_fa,in_domain,1551,1551,1551,0,0,d79e3c274cb5237e08a99c955a455e179ee49655668cec0f6de8533ccd476e74,True,0,3,2,0,11,,,,
+B1,ko_fa,cross_domain,500,500,500,0,0,a7cfaa6b00a23a73dc7201e242a6f03a40daa4ceb0c2e953529398c1fb58c4c9,True,0,0,0,0,3,,,,
+B1,ko_fa,flores_devtest,1012,1012,1012,0,0,27d77ad42eb814df0675ef38b02c9f9346e71b331396e7a8091431740b7856a1,True,0,0,0,0,1,,,,
+B2,fa_ko,in_domain,1551,1551,1551,0,0,bda9889a288bf9ae17f8dc7a4425f5e0cb1486806f93d41fbf94b833582aa3dd,True,0,3,3,0,9,2.0,7.0,1551.0,0.0
+B2,fa_ko,cross_domain,500,500,500,0,0,e3854fb19d0e7263e5f6c48a2f13ec9b42a0257420d01568bfe63891f86ad3a9,True,0,0,0,0,0,0.0,0.0,500.0,0.0
+B2,fa_ko,flores_devtest,1012,1012,1012,0,0,dd1b4bf1f09f8483d736edc315c8bee1d20bf8c6e2a22121dcc201fa7cd5aab0,True,0,0,0,0,1,0.0,1.0,1012.0,0.0
+B2,ko_fa,in_domain,1551,1551,1551,0,0,717cc26bffa0d2fb5030b3a9795c7fc6b05d5b13f2fba2b669ee6b88c8b90dc3,True,0,1,1,0,2,0.0,2.0,1551.0,0.0
+B2,ko_fa,cross_domain,500,500,500,0,0,6b96aadae4de819f2876d4328591112d4132a4221642380e51bd33a221ba9012,True,0,0,0,0,1,0.0,1.0,500.0,0.0
+B2,ko_fa,flores_devtest,1012,1012,1012,0,0,f3696a57559f2627dc74fe3fba2ca620adb840bf501d401fadee9383254e65c3,True,0,0,0,0,0,0.0,0.0,1012.0,0.0
