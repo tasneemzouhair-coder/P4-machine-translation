@@ -1,12 +1,13 @@
-"""Recover the sample IDs behind the generation-limit counts of the B1/B2 baseline run.
+"""Reconstruct diagnostic candidate IDs for the generation-limit counts of the historical B1/B2 run.
 
-The baseline run (notebooks/05_Baseline_Models.ipynb) recorded only the NUMBER of outputs
-that reached max_new_tokens without an end-of-sentence token, not their sample IDs.
-This script re-tokenizes the saved outputs with the pinned NLLB tokenizer and flags those
-whose length is consistent with hitting the limit. The result is accepted only if the
-recovered counts equal the counts recorded in the run metadata for every file and stage.
+The historical baseline run recorded only the NUMBER of outputs that reached max_new_tokens
+without an end-of-sentence token, not their sample IDs. This script re-tokenizes the saved
+outputs with the pinned NLLB tokenizer and lists those whose length is consistent with hitting
+the limit. The result is a list of DIAGNOSTIC CANDIDATES for review. Recovered counts that equal
+the recorded counts are a consistency check only; they do not prove that the same sentences were
+flagged in the original run. (The updated notebook logs these IDs directly during generation.)
 
-A flag means "review this output"; it does not by itself show a repetition loop or a
+A candidate means "review this output"; it does not by itself show a repetition loop or a
 truncated translation.
 
 Inputs are private (sentence-level predictions). The output CSV contains sample IDs and
@@ -105,11 +106,13 @@ def main():
     check_df.to_csv(check_path, index=False)
 
     if check_df["match"].all():
-        print(f"\nAll recovered counts match the run metadata. {len(records)} IDs written to {args.output}")
+        print(f"\nRecovered counts equal the recorded counts for every file and stage. "
+              f"{len(records)} diagnostic candidate IDs written to {args.output}. Matching counts do not "
+              f"prove the original ID membership.")
     else:
-        print("\nWARNING: recovered counts differ from the run metadata for the rows marked False. "
-              "Re-tokenization is not an exact reconstruction for those files; treat their IDs as "
-              "candidates only, or regenerate those runs with ID logging.")
+        print("\nRecovered counts differ from the recorded counts for the rows marked False (decoding can "
+              "drop special tokens, so text length does not always reproduce the generated token count). "
+              "All IDs are diagnostic candidates only; see regenerate_generation_limit_ids.py.")
 
 
 if __name__ == "__main__":

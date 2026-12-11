@@ -1,4 +1,4 @@
-"""Exact generation-limit IDs for direct (B1) runs by deterministic regeneration.
+"""Diagnostic candidate generation-limit IDs for historical direct (B1) runs by regeneration.
 
 recover_generation_limit_ids.py re-tokenizes saved text. That is exact only when decoding is
 lossless; outputs containing special tokens (for example <unk>) lose tokens when decoded, so the
@@ -6,9 +6,11 @@ recovered count can be lower than the recorded count. For such runs this script 
 outputs with the exact settings and batching of notebooks/05_Baseline_Models.ipynb and reads the
 limit flag from the generated token IDs.
 
-The result is accepted only if
-  1. the regenerated flag count equals the count recorded in the run metadata, and
-  2. the regenerated texts equal the saved predictions (the share of identical texts is reported).
+The output is a list of DIAGNOSTIC CANDIDATES. Two consistency checks are reported:
+  1. whether the regenerated flag count equals the count recorded in the run metadata, and
+  2. how many regenerated texts equal the saved predictions.
+Passing both supports, but does not prove, that the candidates match the original run's flags,
+because the original run recorded counts, not per-ID flags.
 
 Inputs are private. The output CSV holds sample IDs and diagnostics only and is shared privately.
 
@@ -149,13 +151,14 @@ def main():
     pd.DataFrame(records).to_csv(args.output, index=False)
     check_df.to_csv(args.output.with_name(args.output.stem + "_check.csv"), index=False)
     if check_df["count_match"].all() and (check_df["identical_texts"] == check_df["total"]).all():
-        print(f"\nExact: counts match and every regenerated text equals the saved prediction. "
-              f"{len(records)} IDs written to {args.output}")
+        print(f"\nConsistency checks passed: counts equal the recorded counts and every regenerated text "
+              f"equals the saved prediction. {len(records)} diagnostic candidate IDs written to {args.output}. "
+              f"This supports, but does not prove, the original ID membership.")
     elif check_df["count_match"].all():
-        print("\nCounts match, but some regenerated texts differ from the saved predictions "
-              "(GPU non-determinism). IDs are reliable for the matching flags; see the per-ID column.")
+        print("\nCounts equal the recorded counts, but some regenerated texts differ from the saved predictions "
+              "(GPU non-determinism). Treat the IDs as diagnostic candidates; see the per-ID column.")
     else:
-        print("\nWARNING: regenerated counts differ from the recorded counts; do not treat these IDs as exact.")
+        print("\nRegenerated counts differ from the recorded counts. Treat the IDs as weak diagnostic candidates only.")
 
 
 if __name__ == "__main__":
