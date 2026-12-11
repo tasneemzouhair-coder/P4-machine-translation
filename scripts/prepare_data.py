@@ -1,7 +1,39 @@
 """Persian-Korean dataset preparation pipeline."""
 
 import argparse
-import fcntl
+import sys
+import os
+
+# Cross-platform file locking
+LOCK_EX = 1
+LOCK_NB = 2
+LOCK_UN = 8
+if sys.platform == 'win32':
+    import msvcrt
+
+    def flock(fileno, flags):
+        # Match the small subset of fcntl flags used by execution_lock.
+        os.lseek(fileno, 0, os.SEEK_SET)
+        if flags & LOCK_UN:
+            msvcrt.locking(fileno, msvcrt.LK_UNLCK, 1)
+        elif flags & LOCK_NB:
+            try:
+                msvcrt.locking(fileno, msvcrt.LK_NBLCK, 1)
+            except OSError as error:
+                raise BlockingIOError(error.errno, error.strerror) from error
+        else:
+            msvcrt.locking(fileno, msvcrt.LK_LOCK, 1)
+else:
+    import fcntl
+    def flock(fileno, flags):
+        native_flags = 0
+        if flags & LOCK_EX:
+            native_flags |= fcntl.LOCK_EX
+        if flags & LOCK_NB:
+            native_flags |= fcntl.LOCK_NB
+        if flags & LOCK_UN:
+            native_flags |= fcntl.LOCK_UN
+        fcntl.flock(fileno, native_flags)
 import shutil
 
 from contextlib import contextmanager
@@ -644,12 +676,18 @@ def execution_lock(data_root, mode):
     lock_path = lock_directory / f"{mode}.lock"
 
     with lock_path.open("a+", encoding="utf-8") as lock_file:
+        if sys.platform == "win32":
+            lock_file.seek(0, os.SEEK_END)
+            if lock_file.tell() == 0:
+                lock_file.write(" ")
+                lock_file.flush()
+            lock_file.seek(0)
 
         try:
 
-            fcntl.flock(
+            flock(
                 lock_file.fileno(),
-                fcntl.LOCK_EX | fcntl.LOCK_NB
+                LOCK_EX | LOCK_NB
             )
 
         except BlockingIOError as error:
@@ -664,9 +702,9 @@ def execution_lock(data_root, mode):
 
         finally:
 
-            fcntl.flock(
+            flock(
                 lock_file.fileno(),
-                fcntl.LOCK_UN
+                LOCK_UN
             )
 
 

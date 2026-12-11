@@ -10,7 +10,7 @@ from typing import Iterable, Iterator
 import numpy as np
 import torch
 
-from sentence_transformers import SentenceTransformer
+from transformers import AutoModel, AutoTokenizer
 
 
 def atomic_write_json(path: Path, payload: dict) -> None:
@@ -199,19 +199,19 @@ class SemanticScorer:
 
         start_time = time.perf_counter()
 
-        self.model = SentenceTransformer(
+        self.tokenizer = AutoTokenizer.from_pretrained(
             self.model_id,
-            revision=self.revision,
-            device=self.device
+            revision=self.revision
         )
 
-        self.model.max_seq_length = (
-            self.max_sequence_length
+        self.model = AutoModel.from_pretrained(
+            self.model_id,
+            revision=self.revision
         )
-
+        self.model = self.model.to(self.device)
+        self.model.max_seq_length = self.max_sequence_length
         self.model.eval()
-
-        self.tokenizer = self.model.tokenizer
+        self.pooling_mode = "cls_pooler_l2norm"
 
         self.model_loading_seconds = (
             time.perf_counter() - start_time
@@ -229,12 +229,11 @@ class SemanticScorer:
             "normalize_embeddings": True,
             "similarity_metric": "cosine",
             "torch_version": str(torch.__version__),
-            "sentence_transformers_version": (
-                __import__("sentence_transformers").__version__
-            ),
+            "pooling_mode": self.pooling_mode,
+            "transformers_version": __import__("transformers").__version__,
             "gpu_name": (
                 torch.cuda.get_device_name(self.device)
-                if self.device.startswith("cuda")
+                if self.device.startswith("cuda") and torch.cuda.is_available()
                 else None
             )
         }
@@ -272,6 +271,35 @@ class SemanticScorer:
             )
 
         return lengths
+
+
+    def _encode_sentences(self, sentences: list[str]) -> np.ndarray:
+        """Encode sentences using LaBSE: pooler_output (dense+tanh) then L2-normalize."""
+        all_embeddings = []
+        for start in range(0, len(sentences), self.batch_size):
+            batch = sentences[start:start + self.batch_size]
+            encoded = self.tokenizer(
+                batch,
+                padding=True,
+                truncation=True,
+                max_length=self.max_sequence_length,
+                return_tensors="pt"
+            )
+            input_ids = encoded["input_ids"].to(self.device)
+            attention_mask = encoded["attention_mask"].to(self.device)
+            token_type_ids = encoded.get("token_type_ids")
+            if token_type_ids is not None:
+                token_type_ids = token_type_ids.to(self.device)
+            with torch.inference_mode():
+                outputs = self.model(
+                    input_ids=input_ids,
+                    attention_mask=attention_mask,
+                    token_type_ids=token_type_ids
+                )
+            pooled = outputs.pooler_output
+            normalized = torch.nn.functional.normalize(pooled, p=2, dim=1)
+            all_embeddings.append(normalized.cpu().numpy())
+        return np.vstack(all_embeddings) if all_embeddings else np.empty((0, 768))
 
     def score_chunk(
         self,
@@ -311,15 +339,7 @@ class SemanticScorer:
             unique_sentences
         )
 
-        with torch.inference_mode():
-
-            embeddings = self.model.encode(
-                unique_sentences,
-                batch_size=self.batch_size,
-                normalize_embeddings=True,
-                convert_to_numpy=True,
-                show_progress_bar=False
-            )
+        embeddings = self._encode_sentences(unique_sentences)
 
         source_indices = [
             sentence_to_index[sentence]

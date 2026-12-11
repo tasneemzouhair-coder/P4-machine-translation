@@ -1,0 +1,55 @@
+{
+  "base_model": "facebook/nllb-200-distilled-600M",
+  "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "seed": 42,
+  "directions": {
+    "fa_ko": {"source": "pes_Arab", "target": "kor_Hang"},
+    "ko_fa": {"source": "kor_Hang", "target": "pes_Arab"}
+  },
+  "training": {
+    "method": "lora",
+    "pairs_per_condition": 5000,
+    "corpus_counts": {"CCMatrix": 3000, "MultiCCAligned": 2000},
+    "max_source_tokens": 128,
+    "max_target_tokens": 128,
+    "learning_rate": 0.00002,
+    "epochs": 3,
+    "per_device_batch_size": 2,
+    "gradient_accumulation_steps": 8,
+    "effective_batch_size": 16,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.05,
+    "gradient_checkpointing": true,
+    "fp16_if_cuda": true,
+    "lora": {
+      "target_modules": ["q_proj", "v_proj"],
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0.05,
+      "bias": "none"
+    },
+    "validation_each_epoch": true,
+    "smoke_pairs": 8,
+    "smoke_epochs": 1,
+    "smoke_batch_size": 2,
+    "smoke_validation_generation_pairs_per_direction": 2,
+    "smoke_max_new_tokens": 32
+  },
+  "checkpoint_selection": {
+    "metric": "macro_average_validation_chrf++_across_directions",
+    "maximize": true,
+    "tie_break": "earliest_epoch",
+    "agreement_status": "proposed_pending_person4"
+  },
+  "data_release": {
+    "required_version": "RC2-corrected-team-approved",
+    "agreement_status": "pending_overlap_review_with_tasneem_and_raneem",
+    "legal_clearance_status": "pending",
+    "standard_run_requires_approval": true
+  },
+  "paths": {
+    "data_root": "data",
+    "checkpoint_root": "models/fine_tuned_lora",
+    "private_output_root_env": "P4_PRIVATE_OUTPUT_ROOT"
+  }
+}
