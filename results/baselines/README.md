@@ -38,12 +38,13 @@ has not been used to regenerate them.
 5. **Smoke test (default, `SMOKE_TEST = True`):** 24 sentences of the RC2 **validation** split only. It does not
    read the test sets or FLORES devtest, and its outputs go to `smoke/` subfolders. Example sentences are displayed
    only in smoke mode; the final run (`SMOKE_TEST = False`) displays no test or FLORES sentences.
-6. **Checkpoint recovery** (`RESUME = True`): a completed run is reused only if its run fingerprint matches
-   (model and revision, generation settings, maximum input, batch size, precision, device, GPU model, PyTorch,
-   Transformers and Tokenizers versions, and the SHA-256 of the exact `sample_id`/input/reference triples), and
-   the prediction file hash, the generation-limit ID file hash and the ID set also match. Otherwise the run is
-   regenerated. Each run records `reused_from_checkpoint`. When settings are changed on purpose, use a fresh
-   output directory or set `RESUME = False`.
+6. **Checkpoint reuse is off by default** (`RESUME = False`): every run is regenerated, and a final run should use a
+   fresh output directory (a new Colab runtime provides one). After a disconnect, `RESUME = True` reuses a completed
+   run only if its run fingerprint matches — model and revision, generation settings, random seed, language-code
+   mapping, directions, maximum input, batch size, precision, device, GPU model, PyTorch, Transformers and Tokenizers
+   versions, the SHA-256 of the exact `sample_id`/input/reference triples, and a **code digest** of the source of the
+   functions that produce the outputs — and the prediction file hash, the generation-limit ID file hash and the ID set
+   also match. If the code digest cannot be computed, nothing is reused. Each run records `reused_from_checkpoint`.
 7. **Generation-limit IDs** are logged directly from the generated token IDs into a private
    `*_generation_limit_ids.csv` per run, with its hash in the metadata.
 8. Warm-up covers all six language legs (fa→ko, ko→fa, fa→en, en→ko, ko→en, en→fa).
@@ -241,11 +242,17 @@ Limitations of the **submitted (historical) run**, and how the updated notebook 
 
 | Historical run | Updated notebook (future runs) |
 |---|---|
-| The smoke test sampled 24 sentences from each final test set, including FLORES devtest, and the preview cell displayed in-domain test examples in the Colab session (removed from the committed executed copy) | Smoke test uses RC2 validation only; no test or FLORES sentences are read in smoke mode or displayed in the final run |
-| Checkpoint reuse checked only the prediction hash and ID set (no reuse occurred in the submitted run: the log shows all 12 runs generated) | Reuse requires a full run fingerprint plus output hashes and ID set; `reused_from_checkpoint` is recorded per run |
+| **Capability:** in smoke mode the old notebook sampled 24 sentences from each final test set, including FLORES devtest, and its preview cell displayed in-domain test examples in any run. **Confirmed by the execution record:** the full run displayed 4 in-domain test examples per direction in the preview cell (output removed from the committed executed copy). The execution record does not show a separate smoke run; see the note below | Smoke test uses RC2 validation only; no test or FLORES sentences are read in smoke mode or displayed in the final run |
+| Checkpoint reuse checked only the prediction hash and ID set (no reuse occurred in the submitted run: the log shows all 12 runs generated) | Reuse is off by default; when enabled it requires a full run fingerprint including a code digest, seed and language-code mapping, plus output hashes and ID set; `reused_from_checkpoint` is recorded per run |
 | Repository commit was entered by hand and refers to the checkout before the notebook was added; the notebook hash was recorded separately | Actual checkout commit and modified-file status are read at runtime; package versions are pinned and checked |
 | Generation-limit IDs were not logged; reconstructed afterwards as diagnostic candidates (§5) | IDs logged directly from generated token IDs |
 | Warm-up omitted ko→en and en→fa | Warm-up covers all six legs |
+
+**Note on the historical smoke run (outside the execution record).** Before the full run, a smoke run was executed on
+2026-12-10 in a separate Colab session with an earlier draft of the notebook. It translated 24 sentences from each test
+split, including FLORES devtest, displayed in-domain test examples in that session, and produced smoke prediction files.
+Those files were not used for any result or setting, were not committed, and a copy briefly posted to the private team
+chat was deleted. This is reported from the operator's account; it is not part of the committed execution record.
 
 Remaining limitations:
 
@@ -257,7 +264,16 @@ Remaining limitations:
   these tables follow `docs/data_formats.md`.
 - Pretrained-model contamination of the test sets cannot be ruled out (README §24).
 
-## 9. Handoff
+## 9. Reproduction status
+
+- **Submitted results:** produced once by the historical notebook (§2) on a Colab Tesla T4 on 2026-12-10.
+- **Updated notebook:** **has not yet been run unmodified in a fresh Colab T4 runtime.** It has been checked only by
+  (a) Person 2's logic tests with a stub model on synthetic data (smoke/final modes, ID logging, checkpoint reuse,
+  fingerprint and code-digest invalidation), and (b) Person 1's partial test with four validation items on an RTX GPU,
+  locally verified model files and no latency benchmark. Neither counts as a reproduction of the T4 run.
+- Full-size fresh-runtime reproduction of the baseline results remains open.
+
+## 10. Handoff
 
 - **Person 4:** `baselines_predictions_PRIVATE.zip` (12 files, 12,252 predictions with
   `sample_id`, `model_id`, `direction`, `prediction`, `latency_ms`, and `pivot_text` for B2),
