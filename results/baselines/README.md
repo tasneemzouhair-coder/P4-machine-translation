@@ -21,15 +21,34 @@ kept in private team storage and are not committed.
 
 ## 1. How to reproduce
 
-1. Open `notebooks/05_Baseline_Models.ipynb` in Google Colab and select a **T4 GPU** runtime.
-2. Run all cells. When asked, upload the private team package `P4_Persian_Korean_RC2_Team_Datasets.zip`.
-   The notebook checks the package SHA-256 and both test-file SHA-256 values against the reference
-   manifest before any translation. FLORES-200 is downloaded and checked against its pinned SHA-256.
-3. First run with `SMOKE_TEST = True` (24 sentences per split, outputs in `smoke/` subfolders),
-   then set `SMOKE_TEST = False` for the full run.
-4. The last cell produces `baselines_aggregate.zip` (this folder) and
-   `baselines_predictions_PRIVATE.zip` (private handoff only).
-5. If the runtime disconnects, run all cells again; completed runs are reused (see §8 for limits).
+The current `notebooks/05_Baseline_Models.ipynb` is the **updated version for future runs** (review changes
+of 2026-12-11). The submitted results were produced by the earlier version identified in §2; the updated version
+has not been used to regenerate them.
+
+1. In Colab, open the notebook **from GitHub** (File → Open notebook → GitHub, branch `feature/baselines`) so that
+   the executed source is the committed source, and select a **T4 GPU** runtime.
+2. Run all cells. The notebook installs the pinned packages (Transformers 5.24.1, Tokenizers 0.23.3,
+   SentencePiece 0.2.3, SacreBLEU 2.5.1, huggingface-hub 1.33.0), compares the runtime with the reference
+   environment (Python 3.13.18, PyTorch 2.14.1+cu130, Tesla T4) and records any difference in the metadata.
+3. It clones the public repository branch at runtime and records the **actual checkout commit** and whether
+   tracked files were modified; it stops if the settings differ from `configs/baselines.json`.
+4. When asked, upload the private team package `P4_Persian_Korean_RC2_Team_Datasets.zip`. The package SHA-256
+   and the SHA-256 of every file used are checked against the reference manifest. FLORES-200 is downloaded and
+   checked against its pinned SHA-256.
+5. **Smoke test (default, `SMOKE_TEST = True`):** 24 sentences of the RC2 **validation** split only. It does not
+   read the test sets or FLORES devtest, and its outputs go to `smoke/` subfolders. Example sentences are displayed
+   only in smoke mode; the final run (`SMOKE_TEST = False`) displays no test or FLORES sentences.
+6. **Checkpoint recovery** (`RESUME = True`): a completed run is reused only if its run fingerprint matches
+   (model and revision, generation settings, maximum input, batch size, precision, device, GPU model, PyTorch,
+   Transformers and Tokenizers versions, and the SHA-256 of the exact `sample_id`/input/reference triples), and
+   the prediction file hash, the generation-limit ID file hash and the ID set also match. Otherwise the run is
+   regenerated. Each run records `reused_from_checkpoint`. When settings are changed on purpose, use a fresh
+   output directory or set `RESUME = False`.
+7. **Generation-limit IDs** are logged directly from the generated token IDs into a private
+   `*_generation_limit_ids.csv` per run, with its hash in the metadata.
+8. Warm-up covers all six language legs (fa→ko, ko→fa, fa→en, en→ko, ko→en, en→fa).
+9. The last cell produces `baselines_aggregate.zip` (this folder) and `baselines_predictions_PRIVATE.zip`
+   (private handoff only).
 
 No Google Drive paths, credentials or personal file paths are used.
 
@@ -37,8 +56,9 @@ No Google Drive paths, credentials or personal file paths are used.
 
 | Item | Value |
 |---|---|
-| Repository commit at run time | `9ca2aeaeba4e0abeb81c35a66836844a0a5f89b4` (`feature/baselines`) |
-| Notebook used for the run | `notebooks/05_Baseline_Models.ipynb`, SHA-256 `75673f713b354a7b8a5313cc4f595279cd675e7284708cf42e5a715f907d83f1` (committed unchanged) |
+| Underlying repository checkout | `9ca2aeaeba4e0abeb81c35a66836844a0a5f89b4` (`feature/baselines`), the branch head **before** the notebook was added. The notebook was uploaded to Colab as a separate file, so this commit identifies the repository state (data formats, manifest, configuration), not the notebook source |
+| Notebook used for the run (historical) | SHA-256 `75673f713b354a7b8a5313cc4f595279cd675e7284708cf42e5a715f907d83f1`, recorded separately; committed byte-identical at `0823de2` and retrievable from history. The executed copy matches it except `SMOKE_TEST = False` |
+| Current notebook | Updated for future runs (§1); not used for the submitted results |
 | Run timestamps (UTC, metadata written) | B1 `2026-12-10T19:28:39Z`, B2 `2026-12-10T19:39:25Z` |
 | Model | `facebook/nllb-200-distilled-600M`, revision `f8d333a098d19b4fd9a8b18f94170487ad3f821d` |
 | Tokenizer | same repository and revision `f8d333a098d19b4fd9a8b18f94170487ad3f821d` |
@@ -123,22 +143,27 @@ A flag marks an output for review only. Inspection of a few flagged outputs show
 repeated-token patterns, but no output is classified as a repetition loop or a truncated
 translation without manual review.
 
-**Sample IDs of flagged outputs.** The run recorded counts, not IDs. All 48 flagged IDs
-(B1: 35, B2: 13) were recovered after the run and match the recorded counts in every file and stage:
+**Sample IDs of flagged outputs (diagnostic candidates).** The historical run saved the flag
+counts, not per-ID flags, so the IDs below were reconstructed afterwards and are **diagnostic
+candidates for review**, not a record of the original run's ID membership. Matching counts alone
+cannot prove that the same sentences were flagged.
 
 - `scripts/recover_generation_limit_ids.py` re-tokenizes the saved outputs with the pinned
-  tokenizer. Its counts matched the metadata for all 12 B2 stage rows and for 3 of the 6 B1 runs.
-  For the other 3 B1 runs (fa_ko in_domain, fa_ko flores_devtest, ko_fa in_domain) it found fewer
-  flags (28 of 35 in total), because decoding drops special tokens such as `<unk>`, so text
-  length does not always reproduce the generated token count.
-- `scripts/regenerate_generation_limit_ids.py` regenerated those 3 B1 runs on a Tesla T4
-  with identical settings and batching and read the flag from the generated token IDs. The
-  regenerated counts equal the recorded counts (14, 5 and 11), and every flagged regenerated output
-  is identical to the saved prediction.
+  tokenizer and flags outputs whose length is consistent with the limit. Its counts equalled the
+  recorded counts for all 12 B2 stage rows and 3 of the 6 B1 runs. For the other 3 B1 runs
+  (fa_ko in_domain, fa_ko flores_devtest, ko_fa in_domain) it found fewer flags (28 of 35 in
+  total), because decoding drops special tokens such as `<unk>`, so text length does not always
+  reproduce the generated token count.
+- `scripts/regenerate_generation_limit_ids.py` regenerated those 3 B1 runs on a Tesla T4 with the
+  same settings and batching and read the flag from the generated token IDs. The regenerated
+  counts equal the recorded counts (14, 5 and 11), and every flagged regenerated output is identical
+  to the saved prediction. This supports, but does not prove, that the candidates match the
+  original run.
 
-The 13 B2 flags cover 11 distinct sentences: 2 sentences were flagged in both pivot stages.
-One in-domain fa_ko sentence was flagged in both B1 and B2. The ID list
-(`generation_limit_ids_FINAL_PRIVATE.csv`) is shared privately and is not committed.
+Candidate totals: B1 35, B2 13. The 13 B2 candidates cover 11 distinct sentences (2 sentences are
+candidates in both pivot stages), and one in-domain fa_ko sentence is a candidate in both B1 and B2.
+The list (`generation_limit_ids_FINAL_PRIVATE.csv`) is shared privately and is not committed.
+The updated notebook logs these IDs directly from the token IDs during generation.
 
 ### Script diagnostic
 
@@ -212,21 +237,24 @@ Holm correction are required before any difference is described as statistically
 
 ## 8. Known limitations
 
-- **Checkpoint recovery** reuses a completed run when its prediction file hash matches the saved
-  checkpoint record and its `sample_id` set matches the test set. It does not yet check model
-  revision, generation settings, input or reference hashes, runtime settings or batch size.
-  Until that is added, use a fresh output directory whenever any of these change.
-- **Warm-up** did not include the ko→en and en→fa legs. Future benchmarking should warm up all
-  six legs.
-- **Timing** values are single measurements on one Colab T4 session.
-- **Generation-limit IDs** were not logged during the run; they were recovered and verified
-  afterwards (§5). Future runs should log the IDs directly.
-- **Run evidence.** `05_Baseline_Models_executed_redacted.ipynb` is the executed
-  notebook from the final run with the example-sentence preview output, widgets and progress
-  bars removed. Its source cells equal the committed notebook except `SMOKE_TEST = False`, and
-  execution counts 1–16 show one in-order pass. The unredacted executed copy stays private.
-- **Experiment record template.** The course's experiment record template was not available to
-  the team; these tables follow `docs/data_formats.md`.
+Limitations of the **submitted (historical) run**, and how the updated notebook addresses them:
+
+| Historical run | Updated notebook (future runs) |
+|---|---|
+| The smoke test sampled 24 sentences from each final test set, including FLORES devtest, and the preview cell displayed in-domain test examples in the Colab session (removed from the committed executed copy) | Smoke test uses RC2 validation only; no test or FLORES sentences are read in smoke mode or displayed in the final run |
+| Checkpoint reuse checked only the prediction hash and ID set (no reuse occurred in the submitted run: the log shows all 12 runs generated) | Reuse requires a full run fingerprint plus output hashes and ID set; `reused_from_checkpoint` is recorded per run |
+| Repository commit was entered by hand and refers to the checkout before the notebook was added; the notebook hash was recorded separately | Actual checkout commit and modified-file status are read at runtime; package versions are pinned and checked |
+| Generation-limit IDs were not logged; reconstructed afterwards as diagnostic candidates (§5) | IDs logged directly from generated token IDs |
+| Warm-up omitted ko→en and en→fa | Warm-up covers all six legs |
+
+Remaining limitations:
+
+- **Timing** values are single measurements on one Colab T4 session; run-to-run variation is not reported.
+- **Run evidence.** `05_Baseline_Models_executed_redacted.ipynb` is the executed historical notebook with the
+  example-sentence preview output, widgets and progress bars removed. Execution counts 1–16 show one in-order
+  pass. The unredacted executed copy stays private.
+- **Experiment record template.** The course's experiment record template was not available to the team;
+  these tables follow `docs/data_formats.md`.
 - Pretrained-model contamination of the test sets cannot be ruled out (README §24).
 
 ## 9. Handoff
