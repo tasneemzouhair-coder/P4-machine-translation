@@ -232,7 +232,7 @@ Pivot:  Persian ↔ English ↔ Korean
 |---|---|---|
 | B1 | Pretrained NLLB direct | Preliminary benchmark complete |
 | B2 | Pretrained NLLB English pivot | Preliminary benchmark complete |
-| E1 | Fine-tuning on semantically unfiltered eligible data | Dataset prepared; training pending |
+| E1 | Fine-tuning without semantic filtering | 50-pair one-direction feasibility run and 8-pair bidirectional resume smoke complete; standard training pending |
 | E2 | Fine-tuning on similarity >= 0.70 | Dataset prepared; training pending |
 | E3 | Fine-tuning on similarity >= 0.80 | Dataset prepared; training pending |
 
@@ -279,6 +279,29 @@ a potential source of experimental variation.
 
 Higher training-set LaBSE similarity does not itself
 establish improved translation performance.
+
+### Fine-tuning implementation and run gate
+
+`configs/training.json` contains the pinned base revision,
+bidirectional LoRA setup, checkpoint-selection proposal
+and release approvals. Full-model training exceeds available
+system memory; LoRA is the selected fallback, with q/v
+projections, rank 8, alpha 16 and dropout 0.05. The same
+method is configured for E1 and E2. `scripts/fine_tune_bidirectional.py`
+expands each pair in both directions, logs token lengths and
+hashes, evaluates both directions, and supports epoch-level
+resume. CPU LoRA smoke runs completed for E1 and E2 on 8
+pairs per condition; they are not final comparisons. Run one with:
+
+```powershell
+python scripts/fine_tune_bidirectional.py --experiment E1 --mode smoke --training-size 50 --smoke-pairs 8 --epochs 1 --batch-size 2
+```
+
+Standard training remains blocked until the corrected RC2
+release, legal clearance and Person 4's checkpoint-selection
+rule are approved in `configs/training.json`. See
+`docs/person4_handoff.md` for the completed smoke evidence
+and missing final inputs.
 
 ## 12. Preliminary Baseline Results
 
@@ -801,7 +824,9 @@ Provisional, dependent on resources, licensing and pipeline verification.
 ### Remaining experimental work
 
 - [ ] Complete final direct and English-pivot baselines.
-- [ ] Complete fine-tuning smoke tests.
+- [x] Smoke-test bidirectional fine-tuning, checkpoint reload and epoch-level resume (E1; 8 pairs).
+- [x] Complete E1 one-direction feasibility run (Persian to Korean; 50 pairs).
+- [ ] Complete E2/E3 fine-tuning smoke tests.
 - [ ] Train the E1, E2 and E3 experimental conditions.
 - [ ] Evaluate all systems on shared in-domain data.
 - [ ] Evaluate all systems on shared cross-domain data.
@@ -813,9 +838,11 @@ Provisional, dependent on resources, licensing and pipeline verification.
 - [ ] Resolve outstanding usage and licensing permissions.
 - [ ] Prepare final report and presentation.
 
-Dataset preparation and smoke-mode reproduction have
-been verified. Model fine-tuning and final comparative
-evaluation remain outstanding.
+Dataset preparation and bidirectional E1 smoke behavior have been
+verified. Standard E1/E2/E3 training and final comparative
+evaluation remain outstanding. The smoke checkpoint,
+training history, prediction files, notebook and recovery
+instructions are recorded in the repository.
 
 ## 24. Known Limitations
 

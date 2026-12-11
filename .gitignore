@@ -314,6 +314,9 @@ reproduction_test.log
 /results/translations/
 /results/samples/
 /results/semantic_scores/
+/results/fine_tuning/predictions/
+/results/fine_tuning/smoke_bidirectional_predictions/
+/results/fine_tuning/lora_smoke_predictions/
 
 # Local feasibility experiment directories
 /persian_korean_feasibility/
