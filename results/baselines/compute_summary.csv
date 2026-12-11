@@ -1,0 +1,13 @@
+model_id,direction,split,batch_size,num_sentences,total_runtime_s,sentences_per_second,mean_latency_ms,median_latency_ms,p95_latency_ms,peak_gpu_memory_gib,empty_predictions
+B1,fa_ko,in_domain,16,1551,96.07,16.144,61.4,31.84,202.3,2.108,0
+B1,fa_ko,cross_domain,16,500,30.14,16.591,59.7,47.31,211.22,2.23,0
+B1,fa_ko,flores_devtest,16,1012,75.29,13.441,73.82,61.99,192.03,1.94,0
+B1,ko_fa,in_domain,16,1551,92.47,16.773,59.2,35.18,204.05,2.087,0
+B1,ko_fa,cross_domain,16,500,35.45,14.105,70.4,55.7,211.72,2.128,0
+B1,ko_fa,flores_devtest,16,1012,73.3,13.807,71.87,62.66,113.77,1.94,0
+B2,fa_ko,in_domain,16,1551,137.72,11.262,87.89,59.09,250.38,2.141,0
+B2,fa_ko,cross_domain,16,500,54.22,9.221,107.42,100.09,233.02,2.23,0
+B2,fa_ko,flores_devtest,16,1012,129.25,7.83,126.58,117.39,216.72,1.93,0
+B2,ko_fa,in_domain,16,1551,139.54,11.115,89.1,63.63,226.37,2.075,0
+B2,ko_fa,cross_domain,16,500,55.51,9.008,110.02,98.54,246.58,2.125,0
+B2,ko_fa,flores_devtest,16,1012,129.3,7.827,126.64,121.74,198.66,1.926,0

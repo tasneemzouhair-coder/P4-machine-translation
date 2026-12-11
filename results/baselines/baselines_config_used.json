@@ -1,0 +1,51 @@
+{
+  "experiments": {
+    "B1": {
+      "approach": "direct"
+    },
+    "B2": {
+      "approach": "pivot"
+    }
+  },
+  "model_name": "facebook/nllb-200-distilled-600M",
+  "model_revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "tokenizer_revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "languages": {
+    "fa": "pes_Arab",
+    "ko": "kor_Hang",
+    "en": "eng_Latn"
+  },
+  "directions": {
+    "fa_ko": [
+      "pes_Arab",
+      "kor_Hang"
+    ],
+    "ko_fa": [
+      "kor_Hang",
+      "pes_Arab"
+    ]
+  },
+  "pivot_language": "eng_Latn",
+  "evaluation_splits": [
+    "in_domain",
+    "cross_domain",
+    "flores_devtest"
+  ],
+  "dataset_version": "2.0.0-rc2",
+  "dataset_mode": "standard",
+  "random_seed": 42,
+  "batch_size": 16,
+  "precision_gpu": "fp16",
+  "max_input_tokens": 512,
+  "generation": {
+    "num_beams": 4,
+    "max_new_tokens": 128,
+    "do_sample": false,
+    "length_penalty": 1.0
+  },
+  "bleu_tokenize": {
+    "fa_ko": "char",
+    "ko_fa": "intl"
+  },
+  "chrf_word_order": 2
+}

@@ -1,0 +1,13 @@
+model_id,direction,split,n,BLEU,chrF++,target_script_rate,bleu_signature
+B1,fa_ko,in_domain,1551,35.44,29.75,0.9961,nrefs:1|case:mixed|eff:no|tok:char|smooth:exp|version:2.5.1
+B1,fa_ko,cross_domain,500,39.85,33.85,0.992,nrefs:1|case:mixed|eff:no|tok:char|smooth:exp|version:2.5.1
+B1,fa_ko,flores_devtest,1012,31.38,25.8,1.0,nrefs:1|case:mixed|eff:no|tok:char|smooth:exp|version:2.5.1
+B1,ko_fa,in_domain,1551,20.71,42.27,0.9981,nrefs:1|case:mixed|eff:no|tok:intl|smooth:exp|version:2.5.1
+B1,ko_fa,cross_domain,500,15.98,37.74,1.0,nrefs:1|case:mixed|eff:no|tok:intl|smooth:exp|version:2.5.1
+B1,ko_fa,flores_devtest,1012,11.79,36.53,1.0,nrefs:1|case:mixed|eff:no|tok:intl|smooth:exp|version:2.5.1
+B2,fa_ko,in_domain,1551,33.94,28.54,0.9981,nrefs:1|case:mixed|eff:no|tok:char|smooth:exp|version:2.5.1
+B2,fa_ko,cross_domain,500,35.02,30.04,1.0,nrefs:1|case:mixed|eff:no|tok:char|smooth:exp|version:2.5.1
+B2,fa_ko,flores_devtest,1012,31.89,26.16,1.0,nrefs:1|case:mixed|eff:no|tok:char|smooth:exp|version:2.5.1
+B2,ko_fa,in_domain,1551,19.61,40.27,0.9994,nrefs:1|case:mixed|eff:no|tok:intl|smooth:exp|version:2.5.1
+B2,ko_fa,cross_domain,500,13.55,34.98,1.0,nrefs:1|case:mixed|eff:no|tok:intl|smooth:exp|version:2.5.1
+B2,ko_fa,flores_devtest,1012,13.14,37.56,1.0,nrefs:1|case:mixed|eff:no|tok:intl|smooth:exp|version:2.5.1

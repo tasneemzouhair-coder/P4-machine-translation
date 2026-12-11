@@ -1,0 +1,158 @@
+{
+  "experiment_id": "B1",
+  "approach": "direct",
+  "language_paths": {
+    "fa_ko": [
+      "pes_Arab",
+      "kor_Hang"
+    ],
+    "ko_fa": [
+      "kor_Hang",
+      "pes_Arab"
+    ]
+  },
+  "repository_commit": "9ca2aeaeba4e0abeb81c35a66836844a0a5f89b4",
+  "dataset_version": "2.0.0-rc2",
+  "dataset_mode": "standard",
+  "dataset_checksums_sha256": {
+    "test_in_domain.csv": "c18deb7dfde67ac8d4c5454479e6960f500523752553c01733da00ccb04d63bc",
+    "test_cross_domain.csv": "c11655df7047c16c42dc2e574e81e56187175d672ba5f3af1d08296479e13f9a",
+    "flores200_dataset.tar.gz": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6"
+  },
+  "evaluated_sample_counts": {
+    "in_domain": 1551,
+    "cross_domain": 500,
+    "flores_devtest": 1012
+  },
+  "smoke_test": false,
+  "model_name": "facebook/nllb-200-distilled-600M",
+  "model_revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "tokenizer_revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "random_seed": 42,
+  "batch_size": 16,
+  "numerical_precision": "float16",
+  "generation_parameters": {
+    "num_beams": 4,
+    "max_new_tokens": 128,
+    "do_sample": false,
+    "length_penalty": 1.0
+  },
+  "max_input_tokens": 512,
+  "max_generation_tokens": 128,
+  "latency_definition": "Amortized: batch wall-clock time between torch.cuda.synchronize() calls, divided equally over the sentences in the batch; inputs sorted by token length; one warm-up call per language path before timing. B2 latency is the sum of both stages.",
+  "model_load": {
+    "load_time_s": 64.43,
+    "parameters": 615073792,
+    "weights_memory_gib": 1.15
+  },
+  "python_version": "3.13.18",
+  "torch_version": "2.14.1+cu130",
+  "transformers_version": "5.24.1",
+  "tokenizers_version": "0.23.3",
+  "sentencepiece_version": "0.2.3",
+  "sacrebleu_version": "2.5.1",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "device": "cuda",
+  "cuda_version": "13.0",
+  "gpu_model": "Tesla T4",
+  "gpu_memory_gib": 14.56,
+  "runs": {
+    "fa_ko/in_domain": {
+      "prediction_file": "B1_fa_ko_in_domain.csv",
+      "prediction_file_sha256": "854006b1ba3714af5ff58eecd4c7d2dff1ce229f60b5f697455faf43ad42f0c8",
+      "num_sentences": 1551,
+      "total_runtime_s": 96.07,
+      "sentences_per_second": 16.144,
+      "mean_latency_ms": 61.4,
+      "median_latency_ms": 31.84,
+      "p95_latency_ms": 202.3,
+      "peak_gpu_memory_gib": 2.108,
+      "empty_predictions": 0,
+      "truncation_counts": {
+        "input_truncated": 0,
+        "output_hit_limit": 14
+      }
+    },
+    "fa_ko/cross_domain": {
+      "prediction_file": "B1_fa_ko_cross_domain.csv",
+      "prediction_file_sha256": "3fecb9279f196e0c271105ef0c13f2b4b052203056e775086afee537f2dfd63a",
+      "num_sentences": 500,
+      "total_runtime_s": 30.14,
+      "sentences_per_second": 16.591,
+      "mean_latency_ms": 59.7,
+      "median_latency_ms": 47.31,
+      "p95_latency_ms": 211.22,
+      "peak_gpu_memory_gib": 2.23,
+      "empty_predictions": 0,
+      "truncation_counts": {
+        "input_truncated": 0,
+        "output_hit_limit": 1
+      }
+    },
+    "fa_ko/flores_devtest": {
+      "prediction_file": "B1_fa_ko_flores_devtest.csv",
+      "prediction_file_sha256": "56194550e06b4f4cd7eeaab72b0ac5c85cd54027ca369ad2b78a0a6f3f3f5988",
+      "num_sentences": 1012,
+      "total_runtime_s": 75.29,
+      "sentences_per_second": 13.441,
+      "mean_latency_ms": 73.82,
+      "median_latency_ms": 61.99,
+      "p95_latency_ms": 192.03,
+      "peak_gpu_memory_gib": 1.94,
+      "empty_predictions": 0,
+      "truncation_counts": {
+        "input_truncated": 0,
+        "output_hit_limit": 5
+      }
+    },
+    "ko_fa/in_domain": {
+      "prediction_file": "B1_ko_fa_in_domain.csv",
+      "prediction_file_sha256": "d79e3c274cb5237e08a99c955a455e179ee49655668cec0f6de8533ccd476e74",
+      "num_sentences": 1551,
+      "total_runtime_s": 92.47,
+      "sentences_per_second": 16.773,
+      "mean_latency_ms": 59.2,
+      "median_latency_ms": 35.18,
+      "p95_latency_ms": 204.05,
+      "peak_gpu_memory_gib": 2.087,
+      "empty_predictions": 0,
+      "truncation_counts": {
+        "input_truncated": 0,
+        "output_hit_limit": 11
+      }
+    },
+    "ko_fa/cross_domain": {
+      "prediction_file": "B1_ko_fa_cross_domain.csv",
+      "prediction_file_sha256": "a7cfaa6b00a23a73dc7201e242a6f03a40daa4ceb0c2e953529398c1fb58c4c9",
+      "num_sentences": 500,
+      "total_runtime_s": 35.45,
+      "sentences_per_second": 14.105,
+      "mean_latency_ms": 70.4,
+      "median_latency_ms": 55.7,
+      "p95_latency_ms": 211.72,
+      "peak_gpu_memory_gib": 2.128,
+      "empty_predictions": 0,
+      "truncation_counts": {
+        "input_truncated": 0,
+        "output_hit_limit": 3
+      }
+    },
+    "ko_fa/flores_devtest": {
+      "prediction_file": "B1_ko_fa_flores_devtest.csv",
+      "prediction_file_sha256": "27d77ad42eb814df0675ef38b02c9f9346e71b331396e7a8091431740b7856a1",
+      "num_sentences": 1012,
+      "total_runtime_s": 73.3,
+      "sentences_per_second": 13.807,
+      "mean_latency_ms": 71.87,
+      "median_latency_ms": 62.66,
+      "p95_latency_ms": 113.77,
+      "peak_gpu_memory_gib": 1.94,
+      "empty_predictions": 0,
+      "truncation_counts": {
+        "input_truncated": 0,
+        "output_hit_limit": 1
+      }
+    }
+  },
+  "created_utc": "2026-12-10T19:28:39+00:00"
+}
