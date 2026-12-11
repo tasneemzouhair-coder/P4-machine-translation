@@ -33,3 +33,9 @@ The aggregate CSV contains only model, stage and counts. The manifest records in
 - Inspect a documented, appropriately sampled set for linguistic error categories and keep selected illustrative cases separate from any estimate of frequency. Do not infer correctness from fluency or from repetition alone. Assess reference uncertainty and the English gloss when applicable.
 - Add E1/E2 comparisons only after their predictions are available and independently aligned with the agreed test IDs. Report unavailable work as pending, not complete.
 - Clear corpus and output sharing permissions before sending text to reviewers or external tools; keep private candidate examples, reviewer information and model mapping out of the public repository.
+
+## Calibration file integrity check
+
+The four private files supplied by Person 4 contain 50 pair records and 100 directional review records (50 per direction). In this local check, review IDs matched across the mapping and both forms, each pair appeared in both directions, and the candidate texts matched the B1/B2 baseline archive under the private mapping. Source and reference text matched the local test files. Six directional items have identical A and B text; reviewers can select a tie. The 100 directional items had no overlap with the supplied recovered generation-limit candidate list. This check does not establish random sampling, permission to share data, reference accuracy, or reviewer suitability.
+
+The English-gloss fields were empty at inspection. Sampling, permission, gloss production and validation, and the handoff to Person 4 need agreement before reviewer distribution. Reviewers must not receive the hidden system mapping. Record potential prior exposure and preserve the original sample rather than silently substituting items.
