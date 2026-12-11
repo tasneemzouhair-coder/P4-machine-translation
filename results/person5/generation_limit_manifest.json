@@ -1,0 +1,8 @@
+{
+  "candidate_file_sha256": "49c4d795a032f1fc6ce96208f690b8644e2cf8771ac234884af10d97faf280c1",
+  "predictions_zip_sha256": "3696d8448044d2b87a7d8483d28fce3ba7c912b5f6aff0d76c7d42c8f4b66465",
+  "candidate_events": 48,
+  "unique_model_direction_split_items": 46,
+  "repeated_4gram_events": 45,
+  "method": "whitespace-split, exact four-word window appears at least three times within the stage text"
+}
