@@ -1,0 +1,4 @@
+dataset_version,experiment,filename,sentence_pairs,CCMatrix,MultiCCAligned,bidirectional_examples,semantic_threshold,removed_pairs,replacement_pairs,sha256,byte_identical_to_RC2
+RC3,E1,train_unfiltered_5000.csv,5000,3000,2000,10000,,4,4,f1aba100b3d2d8614b4d4686101380063d095d417423ee715e7cd552ab25435a,False
+RC3,E2,train_quality_070_5000.csv,5000,3000,2000,10000,0.7,2,2,ca829ab2f55e79214b21b4398521befd63525f84ca79acc09075b77724271ca4,False
+RC3,E3,train_quality_080_5000.csv,5000,3000,2000,10000,0.8,0,0,719f055754d573465559425b3db6480ac0ef6fa728c07579f3b46b5142582d08,True

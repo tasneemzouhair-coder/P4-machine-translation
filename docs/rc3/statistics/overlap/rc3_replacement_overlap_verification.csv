@@ -1,0 +1,4 @@
+experiment,removed_pairs,replacement_pairs,replacement_normalized_matches,replacement_near_duplicate_matches,verification_passed
+E1,4,4,0,0,True
+E2,2,2,0,0,True
+E3,0,0,0,0,True

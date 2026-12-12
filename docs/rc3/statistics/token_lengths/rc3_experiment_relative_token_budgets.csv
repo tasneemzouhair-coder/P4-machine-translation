@@ -1,0 +1,4 @@
+dataset_version,experiment,sentence_pairs,bidirectional_examples,encoder_tokens,target_label_tokens,total_tokens,mean_encoder_length,mean_target_length,mean_combined_length,median_combined_length,p95_combined_length,token_budget_vs_E1_pct
+RC3,E1,5000,10000,199921,199921,399842,19.9921,19.9921,39.9842,31.0,98.04999999999927,0.0
+RC3,E2,5000,10000,210738,210738,421476,21.0738,21.0738,42.1476,32.0,104.04999999999927,5.410637201694679
+RC3,E3,5000,10000,224460,224460,448920,22.446,22.446,44.892,35.0,118.0,12.274348367605214

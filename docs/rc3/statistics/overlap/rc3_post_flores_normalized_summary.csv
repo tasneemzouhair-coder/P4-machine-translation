@@ -1,0 +1,71 @@
+dataset,dataset_filename,dataset_rows,flores_split,flores_pairs,normalization_method,source_overlap_rows,target_overlap_rows,pair_overlap_rows,unique_affected_rows
+Training Pool,train.csv,15921,dev,997,exact,0,0,0,0
+Training Pool,train.csv,15921,dev,997,nfc_whitespace,0,0,0,0
+Training Pool,train.csv,15921,dev,997,unicode_whitespace,0,0,0,0
+Training Pool,train.csv,15921,dev,997,punctuation_whitespace,0,0,0,0
+Training Pool,train.csv,15921,dev,997,extended,0,0,0,0
+Training Pool,train.csv,15921,devtest,1012,exact,0,0,0,0
+Training Pool,train.csv,15921,devtest,1012,nfc_whitespace,0,0,0,0
+Training Pool,train.csv,15921,devtest,1012,unicode_whitespace,0,0,0,0
+Training Pool,train.csv,15921,devtest,1012,punctuation_whitespace,0,0,0,0
+Training Pool,train.csv,15921,devtest,1012,extended,0,0,0,0
+Validation,validation.csv,1542,dev,997,exact,0,0,0,0
+Validation,validation.csv,1542,dev,997,nfc_whitespace,0,0,0,0
+Validation,validation.csv,1542,dev,997,unicode_whitespace,0,0,0,0
+Validation,validation.csv,1542,dev,997,punctuation_whitespace,0,0,0,0
+Validation,validation.csv,1542,dev,997,extended,0,0,0,0
+Validation,validation.csv,1542,devtest,1012,exact,0,0,0,0
+Validation,validation.csv,1542,devtest,1012,nfc_whitespace,0,0,0,0
+Validation,validation.csv,1542,devtest,1012,unicode_whitespace,0,0,0,0
+Validation,validation.csv,1542,devtest,1012,punctuation_whitespace,0,0,0,0
+Validation,validation.csv,1542,devtest,1012,extended,0,0,0,0
+In-domain Test,test_in_domain.csv,1551,dev,997,exact,0,0,0,0
+In-domain Test,test_in_domain.csv,1551,dev,997,nfc_whitespace,0,0,0,0
+In-domain Test,test_in_domain.csv,1551,dev,997,unicode_whitespace,0,0,0,0
+In-domain Test,test_in_domain.csv,1551,dev,997,punctuation_whitespace,0,0,0,0
+In-domain Test,test_in_domain.csv,1551,dev,997,extended,0,0,0,0
+In-domain Test,test_in_domain.csv,1551,devtest,1012,exact,0,0,0,0
+In-domain Test,test_in_domain.csv,1551,devtest,1012,nfc_whitespace,0,0,0,0
+In-domain Test,test_in_domain.csv,1551,devtest,1012,unicode_whitespace,0,0,0,0
+In-domain Test,test_in_domain.csv,1551,devtest,1012,punctuation_whitespace,0,0,0,0
+In-domain Test,test_in_domain.csv,1551,devtest,1012,extended,0,0,0,0
+WikiMatrix Test,test_cross_domain.csv,500,dev,997,exact,0,0,0,0
+WikiMatrix Test,test_cross_domain.csv,500,dev,997,nfc_whitespace,0,0,0,0
+WikiMatrix Test,test_cross_domain.csv,500,dev,997,unicode_whitespace,0,0,0,0
+WikiMatrix Test,test_cross_domain.csv,500,dev,997,punctuation_whitespace,0,0,0,0
+WikiMatrix Test,test_cross_domain.csv,500,dev,997,extended,0,0,0,0
+WikiMatrix Test,test_cross_domain.csv,500,devtest,1012,exact,0,0,0,0
+WikiMatrix Test,test_cross_domain.csv,500,devtest,1012,nfc_whitespace,0,0,0,0
+WikiMatrix Test,test_cross_domain.csv,500,devtest,1012,unicode_whitespace,0,0,0,0
+WikiMatrix Test,test_cross_domain.csv,500,devtest,1012,punctuation_whitespace,0,0,0,0
+WikiMatrix Test,test_cross_domain.csv,500,devtest,1012,extended,0,0,0,0
+E1,train_unfiltered_5000.csv,5000,dev,997,exact,0,0,0,0
+E1,train_unfiltered_5000.csv,5000,dev,997,nfc_whitespace,0,0,0,0
+E1,train_unfiltered_5000.csv,5000,dev,997,unicode_whitespace,0,0,0,0
+E1,train_unfiltered_5000.csv,5000,dev,997,punctuation_whitespace,0,0,0,0
+E1,train_unfiltered_5000.csv,5000,dev,997,extended,0,0,0,0
+E1,train_unfiltered_5000.csv,5000,devtest,1012,exact,0,0,0,0
+E1,train_unfiltered_5000.csv,5000,devtest,1012,nfc_whitespace,0,0,0,0
+E1,train_unfiltered_5000.csv,5000,devtest,1012,unicode_whitespace,0,0,0,0
+E1,train_unfiltered_5000.csv,5000,devtest,1012,punctuation_whitespace,0,0,0,0
+E1,train_unfiltered_5000.csv,5000,devtest,1012,extended,0,0,0,0
+E2,train_quality_070_5000.csv,5000,dev,997,exact,0,0,0,0
+E2,train_quality_070_5000.csv,5000,dev,997,nfc_whitespace,0,0,0,0
+E2,train_quality_070_5000.csv,5000,dev,997,unicode_whitespace,0,0,0,0
+E2,train_quality_070_5000.csv,5000,dev,997,punctuation_whitespace,0,0,0,0
+E2,train_quality_070_5000.csv,5000,dev,997,extended,0,0,0,0
+E2,train_quality_070_5000.csv,5000,devtest,1012,exact,0,0,0,0
+E2,train_quality_070_5000.csv,5000,devtest,1012,nfc_whitespace,0,0,0,0
+E2,train_quality_070_5000.csv,5000,devtest,1012,unicode_whitespace,0,0,0,0
+E2,train_quality_070_5000.csv,5000,devtest,1012,punctuation_whitespace,0,0,0,0
+E2,train_quality_070_5000.csv,5000,devtest,1012,extended,0,0,0,0
+E3,train_quality_080_5000.csv,5000,dev,997,exact,0,0,0,0
+E3,train_quality_080_5000.csv,5000,dev,997,nfc_whitespace,0,0,0,0
+E3,train_quality_080_5000.csv,5000,dev,997,unicode_whitespace,0,0,0,0
+E3,train_quality_080_5000.csv,5000,dev,997,punctuation_whitespace,0,0,0,0
+E3,train_quality_080_5000.csv,5000,dev,997,extended,0,0,0,0
+E3,train_quality_080_5000.csv,5000,devtest,1012,exact,0,0,0,0
+E3,train_quality_080_5000.csv,5000,devtest,1012,nfc_whitespace,0,0,0,0
+E3,train_quality_080_5000.csv,5000,devtest,1012,unicode_whitespace,0,0,0,0
+E3,train_quality_080_5000.csv,5000,devtest,1012,punctuation_whitespace,0,0,0,0
+E3,train_quality_080_5000.csv,5000,devtest,1012,extended,0,0,0,0

@@ -1,0 +1,17 @@
+category,PASSED
+Benchmark integrity,1
+Content,7
+Content preservation,3
+Corpus composition,3
+Experiment membership,6
+Experiment overlap,3
+Experiment reconstruction,15
+Frozen datasets,8
+Integrity,14
+Normalized isolation,24
+Original test evidence,8
+Replacement provenance,7
+Schema,7
+Size,7
+Training correction,6
+Uniqueness,7

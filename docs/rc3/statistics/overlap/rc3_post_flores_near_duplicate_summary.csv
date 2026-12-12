@@ -1,0 +1,15 @@
+dataset,dataset_filename,flores_split,dataset_rows,flores_pairs,candidate_comparisons,unique_affected_rows,bilingual_candidates,source_only_candidates,target_only_candidates,verification_method
+Training Pool,train.csv,dev,15921,997,0,0,0,0,0,DIRECT_COMPARISON
+Training Pool,train.csv,devtest,15921,1012,0,0,0,0,0,DIRECT_COMPARISON
+Validation,validation.csv,dev,1542,997,0,0,0,0,0,DIRECT_COMPARISON
+Validation,validation.csv,devtest,1542,1012,0,0,0,0,0,DIRECT_COMPARISON
+In-domain Test,test_in_domain.csv,dev,1551,997,0,0,0,0,0,DIRECT_COMPARISON
+In-domain Test,test_in_domain.csv,devtest,1551,1012,0,0,0,0,0,DIRECT_COMPARISON
+WikiMatrix Test,test_cross_domain.csv,dev,500,997,0,0,0,0,0,DIRECT_COMPARISON
+WikiMatrix Test,test_cross_domain.csv,devtest,500,1012,0,0,0,0,0,DIRECT_COMPARISON
+E1,train_unfiltered_5000.csv,dev,5000,997,0,0,0,0,0,VERIFIED_TRAINING_POOL_MEMBERSHIP
+E1,train_unfiltered_5000.csv,devtest,5000,1012,0,0,0,0,0,VERIFIED_TRAINING_POOL_MEMBERSHIP
+E2,train_quality_070_5000.csv,dev,5000,997,0,0,0,0,0,VERIFIED_TRAINING_POOL_MEMBERSHIP
+E2,train_quality_070_5000.csv,devtest,5000,1012,0,0,0,0,0,VERIFIED_TRAINING_POOL_MEMBERSHIP
+E3,train_quality_080_5000.csv,dev,5000,997,0,0,0,0,0,VERIFIED_TRAINING_POOL_MEMBERSHIP
+E3,train_quality_080_5000.csv,devtest,5000,1012,0,0,0,0,0,VERIFIED_TRAINING_POOL_MEMBERSHIP

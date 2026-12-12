@@ -1,0 +1,7 @@
+dataset_version,dataset,filename,direction,length_type,observations,total_tokens,mean,std,minimum,p05,p25,median,p75,p90,p95,p99,maximum,IQR,language
+RC3,E1,train_unfiltered_5000.csv,fa_ko,encoder_input,5000,102232,20.4464,15.969393446214545,4,6.0,10.0,15.0,25.0,38.0,52.0,89.0,124,15.0,Persian
+RC3,E1,train_unfiltered_5000.csv,fa_ko,target_labels,5000,97689,19.5378,15.192161503880875,4,6.0,10.0,15.0,24.0,35.0,47.0,87.0,127,14.0,Korean
+RC3,E2,train_quality_070_5000.csv,fa_ko,encoder_input,5000,107906,21.5812,16.15781564940014,4,7.0,11.0,17.0,27.0,41.0,55.0,85.0,124,16.0,Persian
+RC3,E2,train_quality_070_5000.csv,fa_ko,target_labels,5000,102832,20.5664,15.370842235869837,4,7.0,11.0,16.0,25.0,38.0,51.0,84.0,127,14.0,Korean
+RC3,E3,train_quality_080_5000.csv,fa_ko,encoder_input,5000,115353,23.0706,17.43028443944619,4,7.0,11.0,18.0,29.0,44.0,60.05000000000018,89.0,124,18.0,Persian
+RC3,E3,train_quality_080_5000.csv,fa_ko,target_labels,5000,109107,21.8214,16.56649335375474,4,7.0,11.0,17.0,27.0,41.0,57.0,89.0,128,16.0,Korean

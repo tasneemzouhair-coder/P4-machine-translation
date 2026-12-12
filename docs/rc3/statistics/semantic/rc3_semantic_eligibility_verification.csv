@@ -1,0 +1,8 @@
+dataset_version,dataset,filename,original_rows,corrected_rows,unchanged_surviving_rows,removed_rows,added_rows,required_threshold,surviving_content_verified,replacement_scores_verified,replacement_threshold_verified,replacement_truncation_verified,original_semantic_evidence_verified,semantic_eligibility_verified,byte_identical_to_RC2,verification_method,statistics_status
+RC3,Training Pool,train.csv,15928,15921,15921,7,0,,True,0,True,True,True,True,False,INHERITED_RC2_AFTER_REMOVALS,FULL_RESCORING_REQUIRED_FOR_UPDATED_STATISTICS
+RC3,Validation,validation.csv,1542,1542,1542,0,0,0.7,True,0,True,True,True,True,True,UNCHANGED_RC2_EVIDENCE,ORIGINAL_STATISTICS_STILL_APPLICABLE
+RC3,In-domain Test,test_in_domain.csv,1551,1551,1551,0,0,0.7,True,0,True,True,True,True,True,UNCHANGED_RC2_EVIDENCE,ORIGINAL_STATISTICS_STILL_APPLICABLE
+RC3,WikiMatrix Test,test_cross_domain.csv,500,500,500,0,0,0.7,True,0,True,True,True,True,True,UNCHANGED_RC2_EVIDENCE,ORIGINAL_STATISTICS_STILL_APPLICABLE
+RC3,E1,train_unfiltered_5000.csv,5000,5000,4996,4,4,,True,4,True,True,True,True,False,INHERITED_RC2_AND_RESCORED_REPLACEMENTS,FULL_RESCORING_REQUIRED_FOR_UPDATED_STATISTICS
+RC3,E2,train_quality_070_5000.csv,5000,5000,4998,2,2,0.7,True,2,True,True,True,True,False,INHERITED_RC2_AND_RESCORED_REPLACEMENTS,FULL_RESCORING_REQUIRED_FOR_UPDATED_STATISTICS
+RC3,E3,train_quality_080_5000.csv,5000,5000,5000,0,0,0.8,True,0,True,True,True,True,True,UNCHANGED_RC2_EVIDENCE,ORIGINAL_STATISTICS_STILL_APPLICABLE

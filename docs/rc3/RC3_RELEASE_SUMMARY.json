@@ -1,0 +1,91 @@
+{
+  "project": "COE025 NLP Project 4",
+  "language_pair": "Persian-Korean",
+  "dataset_version": "RC3",
+  "parent_version": "RC2",
+  "raw_active_corpus_pairs": 2498176,
+  "unique_prepared_pairs": 19514,
+  "training_pool_pairs": 15921,
+  "validation_pairs": 1542,
+  "in_domain_test_pairs": 1551,
+  "cross_domain_test_pairs": 500,
+  "external_flores_pairs": 2009,
+  "reviewed_overlap_candidates": 23,
+  "confirmed_removals": 7,
+  "retained_candidates": 16,
+  "confirmed_leakage_remaining": 0,
+  "new_overlap_candidates": 0,
+  "near_duplicate_similarity_threshold": 0.9,
+  "normalized_internal_overlap": 0,
+  "flores_overlap_candidates": 0,
+  "flores_normalized_comparisons": 70,
+  "flores_near_duplicate_coverage_comparisons": 14,
+  "experiments": {
+    "E1": {
+      "pairs": 5000,
+      "CCMatrix": 3000,
+      "MultiCCAligned": 2000,
+      "semantic_threshold": null,
+      "replacements": 4,
+      "bidirectional_examples": 10000,
+      "unpadded_bidirectional_tokens": 399842
+    },
+    "E2": {
+      "pairs": 5000,
+      "CCMatrix": 3000,
+      "MultiCCAligned": 2000,
+      "semantic_threshold": 0.7,
+      "replacements": 2,
+      "bidirectional_examples": 10000,
+      "unpadded_bidirectional_tokens": 421476
+    },
+    "E3": {
+      "pairs": 5000,
+      "CCMatrix": 3000,
+      "MultiCCAligned": 2000,
+      "semantic_threshold": 0.8,
+      "replacements": 0,
+      "bidirectional_examples": 10000,
+      "unpadded_bidirectional_tokens": 448920
+    }
+  },
+  "frozen_evaluation_files": 3,
+  "E3_byte_identical_to_RC2": true,
+  "replacement_semantic_checks_passed": 6,
+  "replacement_directional_length_checks_passed": 12,
+  "original_implementation_tests": {
+    "executed": 89,
+    "passed": 89,
+    "failed": 0
+  },
+  "RC3_dataset_regression_tests": {
+    "executed": 126,
+    "passed": 126,
+    "failed": 0
+  },
+  "wikimatrix_reference_quality": {
+    "total_pairs": 500,
+    "numeric_heuristic_flags": 163,
+    "flagged_percentage": 32.6,
+    "reviewed_flagged_pairs": 20,
+    "acceptable_numeric_differences": 10,
+    "partial_alignment": 7,
+    "semantic_misalignment": 2,
+    "numerical_translation_error": 1,
+    "pairs_exceeding_token_limit": 2,
+    "review_scope": "AI-assisted review of flagged sample",
+    "population_error_rate_estimated": false
+  },
+  "limitations": {
+    "external_candidate_list_reconciled": false,
+    "independent_bilingual_review_completed": false,
+    "full_updated_semantic_rescoring_completed": false,
+    "full_raw_pipeline_regeneration_completed": false,
+    "formal_redistribution_clearance": false
+  },
+  "dataset_verification_status": "PASSED",
+  "training_preflight_completed": false,
+  "publication_review_completed": false,
+  "overlap_scope": "Independent normalized and character-level audit at 0.90; not proof of absence of all semantic leakage.",
+  "numeric_statistics_version": "RC2 historical; WikiMatrix unchanged in RC3"
+}

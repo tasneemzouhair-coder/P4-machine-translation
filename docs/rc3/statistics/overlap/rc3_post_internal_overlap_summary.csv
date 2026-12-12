@@ -1,0 +1,13 @@
+training_dataset,evaluation_dataset,reviewed_retained_candidates,confirmed_leakage_remaining,new_candidates
+Training Pool,Validation,4,0,0
+Training Pool,In-domain Test,12,0,0
+Training Pool,WikiMatrix Test,0,0,0
+E1,Validation,0,0,0
+E1,In-domain Test,6,0,0
+E1,WikiMatrix Test,0,0,0
+E2,Validation,3,0,0
+E2,In-domain Test,4,0,0
+E2,WikiMatrix Test,0,0,0
+E3,Validation,0,0,0
+E3,In-domain Test,7,0,0
+E3,WikiMatrix Test,0,0,0

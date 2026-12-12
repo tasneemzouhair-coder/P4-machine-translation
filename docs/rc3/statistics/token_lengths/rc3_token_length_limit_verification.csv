@@ -1,0 +1,29 @@
+dataset_version,dataset,filename,direction,sentence_pairs,source_limit,target_limit,source_violations,target_violations,pair_violations
+RC2,Training Pool,train.csv,fa_ko,15928,128,128,0,0,0
+RC2,Training Pool,train.csv,ko_fa,15928,128,128,0,0,0
+RC2,Validation,validation.csv,fa_ko,1542,128,128,0,0,0
+RC2,Validation,validation.csv,ko_fa,1542,128,128,0,0,0
+RC2,In-domain Test,test_in_domain.csv,fa_ko,1551,128,128,0,0,0
+RC2,In-domain Test,test_in_domain.csv,ko_fa,1551,128,128,0,0,0
+RC2,WikiMatrix Test,test_cross_domain.csv,fa_ko,500,128,128,1,1,2
+RC2,WikiMatrix Test,test_cross_domain.csv,ko_fa,500,128,128,1,1,2
+RC2,E1,train_unfiltered_5000.csv,fa_ko,5000,128,128,0,0,0
+RC2,E1,train_unfiltered_5000.csv,ko_fa,5000,128,128,0,0,0
+RC2,E2,train_quality_070_5000.csv,fa_ko,5000,128,128,0,0,0
+RC2,E2,train_quality_070_5000.csv,ko_fa,5000,128,128,0,0,0
+RC2,E3,train_quality_080_5000.csv,fa_ko,5000,128,128,0,0,0
+RC2,E3,train_quality_080_5000.csv,ko_fa,5000,128,128,0,0,0
+RC3,Training Pool,train.csv,fa_ko,15921,128,128,0,0,0
+RC3,Training Pool,train.csv,ko_fa,15921,128,128,0,0,0
+RC3,Validation,validation.csv,fa_ko,1542,128,128,0,0,0
+RC3,Validation,validation.csv,ko_fa,1542,128,128,0,0,0
+RC3,In-domain Test,test_in_domain.csv,fa_ko,1551,128,128,0,0,0
+RC3,In-domain Test,test_in_domain.csv,ko_fa,1551,128,128,0,0,0
+RC3,WikiMatrix Test,test_cross_domain.csv,fa_ko,500,128,128,1,1,2
+RC3,WikiMatrix Test,test_cross_domain.csv,ko_fa,500,128,128,1,1,2
+RC3,E1,train_unfiltered_5000.csv,fa_ko,5000,128,128,0,0,0
+RC3,E1,train_unfiltered_5000.csv,ko_fa,5000,128,128,0,0,0
+RC3,E2,train_quality_070_5000.csv,fa_ko,5000,128,128,0,0,0
+RC3,E2,train_quality_070_5000.csv,ko_fa,5000,128,128,0,0,0
+RC3,E3,train_quality_080_5000.csv,fa_ko,5000,128,128,0,0,0
+RC3,E3,train_quality_080_5000.csv,ko_fa,5000,128,128,0,0,0
