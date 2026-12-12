@@ -1,0 +1,8 @@
+dataset,total_rows,rows_with_numbers,numeric_discrepancies,discrepancy_rate_all_rows_pct,discrepancy_rate_numeric_rows_pct
+Training Pool,15928,6417,1791,11.2443,27.9102
+Validation,1542,717,149,9.6628,20.781
+In-domain Test,1551,701,133,8.5751,18.9729
+WikiMatrix Test,500,228,163,32.6,71.4912
+E1,5000,1992,544,10.88,27.3092
+E2,5000,2181,449,8.98,20.5869
+E3,5000,2178,384,7.68,17.6309

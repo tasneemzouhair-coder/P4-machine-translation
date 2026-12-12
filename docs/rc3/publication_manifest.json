@@ -1,0 +1,217 @@
+{
+  "dataset_version": "RC3",
+  "classification": "PUBLICATION_CANDIDATE",
+  "recommended_repository_destination": "docs/rc3/",
+  "manual_publication_review_required": true,
+  "formal_redistribution_clearance": false,
+  "private_audit_included": false,
+  "sentence_level_datasets_included": false,
+  "file_count_excluding_manifest": 41,
+  "files": [
+    {
+      "relative_path": "ACCESS_AND_PERMISSIONS.md",
+      "size_bytes": 2099,
+      "sha256": "84550de7cca99a1ae8913baf24a19f3aea439173d17dbde18e2994accef25348"
+    },
+    {
+      "relative_path": "KNOWN_LIMITATIONS.md",
+      "size_bytes": 3149,
+      "sha256": "95c2bbba7c20696681cb84820c98d7faafa1d1a860ca80d7f6bef92d162e4f8c"
+    },
+    {
+      "relative_path": "PUBLICATION_NOTICE.md",
+      "size_bytes": 1113,
+      "sha256": "0e43a34c51bc2c78d3737f33fe19a0c2352d245608ec823d493f16409e9254a6"
+    },
+    {
+      "relative_path": "RC3_RELEASE_SUMMARY.json",
+      "size_bytes": 2884,
+      "sha256": "85c66c42dc8cb25f09facaa54122cd147dde65ada407c7819d39f6bef17ad5c3"
+    },
+    {
+      "relative_path": "README.md",
+      "size_bytes": 4545,
+      "sha256": "a1ebfa5525a88633930ea4c976851c17abcbd93959b8b52ad0194c6256ebd09e"
+    },
+    {
+      "relative_path": "RELEASE_ACCEPTANCE_CHECKLIST.md",
+      "size_bytes": 1773,
+      "sha256": "f9d392996590e310fc5f4b108baf77f0738b0490721ae583772fe8b8a376ee5c"
+    },
+    {
+      "relative_path": "RELEASE_NOTES.md",
+      "size_bytes": 2238,
+      "sha256": "b240c94d59cdd2a117bd7afdb6ebd755290a00a4d904eb472c981e15c7498826"
+    },
+    {
+      "relative_path": "TRAINING_HANDOVER.md",
+      "size_bytes": 2693,
+      "sha256": "3eac2d241db807ba2a7d720979ade8ba51574134a50316a5b30d80e7816d2c03"
+    },
+    {
+      "relative_path": "aggregate_schema_verification.csv",
+      "size_bytes": 1524,
+      "sha256": "e7c325f3f78e4dc755d0a605b2aaa000f9d67ef4541e28847d4d40bc0d06d88a"
+    },
+    {
+      "relative_path": "figures/rc3_combined_token_distribution.png",
+      "size_bytes": 57069,
+      "sha256": "f9a4ca9f75edab1e01a888d99bb3b44022c726e0807daf5d1b5968ce917af51f"
+    },
+    {
+      "relative_path": "figures/rc3_experiment_token_budgets.png",
+      "size_bytes": 59470,
+      "sha256": "03e2e47810f4d07e9c7c58fd332786b58362991b785c3b2173f4dab0eccd8480"
+    },
+    {
+      "relative_path": "figures/rc3_korean_token_distribution.png",
+      "size_bytes": 52832,
+      "sha256": "59b29705345753835dbe640269cfeb4f094fd0df0a85d28dfb5cd0870f862ea5"
+    },
+    {
+      "relative_path": "figures/rc3_persian_token_distribution.png",
+      "size_bytes": 53108,
+      "sha256": "46cee322d2b858ca7fd907cc22769e8b9a877ace1fee2aaa4bac89ae380e0339"
+    },
+    {
+      "relative_path": "publication_privacy_verification.csv",
+      "size_bytes": 1957,
+      "sha256": "3a864a8dbcdafc968ae8c6a9a6dda42aa320b791a770f36cfa508bbdb665a2bb"
+    },
+    {
+      "relative_path": "statistics/correction/rc3_candidate_decision_distribution.csv",
+      "size_bytes": 209,
+      "sha256": "2e1c8baed3e94fb1fbf14691ea26e3ee960eeb89eab526cd7a32007371d206cd"
+    },
+    {
+      "relative_path": "statistics/correction/rc3_dataset_change_summary.csv",
+      "size_bytes": 1467,
+      "sha256": "568848942bca4610cdd819d89827c933db3e571eb1bf1702238ed52c88959097"
+    },
+    {
+      "relative_path": "statistics/dataset/dataset_change_summary.csv",
+      "size_bytes": 1467,
+      "sha256": "568848942bca4610cdd819d89827c933db3e571eb1bf1702238ed52c88959097"
+    },
+    {
+      "relative_path": "statistics/dataset/dataset_inventory.csv",
+      "size_bytes": 2620,
+      "sha256": "a37a2acad76dd3a601908d098fee63ea0f94f51a08446e28c1796873be74b25c"
+    },
+    {
+      "relative_path": "statistics/dataset/experiment_inventory.csv",
+      "size_bytes": 575,
+      "sha256": "fe1eca1b822229d7678209c61e41cdace9468f85ac0fdb46f9b59493a8be140f"
+    },
+    {
+      "relative_path": "statistics/overlap/rc3_post_flores_near_duplicate_summary.csv",
+      "size_bytes": 1321,
+      "sha256": "0da9503f7caecdd9c05c87499791fca17014170ad170bb626f02c6ebb69d0f13"
+    },
+    {
+      "relative_path": "statistics/overlap/rc3_post_flores_normalized_summary.csv",
+      "size_bytes": 4927,
+      "sha256": "3035ce6409b498a1eda44a12d0664e53c4a1fb092d006d980b65fb8f4f75bb8c"
+    },
+    {
+      "relative_path": "statistics/overlap/rc3_post_internal_overlap_summary.csv",
+      "size_bytes": 418,
+      "sha256": "26e84809560ccc02eff7cf5d6412d6284c183168b5a069926a7cf4ad177685b2"
+    },
+    {
+      "relative_path": "statistics/overlap/rc3_replacement_flores_verification.csv",
+      "size_bytes": 137,
+      "sha256": "e18493ff5093d75cdbfdb39bac5ecb191f1c1ad9c29aa313096e8cd0f2e14cde"
+    },
+    {
+      "relative_path": "statistics/overlap/rc3_replacement_overlap_verification.csv",
+      "size_bytes": 177,
+      "sha256": "6257968461071b0b691ebbdead534807bfedeb44767fbc5b2b9cd7748b2a26db"
+    },
+    {
+      "relative_path": "statistics/reference_quality/README.md",
+      "size_bytes": 370,
+      "sha256": "3436eb2d84e8fac70a81275c3d9f4e51b19d809e7495ed5c599990efca2e5b09"
+    },
+    {
+      "relative_path": "statistics/reference_quality/numeric_category_distribution.csv",
+      "size_bytes": 346,
+      "sha256": "0b2cd916ef45bb457ec6654021c03794521ce1ddca1fca765322ea57a32892e1"
+    },
+    {
+      "relative_path": "statistics/reference_quality/numeric_consistency_summary.csv",
+      "size_bytes": 382,
+      "sha256": "51ad2a4ecbfd9187bece856e05d578ca3bc1967eee03a4b7d638b72caaf9a889"
+    },
+    {
+      "relative_path": "statistics/reference_quality/wikimatrix_review_distribution.csv",
+      "size_bytes": 204,
+      "sha256": "6394404f80be27b0ddb6f11f43e366c03b88bf7eaaeeef27aa18c5cc2f0a2e5e"
+    },
+    {
+      "relative_path": "statistics/reference_quality/wikimatrix_review_groups.csv",
+      "size_bytes": 125,
+      "sha256": "cacd9d647aff85a4b4f4974c756d1f84fadeeb3a623cded8faa1c2e8dcb5f840"
+    },
+    {
+      "relative_path": "statistics/semantic/rc3_replacement_semantic_summary.csv",
+      "size_bytes": 312,
+      "sha256": "731c8bd75522a346a8a5360d977c1d9a639ff808d9c4836165ad49d11f7dc0cc"
+    },
+    {
+      "relative_path": "statistics/semantic/rc3_semantic_eligibility_verification.csv",
+      "size_bytes": 1485,
+      "sha256": "1e4221201e20dab7065227ff55644ced6df26960a8a24fa664a5815f52a2721b"
+    },
+    {
+      "relative_path": "statistics/testing/rc2_test_suite_breakdown.csv",
+      "size_bytes": 86,
+      "sha256": "ac3826931d814a12d136fd3c90328cf94189a17dbcc83ea3778ce0b50f3e8ca6"
+    },
+    {
+      "relative_path": "statistics/testing/rc3_regression_category_summary.csv",
+      "size_bytes": 322,
+      "sha256": "2bbc65fee7aaf4147b626376fc7f2477c319afa6d0743425e30fcb3642929ca3"
+    },
+    {
+      "relative_path": "statistics/token_lengths/rc3_corpus_token_length_distributions.csv",
+      "size_bytes": 26018,
+      "sha256": "05b8d0305e795a2f43fd719d97e530dfe2c5a7991bc6cd8ef7d41d06a41bc905"
+    },
+    {
+      "relative_path": "statistics/token_lengths/rc3_experiment_relative_token_budgets.csv",
+      "size_bytes": 524,
+      "sha256": "7a639e76013d2f8879d95d1a0a5ebc63864853f6e11ec78c585255c750c35b86"
+    },
+    {
+      "relative_path": "statistics/token_lengths/rc3_experiment_token_budgets.csv",
+      "size_bytes": 704,
+      "sha256": "8fa5e21ba7f4c1badfe483faa8c2f13a5fc021dd8870c29fc02160619a3f54d7"
+    },
+    {
+      "relative_path": "statistics/token_lengths/rc3_language_token_comparison.csv",
+      "size_bytes": 1030,
+      "sha256": "5ef309bf3a19da968dc2d31c2ff3f443cc197a0e05c05149a8a595f05974670b"
+    },
+    {
+      "relative_path": "statistics/token_lengths/rc3_token_budget_changes.csv",
+      "size_bytes": 158,
+      "sha256": "20b826855ad67dca6b133fc1da7090729c649d8eb2a8ed10b7546b3580a7217a"
+    },
+    {
+      "relative_path": "statistics/token_lengths/rc3_token_length_distributions.csv",
+      "size_bytes": 12695,
+      "sha256": "8ed63237656508e5c3ceee43683fe41e84551494bf95d8568457af99a9506707"
+    },
+    {
+      "relative_path": "statistics/token_lengths/rc3_token_length_frequencies.csv",
+      "size_bytes": 701255,
+      "sha256": "a9af1e59022e0e3ac8f46274907860fe6b9525dd841c0b211aefee2f2b2d6ed8"
+    },
+    {
+      "relative_path": "statistics/token_lengths/rc3_token_length_limit_verification.csv",
+      "size_bytes": 1792,
+      "sha256": "657dc034f936b6368f06af74d2f1670f64050a6f206cd95d23665a9dfdb99306"
+    }
+  ]
+}

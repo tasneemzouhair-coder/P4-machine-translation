@@ -1,0 +1,3 @@
+experiment,replacement_pairs,minimum_similarity,mean_similarity,median_similarity,maximum_similarity,truncated_pairs,threshold_verified
+E1,4,0.7939691543579102,0.8692866116762161,0.8686560690402985,0.9458651542663574,0,True
+E2,2,0.8936619758605957,0.8959011435508728,0.8959011435508728,0.8981403112411499,0,True
