@@ -1,0 +1,4 @@
+model_id,stage,candidate_events,repeated_4gram_events
+B1,direct,35,32
+B2,stage1_to_english,2,2
+B2,stage2_from_english,11,11
